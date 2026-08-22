@@ -1,0 +1,105 @@
+\section{Leaflets, classes and pathways}\label{sec:setting}
+
+\subsection{Monolayers as surfaces}
+
+A lipid bilayer is two monolayers, each a densely packed sheet of amphiphiles
+whose hydrocarbon tails face those of the other. On the scale at which fusion
+happens the sheet is thin against every radius of curvature it takes, and the
+standard continuum description replaces it by a surface with a bending energy
+quadratic in curvature \cite{Helfrich73}. The differential geometry of
+that description, and the stresses it implies, are set out by Deserno
+\cite{Deserno15}.
+
+The constructions below rest on two features of it. The first is that the energy
+of a closed surface contains the term $\int \kbar K \dd A$, whose value is
+$2\pi\kbar\chi$ and which therefore changes only when the topology does. The
+second is that the two monolayers are distinct surfaces: they slide against one
+another, they are separated by the hydrophobic core, and a quantity defined on
+one of them is not defined on the other. Much of the fusion literature works
+with the bilayer as a single surface and recovers the monolayer structure where
+it is needed. The constructions below need it throughout, so it is built into
+\cref{def:config}.
+
+\begin{definition}\label{def:config}
+A \emph{configuration} is a finite disjoint union $\Sigma = \bigsqcup_i
+\Sigma_i$ of closed oriented embedded surfaces in $\RR^3$, together with a map
+assigning to each component a \emph{class}, written $\prox$ for proximal and
+$\dis$ for distal.
+\end{definition}
+
+\begin{assumption}\label{ass:sep}
+Distinct monolayers are separated by the hydrophobic core or by water, and
+therefore share no point.
+\end{assumption}
+
+\Cref{ass:sep} is a statement about the physical structure and is assumed here.
+What it forbids is a process in its own right. Without it the two leaflets of a
+single bilayer could merge with each other, which is that bilayer fusing with
+itself; the result is again an unstable single sheet, and the pore nucleated
+inside it opens the membrane to its own exterior, joining no compartments.
+\Cref{sec:limits} computes what follows from that failure, so the two cases are
+distinguishable.
+
+\subsection{Origin of the classes}
+
+The classes come from the geometry of two apposed vesicles. The leaflets
+bounding the gap between them are proximal and the remaining two are distal, and
+the distinction is the organising one in the fusion literature: the stalk that
+opens first joins the two proximal monolayers alone, and the distal pair is
+untouched until later \cite{KozlovskyKozlov02}. Reviews of the mechanism take
+that ordering as the definition of the pathway
+\cite{ChernomordikKozlov03,ChernomordikKozlov08}.
+
+Two accounts of what follows the stalk have competed since the 1990s. In one the
+stalk expands radially into a hemifusion diaphragm, a single bilayer separating
+the two compartments, which is unstable and decays by nucleating a pore inside
+itself \cite{KozlovskyChernomordikKozlov02}. In the other
+an inverted micellar intermediate forms and resolves directly \cite{Siegel93}.
+The same energetics ties both to the lamellar-to-inverted-hexagonal transition
+of phosphatidylethanolamine \cite{SiegelEpand97}. What separates the routes is
+which class acts at which step, and that is what \cref{def:config} records.
+
+The Gaussian modulus that weights a topology change has been measured by
+simulation of a closed membrane \cite{HuBriguglioDeserno12}, by analysis of the
+lamellar-to-cubic transition \cite{SiegelKozlov04}, and by a method that reads
+it off a controlled change of topology \cite{GallagherDeserno26}. That last is
+the closest prior art to what follows, since it determines the energy of a
+topology change from the Euler characteristic alone, with no shape entering.
+This paper resolves that characteristic into the two classes, and the pair of
+integers which results records information their sum does not.
+
+\subsection{Surgeries and pathways}
+
+\begin{definition}\label{def:surgery}
+A \emph{surgery} on a configuration replaces two components of the same class,
+or one component with itself, by their connected sum along an embedded handle,
+leaving the other components unchanged.
+\end{definition}
+
+A surgery lowers the Euler characteristic of the affected class by $2$ and
+preserves the partition, the resulting component inheriting the class its
+parents share. A merge of components of different classes admits no consistent
+class assignment and falls outside \cref{def:surgery}; that case is rupture and
+is treated in \cref{sec:limits}.
+
+\begin{definition}\label{def:pathway}
+A \emph{pathway} is a family of configurations $\Sigma(t)$, indexed by
+$t \in [0,T]$, smooth in $t$ away from finitely many times
+$0 < t_1 < \dots < t_N < T$, at each of which one surgery occurs. Write
+$n_\prox$ and $n_\dis$ for the number of surgeries performed on each class. The
+\emph{surgery number} of the pathway is $n = n_\prox + n_\dis$.
+\end{definition}
+
+The pathway tracked throughout begins with two apposed vesicles, so that each
+class consists of two spheres. Stalk formation is one surgery on the proximal
+class and pore formation is one on the distal class, so complete fusion has
+$n_\prox = n_\dis = 1$ and surgery number $2$, while hemifusion is the state
+between them, with $n_\prox = 1$ and $n_\dis = 0$. \Cref{def:pathway} requires
+neither that the two occur in that order nor that both occur, and
+\cref{sec:invariant} shows that the order leaves a trace.
+
+Whether a pathway of this kind arises as a solution of some dynamics is a
+separate question, and one the paper does not need until \cref{sec:flow}. The
+statements of \cref{sec:invariant} to \cref{sec:barrier} hold for any family of
+configurations meeting \cref{def:pathway}, and are therefore statements about
+the bookkeeping of a topology change, silent on any mechanism producing one.

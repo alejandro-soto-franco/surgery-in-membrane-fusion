@@ -1,0 +1,66 @@
+% preamble.tex -- classic amsart, with the shared figure package only.
+\usepackage[T1]{fontenc}
+
+% Engine is XeLaTeX (see latexmkrc) and biber writes accented names into the
+% .bbl as Unicode, which the T1 route resolves through composites for every
+% character in the bibliography but the s-caron of Pokorny--Rataj. Map it to
+% the composite by hand rather than move the whole document off T1: amsart
+% builds its maths families and its small-caps headings on the text encoding,
+% and fontspec breaks both.
+\usepackage{newunicodechar}
+\newunicodechar{š}{\v{s}}
+\newunicodechar{ş}{\c{s}}
+\newunicodechar{Ş}{\c{S}}
+
+\usepackage[british]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{thmtools}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% Document properties for the deposited PDF. amsart passes neither the title nor
+% the author to hyperref on its own.
+\hypersetup{
+  pdftitle={Surgery in membrane fusion},
+  pdfauthor={Alejandro J. Soto Franco},
+  pdfsubject={Differential geometry of membrane fusion},
+  pdfkeywords={Gaussian curvature, Gauss-Bonnet, Willmore energy, Willmore flow,
+    membrane fusion, saddle-splay modulus, surgery, cobordism},
+}
+
+% Figures are included as the PDFs the generator already produces, rather than
+% re-typeset from their TikZ sources on every build. The six meshes come to some
+% thirty-two thousand paths, each with its own xcolor mix, which exhausts TeX's
+% main memory pool. Including them also leaves the document standing on TeX Live
+% alone, with no package from this machine's private tree. The .tikz sources sit
+% beside the PDFs and regenerate them through the -light.tex wrappers.
+\usepackage{graphicx}
+
+\usepackage[backend=biber,style=alphabetic,maxbibnames=6]{biblatex}
+\addbibresource{refs.bib}
+
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\ZZ}{\mathbb{Z}}
+\newcommand{\prox}{\mathrm{p}}
+\newcommand{\dis}{\mathrm{d}}
+\newcommand{\kbar}{\bar{\kappa}}
+\DeclareMathOperator{\dgr}{deg}
+\DeclareMathOperator{\vol}{vol}
+
+% Long chemical names and journal titles in the bibliography leave no break
+% point inside a 10.95pt measure; a little emergency stretch clears them without
+% loosening ordinary paragraphs.
+\emergencystretch=1.2em
+
+% thmtools rather than plain \newtheorem with a shared counter: cleveref names
+% every environment "Theorem" under the latter.
+\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[name=Definition,style=definition,sibling=theorem]{definition}
+\declaretheorem[name=Assumption,style=definition,sibling=theorem]{assumption}
+\declaretheorem[name=Remark,style=remark,sibling=theorem]{remark}

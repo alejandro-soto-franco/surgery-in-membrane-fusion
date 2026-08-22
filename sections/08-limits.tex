@@ -1,0 +1,90 @@
+\section{Limits}\label{sec:limits}
+
+\subsection{Failure of the partition}
+A surgery merging components of different classes admits no consistent class
+assignment, the resulting component being required to inherit both. $\Delta$
+therefore has no value after such an event. This is rupture, and it separates
+the fusion route from the failure route. The separation rests on the partition
+and not on $\chi$, and so survives arbitrary tilt by \cref{prop:tilt}.
+
+The two components need not belong to different membranes. When they are the
+proximal and distal leaflets of one bilayer, the event is that bilayer fusing
+with itself: the sheet it produces is again unstable, and the pore nucleated
+inside that sheet opens the membrane to its own exterior, destroying it.
+\Cref{ass:sep} excludes this by hypothesis, and nothing in the construction
+excludes it otherwise.
+
+\subsection{Three leaflets at one stratum}
+The partition is a two-colouring, and three components meeting along a common
+stratum admit no injective assignment of two classes. The outer rim of a
+hemifusion diaphragm is where three bilayers meet, and would be such a stratum
+at the bilayer level. Under \cref{ass:sep} the three monolayers passing that rim
+share no point, the pairwise intersections are empty, and inclusion and
+exclusion has nothing to subtract. The union's Euler characteristic is then the
+plain sum, and were the three to share a stratum it would differ by twice that
+stratum, so the assumption changes the answer and is visible in it.
+
+\subsection{Variation of the modulus}
+Every energy statement here reduces $\int \kbar K \dd A$ to $2\pi\kbar\chi$,
+which requires $\kbar$ outside the integral. Continuity suffices in the limit,
+the singular part of \cref{eq:curvmeasure} taking the modulus's value on the set
+where \cref{cor:concentrate} concentrates it. A modulus that jumps across the
+rim does not survive: no single value then reproduces the two-valued weighting
+of \cref{thm:split}, and the two ends of the family disagree. This is the
+undetermined constant of \cref{sec:barrier}.
+
+A modulus varying over the surface, and not across the rim, is a different
+object and is under active study. Raising $\kbar$ from $-\kappa$ to nearly zero
+on the merging region alone, at $-\kappa$ elsewhere, takes a computed fusion
+barrier from $226\,k_BT$ \cite[p.~2]{Bottacchiari24} to $16\,k_BT$ at
+$\kappa = 20\,k_BT$, and to $39\,k_BT$ at $\kappa = 50\,k_BT$
+\cite[p.~4]{Bottacchiari24}. The mechanism is the one this subsection names,
+stated from the other side: ``$k_G$ would go under the integral sign, loosening
+the Gauss--Bonnet theorem constraint''
+\cite[p.~2]{Bottacchiari24}. \Cref{prop:only-topological} is exactly the
+statement that fails when it does, and $4\pi|\kbar|$ is what a variable modulus
+puts in question. The value approached is ``close to the stability limit with
+respect to saddle deformations'' \cite[p.~2]{Bottacchiari24}, so such a
+variation runs to the edge of the same interval $(-1,0)$ that
+\cref{sec:barrier} works in \cite{Shearman06} and no further.
+
+That variation is over position. \Cref{thm:energy} needs a different one, over
+class: the two leaflets taking $\kbar_\prox \ne \kbar_\dis$ at the same point of
+space. The two are independent, and only the second makes $\Delta$ visible in an
+energy.
+
+\subsection{Scope}
+The surgery number, the class imbalance, the parity and the rim's $-4\pi$ are
+geometry
+and are
+exact. Converting a surgery into an energy runs through a modulus measured in
+flat and mesophase geometries, and \cref{sec:barrier} shows that neither
+quantity reported for a pore tests it. The floor of \cref{thm:floor} asks of a
+merge that the glued surface be $C^1$ across both seams and that the tube be an
+annulus, which is what lowering $\chi$ by two amounts to; it asks nothing about
+where the cut is made.
+
+\Cref{sec:tension} gives a barrier and it does not give a rate. What it
+prices is the open-pore branch, and the leg from the intact membrane to the
+first rim runs through a state with a water wire and no rim at all
+\cite[pp.~3--4]{Starke25}, which is where a nucleation free energy is reported
+and which no surface model reaches. That leg is the gap between an energy
+landscape and a nucleation theory, and it is molecular: tilt is the mode the
+measured barrier tracks \cite[Fig.~6g]{Starke25}, and a surface has no
+coordinate
+for it. Everything this paper computes about a pore is therefore a statement
+about a state the membrane occupies after nucleating one, which is the right
+reading of $4\pi|\kbar_m|$ as well.
+
+Nothing here produces a minimiser or a flow. What \cref{sec:minflow} imports
+instead is an existence theory complete at every genus: minimisers of
+$\mathcal{W}$ at fixed isoperimetric ratio exist at genus zero
+\cite[Thm.~1.1]{Schygulla12}, at genus $\mathrm{g} \ge 1$ below $8\pi$
+\cite[Thm.~1.2]{KellerMondinoRiviere14}, and therefore at every genus and every
+ratio \cite[Thm.~1.2]{KusnerMcGrath21}. Two of the three constraints of
+\cref{def:flow} are fixed area and fixed total mean curvature, and there a
+minimiser exists at every genus too \cite[Thm.~1.1]{ScharrerWest25}, while
+\cref{eq:ch} itself has one at sphere type \cite{MondinoScharrer20}. Each fixes
+the topology, and a pathway does not. What remains open is a variational
+principle selecting the pathway between two types. \Cref{thm:count-total} bounds
+how many events such a principle may produce, and produces none of them.

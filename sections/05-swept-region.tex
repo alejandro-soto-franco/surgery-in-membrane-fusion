@@ -1,0 +1,301 @@
+\section{Geometry of the swept region}\label{sec:swept}
+
+A pathway sweeps out a region of $\RR^3 \times [0,T]$, which we give the
+product metric, so the ambient is flat $\RR^4$ and nothing here is a claim about a
+physical spacetime; the dynamics of a membrane is a dissipative gradient flow,
+whose own geometry is Riemannian on a space of shapes and is not what we use.
+
+\subsection{Cobordism and the surgery number}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{figures/leaflet-cobordism.pdf}
+  \caption{The cobordism $W_c$ of one class, with one space dimension
+  suppressed, so that a slice is a curve and $W_c$ is a surface. Slices are the level sets
+  of $((x-1)^2+y^2)((x+1)^2+y^2)$, which are two ovals below the critical value,
+  one above it, and the lemniscate at it. The critical level is drawn in red and
+  its node is the only critical point of the time function, of index one, since
+  the Hessian there is $\operatorname{diag}(-4,4)$. By \cref{prop:morse} the
+  number of such points is $n_c$, and here it is one. Both slices at $t=0$ belong
+  to the same class, so the merge is a surgery in the sense of
+  \cref{def:surgery}.}
+  \label{fig:leaflet-cobordism}
+\end{figure}
+
+Write $W_c$ for the region the class $c$ sweeps, that is, the union over $t$ of
+$\Sigma_c(t) \times \{t\}$. Away from the surgery times $W_c$ is a product, and
+at each surgery two components of $\Sigma_c$ merge along a handle. Thus $W_c$ is
+a compact oriented $3$-manifold with
+\begin{equation*}
+  \partial W_c \;=\; \Sigma_c(0) \;\sqcup\; \Sigma_c(T),
+\end{equation*}
+a cobordism between the initial and final surfaces of that class, and the time
+function $t \colon W_c \to [0,T]$ is a Morse function whose critical points are
+the surgeries. A merge of two components is an index-one critical point, and
+attaching a $1$-handle to a $3$-manifold lowers the Euler characteristic by one.
+
+The bordism class of the endpoints records nothing. Every closed oriented
+surface bounds, so $\Omega_2^{SO} = 0$ and any two configurations are cobordant;
+the same is true after the classes are remembered, since the bordism group of a
+two-point space is a sum of two copies of $\Omega_2^{SO}$. What $\Delta$
+measures is a property of the cobordism together with its handle decomposition,
+and not of the bordism class of its ends.
+
+The Euler characteristic of an odd-dimensional compact manifold with boundary is
+half that of its boundary, so
+\begin{equation}\label{eq:doubling}
+  \chi(W_c) \;=\; \tfrac12\,\chi(\partial W_c)
+  \;=\; \tfrac12\bigl(\chi(\Sigma_c(0)) + \chi(\Sigma_c(T))\bigr).
+\end{equation}
+Comparing this with the handle number gives a second proof of
+\cref{thm:delta-surgeries},
+independent of the director degree.
+
+\begin{proposition}\label{prop:morse}
+The number of surgeries performed on class $c$ is
+\begin{equation*}
+  n_c \;=\; \tfrac12\bigl(\chi(\Sigma_c(0)) - \chi(\Sigma_c(T))\bigr),
+\end{equation*}
+and equals the number of index-one critical points of the time function on
+$W_c$.
+\end{proposition}
+
+\begin{proof}
+Building $W_c$ from the collar $\Sigma_c(0) \times [0,T]$ by attaching one
+$1$-handle per surgery gives $\chi(W_c) = \chi(\Sigma_c(0)) - n_c$, since
+$\chi(\Sigma_c(0) \times [0,T]) = \chi(\Sigma_c(0))$ and each $1$-handle lowers
+$\chi$ by one. Substituting \cref{eq:doubling} and solving for $n_c$ gives the
+first claim, and the identification of $n_c$ with the number of index-one
+critical points is the construction itself.
+\end{proof}
+
+\Cref{prop:morse} and \cref{prop:tilt} give $D(c) = \chi(\Sigma_c)/2$ at each
+end, so \cref{thm:delta-surgeries} follows again on subtracting the two classes.
+\Cref{eq:doubling} is the source of the identity: what enters the bookkeeping of
+a fusion pathway as a halving is the Euler characteristic of an odd-dimensional
+cobordism.
+
+\subsection{Second fundamental form of the cobordism}
+
+Let $\Sigma_t$ move by a normal velocity $v$, so that $W_c$ is immersed by
+$X(u,t) = (F(u,t), t)$ with $\partial_t F = vN$ and $N$ the unit normal of the
+slice. Write $\varpi = (1+v^2)^{1/2}$, let $h_{ab}$ be the second fundamental
+form of $\Sigma_t$ with respect to $N$, and let $K$ and $H$ be its Gaussian and
+mean curvature, so $\operatorname{tr}h = 2H$ and $\det(h^a{}_b) = K$. The frame
+$E_a = (\partial_a F, 0)$, $E_T = (vN, 1)$ gives
+\begin{equation}\label{eq:adapted}
+  g_W \;=\; g_\Sigma \oplus \varpi^2\,\dd t^2 ,
+  \qquad
+  \nu \;=\; \frac{(N, -v)}{\varpi} ,
+  \qquad
+  A \;=\; \frac{1}{\varpi}
+  \begin{pmatrix} h_{ab} & \partial_a v \\[2pt] \partial_b v & \partial_t v \end{pmatrix} .
+\end{equation}
+The metric is block diagonal, which is what makes the frame adapted, and $A$
+splits into the second fundamental form of the slice, the surface gradient of
+the normal speed, and the normal acceleration. Two pathways through the same
+instantaneous surface can share the first block and differ in the second, so a
+cobordism has data no slice determines.
+
+Since the ambient is flat, the Gauss equation gives the intrinsic curvature of
+$W$ from $A$ alone, and its scalar curvature is
+$R_W = (\operatorname{tr}S)^2 - |S|^2 = 2\sigma_2(S)$ for $S = g_W^{-1}A$.
+
+\begin{proposition}\label{prop:scal}
+In the frame \cref{eq:adapted},
+\begin{equation}\label{eq:scal}
+  R_W \;=\; \frac{2K}{\varpi^2}
+        \;+\; \frac{2\bigl(2H\,\partial_t v - |\nabla v|^2\bigr)}{\varpi^4} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work at a point in an orthonormal frame of the slice, so $g_\Sigma = I$ and
+$h = \operatorname{diag}(k_1,k_2)$. Then $S^a{}_b = h^a{}_b/\varpi$,
+$S^a{}_T = \nabla^a v/\varpi$, $S^T{}_b = \nabla_b v/\varpi^3$ and
+$S^T{}_T = \partial_t v/\varpi^3$. Now $\sigma_2(S)$ is the sum of the principal
+$2\times2$ minors. The minor on the slice directions is
+$\det(h/\varpi) = K/\varpi^2$, and the two minors pairing a slice direction with
+$T$ sum to
+\begin{equation*}
+  \sum_a \bigl(S^a{}_a S^T{}_T - S^a{}_T S^T{}_a\bigr)
+  \;=\; \frac{(\operatorname{tr}h)\,\partial_t v - |\nabla v|^2}{\varpi^4}
+  \;=\; \frac{2H\,\partial_t v - |\nabla v|^2}{\varpi^4} .
+\end{equation*}
+Doubling the sum gives \cref{eq:scal}.
+\end{proof}
+
+\begin{corollary}\label{cor:scal-rest}
+At an instant at which $v = 0$ and $\nabla v = 0$,
+\begin{equation*}
+  R_W \;=\; 2K + 4H\,\partial_t v .
+\end{equation*}
+The scalar curvature of $W_c$ is twice the Gaussian curvature of the slice
+exactly when the normal acceleration vanishes as well.
+\end{corollary}
+
+A surface at rest is therefore not enough: a unit sphere with $v = 0$ and
+$\partial_t v = 1$ has $R_W = 6$ against $2K = 2$. The cobordism has to be at
+rest to second order, which is the same condition under which its
+Gauss--Kronecker density vanishes, since $\det S = (K\,\partial_t v -
+k_1(\nabla_2 v)^2 - k_2(\nabla_1 v)^2)/\varpi^5$ depends on the acceleration and
+not on the velocity.
+
+Every saddle-splay integral in this paper is the static part of a curvature
+integral over $W_c$. Against slice area and time the density is $K/\varpi +
+(2H\partial_t v - |\nabla v|^2)/\varpi^3$, so for a traversal in which $v$,
+$\nabla v$ and $\partial_t v$ are all of order $\varepsilon$ the correction to
+$K$ is $2H\,\partial_t v$ at order $\varepsilon$, and $-|\nabla v|^2 - \tfrac12
+K v^2$ at order $\varepsilon^2$. The acceleration is felt first. The kinetic
+term has the opposite sign, so the correction has no fixed sign along a pathway
+and bounds nothing on its own.
+
+\subsection{Curvature integral for the slab}
+
+Let $\Omega \subset \RR^4$ be the region the whole pathway sweeps, whose
+boundary consists of the two cobordisms $W_\prox$ and $W_\dis$, two end caps,
+and the corners where
+these meet. Since $\Omega$ is a compact domain in flat $\RR^4$, the interior
+Chern--Gauss--Bonnet integrand vanishes and Hopf's theorem gives
+\begin{equation}\label{eq:hopf}
+  \chi(\Omega) \;=\; \dgr(\nu)
+  \;=\; \frac{1}{2\pi^2}\int_{\partial\Omega} \det(\dd\nu)\,\dd\sigma ,
+\end{equation}
+with $\nu$ the outward Gauss map and $2\pi^2$ the volume of $\mathbb{S}^3$. The
+integrand is the determinant of the differential of $\nu$. On a boundary of odd
+dimension that differs in sign from the determinant of the shape operator, so we
+fix the convention by the unit sphere, where $\dd\nu$ is the identity and
+\cref{eq:hopf} returns $\chi(B^4) = 1$.
+
+\begin{theorem}\label{thm:surgeries}
+For a pathway whose components only merge,
+\begin{equation*}
+  \frac{1}{2\pi^2}\int_{W_\prox \cup\, W_\dis} \det(\dd\nu)\,\dd\sigma
+  \;=\; -\tfrac12 \,n .
+\end{equation*}
+\end{theorem}
+
+For a static pathway every smooth piece of $\partial\Omega$ has
+$\det(\dd\nu) = 0$, so all of $\chi$ sits in the corners, and what they give is
+\cref{eq:doubling} again. This is \cref{def:curvmeasure} one dimension up: the
+integrand over the smooth pieces is the absolutely continuous part and the
+singular part sits in the corners, and a static pathway is the extreme case in
+which the first vanishes. The pathway of \cref{thm:surgeries} is the opposite
+one, where the corners contribute nothing new and the mass sits on $W_\prox \cup
+W_\dis$.
+
+\subsection{Degree of the gradient}
+
+\Cref{thm:surgeries} constrains the two cobordisms together. To divide it between
+them we compute what one transition contributes, which is a local question with
+a closed answer. Each $W_c$ is locally a graph over its three-dimensional
+slice-and-time coordinates, so it suffices to treat
+\begin{equation}\label{eq:graph}
+  W \;=\; \bigl\{\,(x, f(x)) \,:\, x \in \RR^3\,\bigr\} \;\subset\; \RR^4 .
+\end{equation}
+Write $\dgr(\nabla f)$ for the degree of $\nabla f$ as a proper map
+$\RR^3 \to \RR^3$, which is defined whenever $|\nabla f| \to \infty$ at
+infinity.
+
+\begin{lemma}\label{lem:local}
+Let $f \colon \RR^3 \to \RR$ be smooth with $\nabla f$ proper. Then the graph
+\cref{eq:graph} satisfies
+\begin{equation*}
+  \frac{1}{2\pi^2}\int_{W} \det(\dd\nu)\,\dd\sigma
+  \;=\; \tfrac12 \dgr(\nabla f) .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $H \subset \mathbb{S}^3$ be the open hemisphere on which the last coordinate
+is negative, and let $\Phi \colon \RR^3 \to H$ send $y$ to
+$(y, -1)/(1 + |y|^2)^{1/2}$, which is an orientation-preserving diffeomorphism.
+The unit
+normal of \cref{eq:graph} with negative last component is
+$\nu = (\nabla f, -1)/(1 + |\nabla f|^2)^{1/2}$, that is, $\nu = \Phi \circ
+\nabla f$. Now $\det(\dd\nu)\,\dd\sigma$ is the pullback under $\nu$ of the
+volume form of $\mathbb{S}^3$, so its integral counts the volume of $H$ with
+multiplicity and sign, giving $\dgr(\nabla f)\cdot\vol(H)$. A hemisphere has
+half the volume of the sphere, so $\vol(H) = \pi^2$, and dividing by $2\pi^2$
+gives the statement.
+\end{proof}
+
+Nothing in the proof asks that the critical points of $f$ be nondegenerate, or
+that they be isolated. The Morse case is the specialisation.
+
+\begin{corollary}\label{cor:morse-degree}
+At a nondegenerate critical point of index $\lambda$ the Morse lemma writes $f$
+in suitable coordinates as
+\begin{equation*}
+  f \;=\; a_1x_1^2 + a_2x_2^2 + a_3x_3^2 , \qquad a_i = \pm 1 ,
+\end{equation*}
+with $\lambda$ the number of negative signs. Then
+$\nabla f = 2(a_1x_1, a_2x_2, a_3x_3)$ has degree $a_1a_2a_3 = (-1)^\lambda$,
+so the contribution is $(-1)^\lambda/2$.
+\end{corollary}
+
+Two graphs lie outside the Morse case. In $f = x_1^2 + x_2^2 - x_3^4$ the
+Hessian drops rank at the origin, and the level sets pass from two components to
+one, so this is a merge that the Morse lemma does not describe. Its gradient
+$(2x_1, 2x_2, -4x_3^3)$ is a homeomorphism of degree $-1$, and it contributes
+$-\tfrac12$, as a nondegenerate merge does. The monkey saddle $f = x_1^3 -
+3x_1x_2^2 - x_3^2$ has $\dgr(\nabla f) = 2$ and contributes $+1$, with no merge
+anywhere in it. The value follows the degree of the gradient.
+
+\subsection{Division of the degree between the classes}
+
+\begin{proposition}\label{prop:class-degree}
+For a pathway whose components only merge, and for each class $c$,
+\begin{equation*}
+  \frac{1}{2\pi^2}\int_{W_c} \det(\dd\nu)\,\dd\sigma
+  \;=\; \tfrac12\,\chi\bigl(W_c, \Sigma_c(0)\bigr)
+  \;=\; -\tfrac12\,n_c .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The time function on $W_c$ is Morse, and away from its critical points it
+is locally a product $\Sigma \times I$. There the normal is constant along the
+$I$ factor, so $\dd\nu$ has a kernel and $\det(\dd\nu) = 0$; the degree comes
+from the critical points alone. Summing \cref{lem:local} over them gives
+$\tfrac12\sum_p (-1)^{\lambda(p)}$, which is half the relative Euler
+characteristic $\chi(W_c, \Sigma_c(0))$. Every critical point of a merge has
+index one by \cref{prop:morse}, so the sum is $-n_c$.
+\end{proof}
+
+Summing \cref{prop:class-degree} over the two classes returns \cref{thm:surgeries},
+since $n = n_{\prox} + n_{\dis}$. Subtracting them gives the statement this
+section has been assembling.
+
+\begin{theorem}\label{thm:delta-curvature}
+For a pathway whose components only merge,
+\begin{equation*}
+  \frac{1}{2\pi^2}\left[\,
+    \int_{W_{\dis}} \det(\dd\nu)\,\dd\sigma
+    \;-\; \int_{W_{\prox}} \det(\dd\nu)\,\dd\sigma
+  \right] \;=\; -\tfrac12\,\Delta .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Apply \cref{prop:class-degree} to each class and use $\Delta = n_{\dis} - n_{\prox}$
+from \cref{thm:delta-surgeries}.
+\end{proof}
+
+\Cref{thm:delta-curvature} identifies the class imbalance with the asymmetry of a
+curvature integral. $\Delta$ was defined in \cref{sec:invariant} by a degree
+attached to the director field on a surface; here it is the failure of two
+four-dimensional curvature integrals to agree.
+
+\begin{corollary}\label{cor:even-split}
+The two cobordisms have equal curvature exactly when $\Delta = 0$, and each then
+has $-\tfrac12 n/2$.
+\end{corollary}
+
+The fusion pathway has $n_{\prox} = n_{\dis} = 1$, so its two cobordisms have
+$-\tfrac12$ apiece and the division reads as a symmetry of the pathway. That is
+a coincidence of its two surgery numbers. Hemifusion has $n_{\prox} = 1$ and
+$n_{\dis} = 0$, so one has $-\tfrac12$ and the other has nothing, and the
+division is as uneven as it can be. By \cref{cor:parity} the parity of the sum
+detects hemifusion; by \cref{thm:delta-curvature} the difference detects which
+class has acted.

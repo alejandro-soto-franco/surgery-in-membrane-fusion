@@ -1,0 +1,442 @@
+\section{Membrane energy along a pathway}\label{sec:energy}
+
+A pathway is described by the pair $(n_\prox, n_\dis)$ of per-class surgery
+numbers, or equivalently by the surgery number $n = n_\prox + n_\dis$ and the
+class imbalance $\Delta = n_\dis - n_\prox$ of \cref{thm:delta-surgeries}. The
+change of basis is unimodular, so the two descriptions contain the same
+information. This section places the saddle-splay term inside the functional it
+belongs to, computes the energy as a function of that pair, determines which of
+the two coordinates the energy resolves, and sets the result against the
+measured energetics of pore formation.
+
+\subsection{Canham--Helfrich energy}\label{sec:ch}
+
+\Cref{eq:helfrich} is the part of the membrane energy that survives at fixed
+area and fixed enclosed volume. In full, with a tension $\sigma$ and a pressure
+difference $\Delta p$, the functional is
+\begin{equation}\label{eq:ch}
+  \mathcal{F}[\Sigma] \;=\; 2\kappa\!\int_\Sigma (H - c_0)^2 \dd A
+  \;+\; \kbar\!\int_\Sigma K \dd A
+  \;+\; \sigma\,|\Sigma| \;+\; \Delta p\,V ,
+\end{equation}
+the Canham--Helfrich energy \cite{Helfrich73,RuppScharrerSchlierf24}. Expanding
+the square and applying Gauss--Bonnet to the second term,
+\begin{equation}\label{eq:ch-expand}
+  \mathcal{F} \;=\; 2\kappa\,\mathcal{W}
+  \;-\; 4\kappa c_0 \! \int_\Sigma \! H \dd A
+  \;+\; \bigl(2\kappa c_0^2 + \sigma\bigr)|\Sigma|
+  \;+\; 2\pi\kbar\,\chi(\Sigma)
+  \;+\; \Delta p\, V .
+\end{equation}
+
+Every term of \cref{eq:ch-expand} is an object already in this paper. The
+first is the Willmore energy of \cref{sec:flow}. The second is the area
+difference of \cref{cor:areadiff}: since $A_+ - A_- = -4\ell\int H \dd A$, the
+spontaneous-curvature term equals $(\kappa c_0/\ell)(A_+ - A_-)$, so
+area-difference elasticity \cite{MiaoSeifertWortisDobereiner94} is
+\cref{eq:ch} read in different letters. The last three are weighted by the
+quantities \cref{prop:third} fixes. The constrained flow of
+\cref{def:flow} is therefore the gradient flow of \cref{eq:ch} at fixed volume,
+area and area difference, which is the vesicle-shape problem as it is posed in
+the literature \cite{RuppScharrerSchlierf24}.
+
+\begin{proposition}\label{prop:only-topological}
+Along a pathway the only term of \cref{eq:ch-expand} discontinuous at a surgery
+is $2\pi\kbar\chi$. Its jump is $-4\pi\kbar$, and it is independent of $\kappa$,
+$c_0$, $\sigma$ and $\Delta p$.
+\end{proposition}
+
+\begin{proof}
+$\mathcal{W}$, $\int H \dd A$, $|\Sigma|$ and $V$ are integrals of densities
+bounded by \cref{lem:noncollapse} over a domain whose measure varies
+continuously, and \cref{cor:concentrate} extends each across the singular
+instant. An index-one surgery lowers $\chi$ by $2$ by \cref{def:surgery}.
+\end{proof}
+
+\Cref{prop:only-topological} is what makes a saddle-splay accounting possible at
+all. Whatever the other four moduli are, and however the surface is shaped, the
+discontinuity of the membrane energy along a pathway is $4\pi|\kbar|$ per
+surgery.
+
+\subsection{Energy of a pathway}
+
+\begin{theorem}\label{thm:energy}
+Let each surgery on class $c$ be weighted by a modulus $\kbar_c$, so that its
+saddle-splay energy is $4\pi|\kbar_c|$, and write $k_c = |\kbar_c|$. Then
+\begin{equation}\label{eq:energy}
+  E \;=\; 4\pi\,(k_\prox n_\prox + k_\dis n_\dis)
+  \;=\; 2\pi\bigl[(k_\prox + k_\dis)\,n \;+\; (k_\dis - k_\prox)\,\Delta\bigr].
+\end{equation}
+If $k_\prox = k_\dis = k$ then $E = 4\pi k n$, a function of the sum alone, and
+$\partial E / \partial \Delta = 0$.
+\end{theorem}
+
+\begin{proof}
+Substitute $n_\prox = (n - \Delta)/2$ and $n_\dis = (n + \Delta)/2$, which is
+\cref{thm:delta-surgeries}.
+\end{proof}
+
+\begin{corollary}\label{cor:resolution}
+Under a single modulus, two pathways with the same surgery number and different
+class imbalances have the same saddle-splay energy, and two pathways with the
+same imbalance and different surgery numbers do not. The energy and the class
+imbalance are independent coordinates on $(n_\prox, n_\dis)$.
+\end{corollary}
+
+By \cref{cor:resolution} the class imbalance records the information the
+saddle-splay term discards. By \cref{eq:energy} it enters the energy exactly
+when the two classes differ in modulus, with coefficient $2\pi(\kbar_\dis -
+\kbar_\prox)$. The same difference of moduli weights the transfer in
+\cref{thm:split}, where a common value cancels. One constant would therefore
+both give the energy of a rim's relaxation and allow $\Delta$ to be read from a
+measured energy.
+
+\Cref{eq:energy} is a statement about a pathway that passes through
+configurations at which the saddle-splay integrand is not a function, so it
+needs \cref{def:curvmeasure} to be well posed. What \cref{thm:energy} evaluates is
+$\mu(\Sigma_c)$, whose value is $2\pi\chi(\Sigma_c)$ at every instant including
+the singular ones, and \cref{cor:concentrate} is what extends it across them:
+the mass is what the class imbalance is read from and the density is what the
+limit loses. An energy that read the integrand pointwise would have nothing to
+evaluate at a surgery.
+
+\subsection{Rim energy against the measurement}\label{sec:barrier}
+
+\Cref{thm:energy} converts the surgery number into an energy through one
+constant. This subsection states the constant, computes the rest of the rim's
+energy, and identifies which of the two the measurements test.
+
+The monolayer saddle-splay modulus has been measured twice for lipids of the
+fusion-relevant class. Simulation of a closed membrane gives
+$\kbar_m/\kappa_m = -0.93 \pm 0.05$ \cite[p.~5]{HuBriguglioDeserno12}, and
+analysis of the lamellar-to-cubic transition of DOPE-Me gives $-0.83 \pm 0.08$
+\cite[p.~4, Eq.~12]{SiegelKozlov04}. The separation is $0.10$ against a combined
+uncertainty of $0.094$, so the two agree to $1.06$ standard deviations. Both lie
+inside the admissible range $(-1, 0)$ \cite{Shearman06}. Two is the number
+available: the width of the interval below is the uncertainty on those two
+measurements, and the methods proposed since report no value for these lipids,
+one measuring the modulus off a controlled change of topology
+\cite{GallagherDeserno26} and one off the stress--strain relation of a buckling
+disc \cite{WangJiangMaWu24}. With
+$\kappa_m = 9.66\,k_BT$, \cref{thm:shape} puts one surgery at $4\pi|\kbar_m|$,
+which is $91$ to $119\,k_BT$ across the two intervals.
+
+Those are monolayer quantities, and the fusion literature reports a bilayer
+one. The two accountings coincide. A bilayer fusion performs two surgeries, one
+on each class, so \cref{thm:energy} weighs it by $8\pi|\kbar_m|$ under a single
+modulus, and \cref{eq:bilayer} at $c_0 = 0$ gives $\kbar_{bi} = 2\kbar_m$, so
+the bilayer jump $-4\pi\kbar_{bi}$ is the same number and not a second estimate
+of it. Numerically it is $182$ to $238\,k_BT$, against the $250\,k_BT$ quoted
+from a bilayer modulus rounded to $-20\,k_BT$ \cite[p.~2]{Bottacchiari24};
+\cref{eq:bilayer} puts $\kappa_{bi}$ at $19.3\,k_BT$ here, and that rounding
+accounts for the difference. The two accountings agree identically because
+$K\dd A$ is the invariant of \cref{thm:offset}: the two leaflets contribute
+$2\kbar_m K$ at any offset, which is why \cref{eq:bilayer} has no correction in
+$\kbar$ and every correction in $\kappa$.
+
+By \cref{prop:only-topological} that quantity is a constant offset in the free
+energy of an open pore. It is not a barrier, and the state at which a nucleation
+barrier is reported has no rim: the free energy landscapes computed for
+eight biological membranes define $\Delta G_{\mathrm{nuc}}$ at a reaction
+coordinate $\xi_p = 0.92$, which is the state with a thin transmembrane water
+wire, while the toroidal pore appears only near $\xi_p \approx 1.5$
+\cite[pp.~3--4]{Starke25}. The quantity to compare against is the open-pore
+branch, and on that branch the saddle-splay term is one of two contributions.
+The other follows from the same geometry.
+
+\begin{proposition}\label{prop:rim-energy}
+Let the rim of \cref{thm:shape} have pore radius $R$ and tube radius $\ell$, and
+write $\rho = R/\ell > 1$. At $c_0 = \sigma = \Delta p = 0$,
+\begin{equation}\label{eq:rim-energy}
+  \mathcal{F}_{\mathrm{rim}}
+  \;=\; \pi\kappa\bigl[\rho^2 I(\rho) - 8\bigr] \;-\; 4\pi\kbar ,
+  \qquad
+  I(\rho) \;=\; \frac{2}{\sqrt{\rho^2-1}}
+    \Bigl[\pi - 2\arctan\sqrt{\tfrac{\rho-1}{\rho+1}}\,\Bigr] .
+\end{equation}
+Setting $v = \pi + w$ gives $I(\rho) = \int_{-\pi/2}^{\pi/2}(\rho - \cos
+w)^{-1}\dd w = \sum_{n \ge 0} c_n \rho^{-(n+1)}$ with
+$c_n = \int_{-\pi/2}^{\pi/2}\cos^n w \dd w > 0$, convergent for every $\rho > 1$,
+so
+\begin{equation}\label{eq:rim-tail}
+  \frac{\pi}{2\rho}
+  \;\le\; \rho^2 I(\rho) - \pi\rho - 2
+  \;\le\; \frac{\pi}{2(\rho-1)} ,
+\end{equation}
+and therefore
+\begin{equation}\label{eq:rim-split}
+  \mathcal{F}_{\mathrm{rim}}
+  \;=\; 2\pi R\cdot\frac{\pi\kappa}{2\ell}
+  \;-\; 2\pi\bigl(3\kappa + 2\kbar\bigr) \;+\; \pi\kappa\,r(\rho),
+  \qquad
+  \frac{\pi}{2\rho} \le r(\rho) \le \frac{\pi}{2(\rho-1)} .
+\end{equation}
+The $c_n$ do not sum, so $\mathcal{F}_{\mathrm{rim}} \to \infty$ as
+$\rho \to 1$.
+\end{proposition}
+
+\begin{proof}
+On the inner half of the torus $2H = (R + 2\ell\cos v)/\bigl(\ell(R+\ell\cos
+v)\bigr)$ and $\dd A = \ell(R+\ell\cos v)\dd v \dd\varphi$, so the bending
+density integrates to $(\pi\kappa/\ell)\int_{\pi/2}^{3\pi/2}
+(R+2\ell\cos v)^2/(R+\ell\cos v)\dd v$. The integrand divides exactly as
+$4\ell\cos v + R^2/(R+\ell\cos v)$, whose first part contributes $-8\ell$ and
+whose second contributes $R^2 I(\rho)/\ell$. The saddle-splay term is
+$-4\pi\kbar$ by \cref{thm:shape}. For \cref{eq:rim-tail}, the folded integrand
+expands as $\sum_n \cos^n w\,\rho^{-(n+1)}$, uniformly on $[-\pi/2,\pi/2]$ for
+$\rho > 1$; every $c_n$ is positive, which bounds the tail below by its first
+term $c_2/\rho = \pi/2\rho$, and the $c_n$ decrease, which bounds it above by
+$c_2\sum_{n\ge2}\rho^{1-n} = \pi/2(\rho-1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:free-rim}
+Let $\rho^\ast = 1.5985\ldots$ be the minimiser of $\rho^2 I(\rho)$. At fixed
+$R$, $\mathcal{F}_{\mathrm{rim}}$ is stationary in $\ell$ exactly at
+$\ell = R/\rho^\ast$, and there
+$\mathcal{F}_{\mathrm{rim}} = 3.79\ldots\kappa - 4\pi\kbar$, independent of $R$.
+A rim free to choose its tube radius has no line tension. At fixed $\ell$ the
+same $\rho^\ast$ is the stationary pore radius $R = \rho^\ast\ell$.
+\end{corollary}
+
+\begin{proof}
+At fixed $R$ the energy depends on $\ell$ through $\rho = R/\ell$ alone, so its
+stationary points in $\ell$ and in $\rho$ coincide, and the stationary value is
+$\pi\kappa[\rho^{\ast2}I(\rho^\ast) - 8] - 4\pi\kbar$, in which $R$ does not
+appear.
+\end{proof}
+
+\Cref{eq:rim-split} splits the rim energy into a part proportional to the rim
+length and a constant, and only the first is a line tension. That line tension
+is $\pi\kappa/2\ell$, which is the quantity the same source builds from one
+principal curvature $1/\ell$ over a cross-section of arc length $\pi\ell$ and
+correlates against its simulations at a coefficient of $0.97$
+\cite[Fig.~6h]{Starke25}; the two constructions agree where theirs is defined.
+At $\kappa_m = 9.66\,k_BT$ and
+$\ell = 1.4\,\mathrm{nm}$ it predicts $46\,\mathrm{pN}$, against a measured
+range of $40$ to $100\,\mathrm{pN}$ over the eight membranes.
+
+The saddle-splay term is $-4\pi\kbar$ at every $R$, so its derivative vanishes,
+and a line tension is a derivative. No measurement of a pore line tension bears
+on $\kbar$ at any radius or for any lipid.
+
+That settles the comparison. Of the two quantities reported, one cannot see the
+saddle-splay term and the other is recorded before the rim exists. Setting
+$4\pi|\kbar_m|$ against $\Delta G_{\mathrm{nuc}}$ compares a completed surgery's
+topological constant with a state that has not performed one, and the two do not
+measure the same thing. \Cref{fig:barrier-comparison} draws the rim energy with
+its two parts separated, which is where that is visible.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{figures/barrier-comparison.pdf}
+  \caption{The rim energy of \cref{eq:rim-energy} against pore radius at
+  $\kappa_m = 9.66\,k_BT$, $\ell = 1.4\,\mathrm{nm}$ and
+  $\kbar_m = -0.88\,\kappa_m$, with its two parts separated. Nothing is fitted.
+  The saddle-splay part is level, so it shifts the curve and never its slope,
+  and a fitted line tension measures the bending part alone. The dashed wedge
+is the measured range of line tensions, hinged on the model's own curve at the
+midpoint of the window over which the measurement is fitted, so what is compared
+is
+  the slope: the wedge rises where the model falls.}
+  \label{fig:barrier-comparison}
+\end{figure}
+
+What the measurement does bear on is the bending term, and there the agreement
+holds only where \cref{eq:rim-split} is derived. The reported line tensions are
+fitted over $1.6 \le R \le 2.6\,\mathrm{nm}$, which at $\ell = 1.4\,\mathrm{nm}$
+is $1.14 \le \rho \le 1.86$, and \cref{eq:rim-energy} is far from its asymptote
+there: it exceeds it by $86\%$ at the lower end, it turns at
+$R = 2.24\,\mathrm{nm}$ inside the window, and a fit across the window returns a
+negative slope. A rim of fixed tube radius therefore predicts a pore that widens
+on its own at exactly the radii where the measurement finds one that resists
+widening. That failure is entirely in the bending part, $\kbar$ contributing the
+same constant throughout.
+
+\Cref{cor:free-rim} says what the turning point is. At $\ell = 1.4\,\mathrm{nm}$
+it sits at $\rho^\ast\ell = 2.24\,\mathrm{nm}$, and it is the aspect ratio a rim
+would choose if its tube radius were free. Two things follow. A line tension
+exists at all only because $\ell$ is pinned at the monolayer thickness; a
+released rim has none. The pinned rim also has a stationary pore radius, so
+the model predicts a metastable open pore at $R = \rho^\ast\ell$, smaller for a
+thinner membrane. A metastable open pore is reported for exactly one of the
+membranes measured, the thinnest \cite[Fig.~3a]{Starke25}.
+
+Two remarks from the source point the same way. Helfrich theory ``may be taken
+as a series expansion of the free energy up to second order around a flat
+reference geometry; thus, whether the theory is applicable to a highly curved
+pore rim is unclear'' \cite[p.~7]{Starke25}, and the rim's curvature radius is
+$\ell$, the monolayer thickness itself. Its own bending prediction
+``overestimates the line tension by a factor of approximately two''
+\cite[p.~9]{Starke25}. Nothing in either remark is
+about $\kbar$.
+
+The saddle-splay term is also the term that model omits, and its authors say it
+should not be: the Gaussian modulus ``is potentially relevant for pore
+formation'' because ``the formation of a pore changes the topology of the
+membrane and involves the formation of an additional boundary''
+\cite[p.~7]{Starke25}.
+\Cref{prop:only-topological} supplies it, and by \cref{cor:norelax} and
+\cref{cor:offset} its value survives both a reshaping of the rim and a move to
+another surface inside the leaflet, neither of which the bending term survives.
+
+What remains empirical is the modulus. Whether $\kbar$ takes a different value
+on the highly curved set where the curvature concentrates is a question about
+lipids, and it is the question \cref{thm:energy} raises, which needs the two
+classes' moduli to differ. Testing it needs two things a slope cannot give: the
+$R$-independent offset of an open-pore branch, and a rim whose tube radius
+relaxes with the pore. The same tension appears in the literature: including the
+Gaussian term
+shifts published fusion pore energies by about $200\,k_BT$
+\cite[p.~6]{SiegelKozlov04}. Tilt, which lies outside a surface model, is the
+mode the nucleation free energy is found to track, at a coefficient of $0.96$
+against the tilt modulus \cite[Fig.~6g]{Starke25}, and at
+a trilaminar contact it contributes an amount equal to the bending contribution
+\cite[p.~12]{MarkinAlbanesi02}.
+
+\subsection{Tension and the pore barrier}\label{sec:tension}
+\Cref{prop:rim-energy} holds at $c_0 = \sigma = \Delta p = 0$, which is why it
+gives an energy and no barrier. Tension is the control an experiment turns,
+and restoring it costs one area computation. Opening a pore removes a disc of
+radius $R$ from each of the two leaflets the surgery joins and glues in the rim,
+so the area traded is
+\begin{equation}\label{eq:pore-area}
+  \Delta A \;=\; 2\pi\ell(\pi R - 2\ell) - 2\pi R^2
+  \;=\; 2\pi\ell^2\bigl(\pi\rho - 2 - \rho^2\bigr) ,
+\end{equation}
+negative for a wide pore, so tension favours widening. Two discs are why the
+quadratic has $2\pi$: $\sigma$ here is a monolayer tension and a symmetric
+bilayer's is twice it, which returns the classical coefficient. $\Delta p$
+couples to an enclosed volume, and a pore releases that constraint rather than
+paying against it, so it does not enter a planar landscape.
+
+\begin{proposition}\label{prop:pore-tension}
+With $\tau = \sigma\ell^2/\kappa$ the rim energy of \cref{prop:rim-energy}
+becomes
+\begin{equation}\label{eq:pore-tension}
+  \mathcal{F}_{\mathrm{rim}}(\rho)
+  \;=\; \pi\kappa\bigl[\rho^2 I(\rho) - 8\bigr] - 4\pi\kbar
+   \;+\; 2\pi\kappa\,\tau\bigl(\pi\rho - 2 - \rho^2\bigr) .
+\end{equation}
+It diverges as $\rho \to 1$, has a minimum near the $\rho^\ast$ of
+\cref{cor:free-rim}, a maximum at some $\rho_c > \rho^\ast$, and falls without
+bound beyond it. As $\tau \to 0$ the barrier between the two approaches
+$\pi^3\kappa/8\tau$, which is $\pi\gamma^2/\sigma_{\mathrm{bi}}$ at the line
+tension $\gamma = \pi\kappa/2\ell$ of \cref{eq:rim-split}.
+\end{proposition}
+
+\begin{corollary}\label{cor:barrier-kbar}
+The saddle-splay modulus enters \cref{eq:pore-tension} as a constant in $\rho$.
+It therefore moves neither $\rho^\ast$ nor $\rho_c$, and it cancels from the
+barrier $\mathcal{F}_{\mathrm{rim}}(\rho_c) - \mathcal{F}_{\mathrm{rim}}
+(\rho^\ast)$, which is a function of $\kappa$, $\ell$ and $\sigma$ alone.
+\end{corollary}
+
+Three quarters of a released rim's energy is the saddle-splay constant by
+\cref{cor:free-rim}, and none of it reaches the barrier to widening an existing
+pore. What $\kbar$ does move is the height of the whole open-pore branch above
+the intact membrane, so it enters a barrier measured from the intact state and
+not one measured from a pore. That first leg runs through the water wire of
+\cite[pp.~3--4]{Starke25}, which has no rim and which no surface model reaches.
+
+\begin{corollary}\label{cor:lysis}
+The minimum and the maximum meet where
+$\mathcal{F}_{\mathrm{rim}}' = \mathcal{F}_{\mathrm{rim}}'' = 0$, at
+$\rho = 1.7066$ and $\tau = 1.4769$. Beyond that tension the pore widens with no
+barrier at all, and the lysis tension is $\tau\kappa/\ell^2$.
+\end{corollary}
+
+At $\kappa_m = 9.66\,k_BT$ and $\ell = 1.4\,\mathrm{nm}$, $\kappa_m/\ell^2$ is
+$21.1\,\mathrm{mN/m}$, so \cref{cor:lysis} puts the monolayer lysis tension at
+$31.2$ and the bilayer one at $62.3\,\mathrm{mN/m}$, against the few
+$\mathrm{mN/m}$ at which vesicles of these lipids rupture. Those two numbers
+answer different questions. A spinodal is where the barrier reaches nothing; a
+measured rupture tension is where rupture proceeds at a rate, with a barrier of
+order $25\,k_BT$ still standing, so a spinodal has to lie above it. The
+inequality is the expected one and it tests nothing.
+
+What does test something is the barrier. At $\sigma_{\mathrm{bi}} =
+4.2\,\mathrm{mN/m}$ it is $311\,k_BT$ and at $2.1$ it is $683$, so on this
+landscape nothing nucleates at any tension an experiment reaches. The cause is
+not the rim drawn here. To leading order the barrier is
+$\pi\gamma^2/\sigma_{\mathrm{bi}}$, a function of the line tension alone, and at
+$\gamma = 35\,\mathrm{pN}$, the low end of the measured range quoted in
+\cref{sec:barrier}, it is still $180\,k_BT$ at $5\,\mathrm{mN/m}$. A barrier a
+laboratory timescale would cross needs $\gamma = 13\,\mathrm{pN}$, below that
+whole range. No repair to the bending geometry reaches it, and $\kbar$ has
+cancelled out of it by \cref{cor:barrier-kbar}, so neither modulus is the
+quantity at fault.
+
+What is at fault is the identification of the saddle. A gap between $300$ and
+$25\,k_BT$ is a factor $e^{275}$ in the rate, which is a statement that the
+membrane does not go this way, and no tuning closes it.
+\Cref{sec:barrier} reaches the same conclusion from the measurement and without
+any of this: $\Delta G_{\mathrm{nuc}}$ is defined at $\xi_p = 0.92$, a state
+with a water wire and no rim, while the toroidal pore appears only near
+$\xi_p \approx 1.5$ \cite[pp.~3--4]{Starke25}. The barrier is crossed before the
+rim exists. The rim is therefore a post-nucleation object, and the two arguments
+for that are independent: one counts the energy of the rim and one observes
+where the measurement is taken.
+
+\Cref{cor:free-rim} lets the tube radius follow the pore, and doing the same
+here changes the problem. At $\sigma = 0$ the energy is a function of $\rho$
+alone, both of its terms being scale invariant, so the scale is free; the
+tension term is not scale invariant, and it fixes one.
+
+\begin{proposition}\label{prop:critical-rim}
+Let $\mathcal{F}_{\mathrm{rim}}$ be stationary in $R$ and in $\ell$ together.
+Then the traded area \cref{eq:pore-area} vanishes, so
+\begin{equation*}
+  \rho^2 - \pi\rho + 2 \;=\; 0,
+  \qquad
+  \rho_c \;=\; \tfrac12\bigl(\pi + \sqrt{\pi^2-8}\bigr) \;=\; 2.2545\ldots,
+\end{equation*}
+the other root lying below $1$. Nothing enters $\rho_c$: neither modulus,
+neither length, the tension, nor any feature of the bending profile. The scale is
+$\ell_c = 0.9204\sqrt{\kappa/\sigma}$, the energy there is $6.9575\,\kappa -
+4\pi\kbar$ and no tension enters it, and the Hessian in
+$(R,\ell)$ has one negative eigenvalue.
+\end{proposition}
+
+\begin{proof}
+Write the energy as $\kappa g(R/\ell) + 2\pi\sigma(\pi\ell R - 2\ell^2 - R^2)$.
+Its two derivatives are $\kappa g'(\rho)/\ell + 2\pi\sigma\ell(\pi - 2\rho)$ and
+$-\kappa\rho g'(\rho)/\ell + 2\pi\sigma\ell(\pi\rho - 4)$, and $\rho$ times the
+first added to the second removes $g'$ and leaves $2\pi\sigma\ell(\pi\rho - 4 +
+\rho(\pi - 2\rho))$, which is twice \cref{eq:pore-area}. The scale then follows
+from either equation, $g'(\rho_c)$ being positive since $\rho_c$ lies above the
+minimum $\rho^\ast$. The traded area vanishing is what removes $\sigma$ from the
+value.
+\end{proof}
+
+The index is one within the two-parameter family of rims and the statement is
+about that family. A surface model has no coordinate for lipid tilt, hydration
+or a hydrophobic defect, and the paragraph above puts the membrane's own saddle
+among exactly those, so this is a critical point of the rim family and not a
+state the membrane occupies.
+
+That the critical energy is independent of the tension is another reading of the
+same fact: the critical rim sits where a pore trades no area, so tension does
+no work there and can only move the scale, as $\sqrt{\kappa/\sigma}$. At
+$\kappa_m = 9.66\,k_BT$ and $\kbar_m = -0.88\,\kappa_m$ the barrier is
+$174\,k_BT$, of which $107$ is the saddle-splay term. A relaxed rim reverses
+\cref{cor:barrier-kbar}: measured from the intact membrane rather than from an
+existing pore, $\kbar$ supplies three fifths of the barrier, and it is the
+quantity a composition moves.
+
+Which picture applies is a question about the lipid. A rim cannot relax past the
+molecule it is made of, so the relaxed critical rim is available only where
+$\ell_c \le \ell$, which at these parameters is $\sigma_{\mathrm{bi}} \ge
+35.7\,\mathrm{mN/m}$. Below that the critical tube radius exceeds the membrane's
+own half-thickness and the pinned picture is the physical one, which is the
+picture whose barrier is hundreds of $k_BT$. The two readings agree that a
+continuum rim does not nucleate a pore at any tension an experiment reaches, and
+they disagree about what would help: the pinned barrier does not see $\kbar$ at
+all, and the relaxed one is mostly $\kbar$.
+
+One consequence bears on what a composition can reach. A composition that lowers
+the open pore's energy, through $\kbar$ or through $\kappa$, acts on a state the
+membrane reaches after the barrier and not before it, so it moves the depth of
+the open-pore branch and leaves the nucleation rate where it was. The rate is
+set upstream of the rim, among the tilt, hydration and packing for which a
+surface model has no coordinate, and \cref{sec:limits} is where that boundary is
+drawn.

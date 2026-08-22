@@ -1,0 +1,787 @@
+\section{Dissipation and topology change}\label{sec:flow}
+
+\Cref{sec:swept} and \cref{sec:energy} give the energy of a pathway of a given
+surgery number, and nothing so far bounds that number. This section bounds it from the
+energy alone,
+and along the way closes the correction term left indefinite in
+\cref{prop:scal}.
+
+Throughout, $\Sigma(t)$ moves by a normal velocity of speed $v$, the second
+fundamental form is $h$ with $\operatorname{tr}h = 2H$, and
+$\mathcal{W}(\Sigma) = \int_\Sigma H^2 \dd A$. Under such a motion
+\begin{equation}\label{eq:evol}
+  \partial_t (\dd A) \;=\; -2Hv \dd A ,
+  \qquad
+  \partial_t (2H) \;=\; \Delta v + |h|^2 v .
+\end{equation}
+
+\subsection{Dissipation along the flow}
+
+\begin{definition}\label{def:flow}
+Let $C \subset L^2(\Sigma,\dd A)$ be the span of the densities conjugate to the
+constrained quantities, and let $P$ be the orthogonal projection onto
+$C^{\perp}$. The pathway is a \emph{constrained gradient flow} when
+$v = -P(\delta\mathcal{W})$, where
+$\delta\mathcal{W} = \Delta H + 2H(H^2 - K)$.
+\end{definition}
+
+\begin{proposition}\label{prop:dissip}
+Along a constrained gradient flow,
+\begin{equation*}
+  \frac{\dd}{\dd t}\,\mathcal{W}
+  \;=\; -\bigl\|P(\delta\mathcal{W})\bigr\|_{L^2}^2 \;\le\; 0 ,
+  \qquad
+  \int_0^T\!\!\int_{\Sigma(t)} v^2 \dd A \dd t \;=\; \mathcal{W}(0) - \mathcal{W}(T) .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The first variation pairs the gradient against the normal speed, so
+$\dd\mathcal{W}/\dd t = \langle \delta\mathcal{W}, v\rangle = -\langle
+\delta\mathcal{W}, P\delta\mathcal{W}\rangle$. Since $P = P^2 = P^{\!\top}$,
+that equals $-\|P\delta\mathcal{W}\|^2$, which is also $\|v\|^2$. Integrate in
+time.
+\end{proof}
+
+The projection is what makes \cref{prop:dissip} apply to a membrane. A vesicle
+conserves its enclosed volume and its area, and \cref{prop:third} below adds a
+third constraint; each removes one direction from the admissible velocities and
+none of them changes the sign.
+
+\subsection{Integral of the correction term}
+
+\Cref{eq:scal} has a term $2H\partial_t v - |\nabla v|^2$ of no fixed sign.
+Its time integral has one.
+
+\begin{proposition}\label{prop:byparts}
+For a closed surface moving by a normal velocity on $[0,T]$,
+\begin{equation}\label{eq:byparts}
+  \int_0^T\!\!\int_{\Sigma(t)}
+    \bigl(2H\,\partial_t v - |\nabla v|^2\bigr) \dd A \dd t
+  \;=\; \Bigl[\int_{\Sigma(t)} 2Hv \dd A\Bigr]_0^T
+  \;+\; 2\int_0^T\!\!\int_{\Sigma(t)} K v^2 \dd A \dd t .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cref{eq:evol}, $\partial_t(2H \dd A) = \bigl(\Delta v + (|h|^2 - 4H^2)v\bigr)
+\dd A$. Integrating the first term of the left side by parts in time therefore
+contributes $-\int\!\!\int v\Delta v - \int\!\!\int (|h|^2 - 4H^2)v^2$ together
+with the boundary term. On a closed surface $\int v \Delta v \dd A = -\int
+|\nabla v|^2 \dd A$, which cancels the kinetic term, and in two dimensions
+$4H^2 - |h|^2 = 2K$.
+\end{proof}
+
+\begin{corollary}\label{cor:rest-corr}
+Along a pathway at rest at both ends the correction is $2\int\!\!\int Kv^2$,
+negative exactly where the moving part of the surface is saddle-shaped. If $v$
+is constant over $\Sigma(t)$ at each instant it is $4\pi \int_0^T
+\chi(\Sigma(t))\,v^2 \dd t$.
+\end{corollary}
+
+\subsection{Slab geometry and its curvature bound}
+
+A bilayer is a slab. Its leaflets are the parallel surfaces of the
+mid-surface, and a parallel surface degenerates.
+
+\begin{definition}\label{def:slab}
+The \emph{slab} of half-thickness $\ell > 0$ about $\Sigma$ is the image of
+$\Sigma \times [-\ell, \ell]$ under $(x,s) \mapsto x + s\,\nu(x)$. It is
+\emph{nondegenerate} when that map is an immersion.
+\end{definition}
+
+\begin{lemma}\label{lem:noncollapse}
+The area element of the surface at distance $s$ is
+$\det(1 - sS)\dd A = (1 - 2Hs + Ks^2)\dd A$. A nondegenerate slab therefore has
+\begin{equation*}
+  |k_i| \;<\; \frac{1}{\ell}
+  \quad\text{on }\Sigma, \qquad\text{hence}\qquad
+  \sup_\Sigma |K| \;<\; \frac{1}{\ell^2},
+  \qquad \sup_\Sigma |h|^2 \;<\; \frac{2}{\ell^2}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The area factor is $(1-sk_1)(1-sk_2)$, equal to $1$ at $s = 0$. Immersion
+forbids either factor from vanishing on $[-\ell,\ell]$, so each keeps its sign
+there, which is $|s k_i| < 1$ for all $|s| \le \ell$.
+\end{proof}
+
+\Cref{lem:noncollapse} says that a membrane cannot bend more sharply than its
+own thickness. It is the statement a blow-up argument would otherwise have to
+assume, and here it is a property of the object.
+
+\begin{theorem}\label{thm:corr-bound}
+Along a constrained gradient flow of a nondegenerate slab of half-thickness at
+least $\ell$,
+\begin{equation*}
+  \left| 2\int_0^T\!\!\int_{\Sigma(t)} K v^2 \dd A \dd t \right|
+  \;\le\; \frac{2\bigl(\mathcal{W}(0) - \mathcal{W}(T)\bigr)}{\ell^2}
+  \;\le\; \frac{2\,\mathcal{W}(0)}{\ell^2} .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Bound $|K|$ by \cref{lem:noncollapse} and the remaining $\int\!\!\int v^2$ by
+\cref{prop:dissip}.
+\end{proof}
+
+\Cref{thm:corr-bound} takes $K$ in $L^\infty$ and $v^2$ in $L^1$, which is one
+end of a family. The other end is available and is sharper exactly where this
+paper works. It asks for the normal speed in $L^\infty$, and the slab supplies
+all of that but one term.
+
+\begin{lemma}\label{lem:speed}
+On a nondegenerate slab of half-thickness at least $\ell$,
+\begin{equation*}
+  \bigl|2H(H^2 - K)\bigr| \;\le\; \frac{8}{27\,\ell^{3}} ,
+\end{equation*}
+attained at $k_1 = 1/\ell$, $k_2 = -1/3\ell$. Along the flow of \cref{def:flow}
+with $P = 1$ it follows that
+\begin{align*}
+  \sup_\Sigma|v| \;&\le\; \sup_\Sigma|\Delta H| + \frac{8}{27\,\ell^{3}} , \\
+  \int_0^T \!\|\Delta H\|_{L^2}^2 \dd t
+  \;&\le\; 2\bigl(\mathcal{W}(0) - \mathcal{W}(T)\bigr)
+   \;+\; \frac{128}{729\,\ell^{6}}\!\int_0^T\!\! |\Sigma(t)| \dd t .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+In principal curvatures $2H(H^2-K) = \tfrac14 (k_1+k_2)(k_1-k_2)^2$. Every
+interior critical point of that on the box $|k_i| \le 1/\ell$ has $k_1 = k_2$,
+where it vanishes, so its maximum lies on the boundary, and there it is
+$\tfrac14(1+t)(1-t)^2\ell^{-3}$ over $t \in [-1,1]$, maximised at $t = -1/3$ with
+value $\tfrac{8}{27}\ell^{-3}$. \Cref{lem:noncollapse} puts the curvatures in
+that box. For the second statement, \cref{def:flow} gives
+$\Delta H = -v - 2H(H^2-K)$; take suprema for the first and $L^2$ norms for the
+second, using $(a+b)^2 \le 2a^2 + 2b^2$ and \cref{prop:dissip}.
+\end{proof}
+
+The area in \cref{lem:speed} follows from the constraints: \cref{prop:steiner}
+inverts to $|\Sigma| = \bigl(V - \tfrac43\pi\ell^3\chi\bigr)/2\ell$ at fixed
+enclosed volume, which \cref{def:flow} fixes. For $P \ne 1$ the same
+statements hold with $\lambda_0 + \lambda_1 H + \lambda_2 K$ added to $\Delta H$,
+where the multipliers are the coordinates of $(1-P)\delta\mathcal{W}$ in the
+basis of \cref{prop:third}; the slab bounds $H$ and $K$, and the multipliers are
+bounded by $\|\delta\mathcal{W}\|_{L^2}$ through the inverse Gram matrix of that
+basis, which is invertible away from the degeneracy noted after
+\cref{prop:third}.
+
+\begin{proposition}\label{prop:l1-bound}
+Along the same pathway,
+\begin{align*}
+  \left| 2\int_0^T\!\!\int_{\Sigma(t)} K v^2 \dd A \dd t \right|
+  \;&\le\; 2\,\sup|v|^2 \int_0^T \bigl(2\mathcal{W}(t) - 2\pi\chi(t)\bigr) \dd t \\
+  \;&\le\; 2\Bigl(\sup|\Delta H| + \tfrac{8}{27\ell^{3}}\Bigr)^{\!2}
+    \int_0^T \bigl(2\mathcal{W} - 2\pi\chi\bigr) \dd t .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+$|K| = |k_1k_2| \le \tfrac12(k_1^2 + k_2^2) = \tfrac12|h|^2$ pointwise, so
+$\int |K| \dd A \le \tfrac12 \mathcal{E} = 2\mathcal{W} - 2\pi\chi$ by
+\cref{lem:tsc}. Pair that against $\sup|v|^2$ and apply \cref{lem:speed}.
+\end{proof}
+
+Each of the two is sharper in a different regime. On a catenoid neck of waist
+$c$ the total absolute curvature is $4\pi\tanh\xi$, independent of $c$, while
+$\sup|K| = c^{-2}$, so the ratio of the two bounds grows without limit as the
+neck closes: curvature concentrates, and an $L^\infty$ norm is blind to a large
+value on a small set. On a sphere the two differ by the area alone.
+\Cref{thm:corr-bound} needs a curvature ceiling, which \cref{lem:noncollapse}
+supplies from the leaflet separation; \cref{prop:l1-bound} needs $\sup|\Delta
+H|$, which the rest of this subsection supplies. Each closes the gap the other
+leaves.
+
+What \cref{lem:speed} leaves is reached by differentiating the dissipation
+identity once more. The terms that appear are bounded by a ladder whose rungs the
+slab and \cref{lem:speed} already supply.
+
+\begin{proposition}\label{prop:ladder}
+Write $\Lambda = \|\Delta H\|_{L^2(\Sigma)}$. On a nondegenerate slab of
+half-thickness at least $\ell$,
+\begin{align*}
+  \|\nabla H\|_{L^2}^2 \;&\le\; \ell^{-1}|\Sigma|^{1/2}\,\Lambda , \\
+  \|\nabla^2 H\|_{L^2}^2 \;&=\; \Lambda^2 - \int_\Sigma K|\nabla H|^2 \dd A
+   \;\le\; \Lambda^2 + \ell^{-2}\|\nabla H\|_{L^2}^2 , \\
+  \|\nabla H\|_{L^4}^2 \;&\le\; \frac{1}{\sqrt{\pi}}
+   \bigl(\|\nabla H\|_{L^2}\|\nabla^2 H\|_{L^2}
+   + \ell^{-1}\|\nabla H\|_{L^2}^2\bigr) , \\
+  \|\nabla h\|_{L^2}^2 \;&=\; 4\|\nabla H\|_{L^2}^2
+   - 2\!\int_\Sigma \! H\operatorname{tr}h^3 \dd A
+   + \int_\Sigma \! |h|^4 \dd A
+   \;\le\; 4\|\nabla H\|_{L^2}^2 + \frac{8\,|\Sigma|}{\ell^{4}} .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The first is $\int|\nabla H|^2 = -\int H\Delta H$ on a closed surface with
+$\sup|H| < \ell^{-1}$ by \cref{lem:noncollapse}. The second is Bochner's identity
+in two dimensions, where the Ricci curvature is $Kg$, with $\sup|K| <
+\ell^{-2}$. The third is the Ladyzhenskaya interpolation, run through the sharp
+Michael--Simon Sobolev inequality
+\begin{equation}\label{eq:ms}
+  2\sqrt{\pi}\,\Bigl(\int_\Sigma f^2 \dd A\Bigr)^{1/2}
+  \;\le\; \int_\Sigma \sqrt{|\nabla f|^2 + 4f^2H^2} \dd A ,
+\end{equation}
+where $2|H|$ is the length of the mean curvature vector. It holds on a closed
+surface with the constant $n|B^n|^{1/n}$ at $n = 2$ \cite[Cor.~2]{Brendle21},
+and in codimension one because that corollary is stated in $\mathbb{R}^{n+2}$
+and a surface in $\mathbb{R}^3$ is one in $\mathbb{R}^4$. Take $f = |\nabla H|^2
++ \varepsilon$ and
+let $\varepsilon \to 0$: the square root is at most $|\nabla f| + 2f|H|$, while
+$|\nabla|\nabla H|^2| \le 2|\nabla H||\nabla^2 H|$ by Cauchy--Schwarz on the
+contracted index and $|H| < \ell^{-1}$. The fourth is Simons' identity
+$\Delta h_{ij} = \nabla_i\nabla_j(2H) + 2Hh_{ik}h^k_{\ j} - |h|^2 h_{ij}$,
+paired with $h^{ij}$ and integrated: the leading term is
+$2\int h^{ij}\nabla_i\nabla_j H = -4\int|\nabla H|^2$ by Codazzi's
+$\nabla^j h_{ji} = 2\nabla_i H$, and
+$2|H||\operatorname{tr}h^3| + |h|^4 \le 8\ell^{-4}$ pointwise on the box of
+\cref{lem:noncollapse}, attained at an umbilic corner.
+\end{proof}
+
+The fourth rung reaches the whole second fundamental form and not its trace.
+In two dimensions the two are independent: $\nabla(2K) = 8H\nabla H -
+2h^{jk}\nabla_i h_{jk}$, and the trace-free part of $\nabla h$ is unconstrained
+by $\nabla H$, so no bound of the form $|\nabla K| \le C|\nabla H|$ holds. The
+ladder terminates all the same: its top rung asks for nothing above $\Delta H$,
+which \cref{lem:speed} bounds in $L^2$ of spacetime.
+
+\begin{proposition}\label{prop:jacobi}
+The linearisation of $\delta\mathcal{W}$ in the normal direction $v$ is
+$L[v] = \tfrac12\Delta^2 v + a^{ij}\nabla_i\nabla_j v + b^k\nabla_k v + cv$ with
+\begin{align*}
+  a^{ij} \;&=\; (H^2 - 2K)\,g^{ij} \;+\; 2H h^{ij} , \\
+  b^k \;&=\; 6H\nabla^k H \;+\; 2h^{kj}\nabla_j H \;-\; 2\nabla^k K , \\
+  c \;&=\; 4H\Delta H + 2h^{ij}\nabla_i\nabla_j H - \Delta K + 6|\nabla H|^2
+   + 12H^4 - 14H^2K + 2K^2 .
+\end{align*}
+On a nondegenerate slab of half-thickness at least $\ell$ the coefficients obey
+\begin{equation*}
+  |a| \;\le\; \frac{2}{\ell^{2}} , \qquad
+  |b| \;\le\; \frac{C\,|\nabla h|}{\ell} , \qquad
+  |c| \;\le\; C\Bigl(\frac{|\nabla^2 H|}{\ell} + |\nabla h|^2
+    + \frac{1}{\ell^{4}}\Bigr) ,
+\end{equation*}
+the first two attained at $k_1 = -k_2 = \ell^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Under a normal motion $\delta g_{ij} = -2vh_{ij}$ and $\delta h_{ij} =
+\nabla_i\nabla_j v - v h_{ik}h^k_{\ j}$, whose trace is the second half of
+\cref{eq:evol}. These give $\delta K = 2H\Delta v - h^{ij}\nabla_i\nabla_j v +
+2HKv$ and, through $\delta\Gamma$ and Codazzi,
+$\delta(\Delta f) = 2vh^{ij}\nabla_i\nabla_j f + \langle 2h(\nabla v) -
+2H\nabla v + 2v\nabla H, \nabla f\rangle$. Apply both to
+$\delta\mathcal{W} = \Delta H + 2H(H^2 - K)$ and collect by the order of the
+derivative falling on $v$. For the bounds, $a$ is diagonal in principal
+directions with entries $H^2 - 2K + 2Hk_i$, whose modulus is at most $2\ell^{-2}$
+on the box of \cref{lem:noncollapse}; $b$ is a curvature against a first
+derivative of curvature, and $\nabla K$ is one by
+$\nabla(2K) = 8H\nabla H - 2h^{jk}\nabla h_{jk}$; and $\Delta K$ contains
+$|\nabla h|^2$ by the same identity differentiated once more.
+\end{proof}
+
+\begin{corollary}\label{cor:sphere-jacobi}
+On the round sphere of radius $r$, $b = c = 0$ and
+$L = \tfrac12\Delta^2 + r^{-2}\Delta$. Its eigenvalue on the $k$-th spherical
+harmonic is $\tfrac12\lambda_k(\lambda_k - 2r^{-2})$ with $\lambda_k =
+k(k+1)r^{-2}$, which vanishes exactly at $k \in \{0,1\}$ and is positive
+thereafter.
+\end{corollary}
+
+\begin{proof}
+The sphere is umbilic, so every derivative of curvature vanishes and the
+quartic $12H^4 - 14H^2K + 2K^2$ vanishes at $H^2 = K$; $a$ collapses to
+$r^{-2}g$.
+\end{proof}
+
+The kernel in \cref{cor:sphere-jacobi} is four-dimensional, spanned by the
+constant and the three linear spherical harmonics, and it is the tangent space
+at $\Sigma$ to the four-parameter family of round spheres: one dilation and
+three translations, both of which leave $\mathcal{W}$ at $4\pi$. That is the
+check on $c$. Any error in it moves the eigenvalue at $k = 1$ off zero and puts
+a translation outside the kernel.
+
+\begin{proposition}\label{prop:second-dissip}
+Along the flow of \cref{def:flow} with $P = 1$,
+\begin{equation*}
+  \frac{\dd^2}{\dd t^2}\mathcal{W}
+  \;=\; 2\int_\Sigma v\,L[v] \dd A \;+\; 2\int_\Sigma H v^3 \dd A ,
+\end{equation*}
+where $L$ is the operator of \cref{prop:jacobi}, and
+\begin{equation*}
+  \int_0^T \|\Delta v\|_{L^2}^2 \dd t
+  \;\le\; C\bigl(\ell, |\Sigma|, \mathcal{W}(0), \|v(0)\|_{L^2}\bigr) ,
+\end{equation*}
+so that $\int_0^T \sup_\Sigma |v|^2 \dd t < \infty$.
+\end{proposition}
+
+\begin{proof}
+$\dd\mathcal{W}/\dd t = -\int v^2 \dd A$ and $\partial_t(\dd A) = -2Hv\dd A$ by
+\cref{eq:evol}, so differentiating again gives $-2\int v\,\partial_t v + 2\int
+Hv^3$, and $\partial_t v = -L[v]$. Integrating in time,
+$\int_0^T 2\int v L[v] = \|v(0)\|_{L^2}^2 - \|v(T)\|_{L^2}^2 - 2\int_0^T\!\int
+Hv^3$. The principal part contributes $\int(\Delta v)^2$ after two integrations
+by parts. Of the rest, $|\int v\,a\nabla^2 v| \le 2\ell^{-2}\|v\|_{L^2}
+\|\nabla^2 v\|_{L^2}$ with $\|\nabla^2 v\|_{L^2}^2 \le \|\Delta v\|_{L^2}^2 +
+\ell^{-2}\|\nabla v\|_{L^2}^2$ by Bochner;
+$|\int v\,b\cdot\nabla v| \le \|b\|_{L^2}\|v\|_{L^4}\|\nabla v\|_{L^4}$ with
+$\|b\|_{L^2} \le C\ell^{-1}\|\nabla h\|_{L^2}$, which is the fourth rung of
+\cref{prop:ladder}; and the term of $c$ containing $\Delta K$ moves both
+derivatives onto $v^2$, since $\int (\Delta K) v^2 = \int K\,\Delta(v^2) =
+2\int K\bigl(v\Delta v + |\nabla v|^2\bigr)$, which \cref{lem:noncollapse}
+bounds and which removes $|\nabla h|^2$ from the estimate altogether. The
+surviving terms of $c$ pair $\|\Delta H\|_{L^2}$, $\|\nabla^2 H\|_{L^2}$ and
+$\|\nabla H\|_{L^4}^2$ against $\|v\|_{L^4}^2$, all rungs of
+\cref{prop:ladder}. Finally $|\int Hv^3| \le \ell^{-1}\|v\|_{L^2}\|v\|_{L^4}^2$
+with $\|v\|_{L^4}^2 \le \pi^{-1/2}(\|v\|_{L^2}\|\nabla v\|_{L^2} +
+\ell^{-1}\|v\|_{L^2}^2)$, which is \cref{eq:ms} at $f = v^2 + \varepsilon$, and
+$\|\nabla v\|_{L^2}^2 \le
+\|v\|_{L^2}\|\Delta v\|_{L^2}$. Young's inequality puts each under any
+prescribed fraction of $\|\Delta v\|_{L^2}^2$, and \cref{prop:dissip} bounds
+$\|v\|_{L^2}$. The last statement is the Sobolev embedding $H^2(\Sigma)
+\hookrightarrow C^0(\Sigma)$ in two dimensions.
+\end{proof}
+
+Every coefficient in \cref{prop:second-dissip} is bounded by
+\cref{lem:noncollapse} and \cref{prop:ladder}, so the estimate rests on the slab
+and on the flow. The one quantity it takes from outside is the constant of
+\cref{eq:ms}, which is $2\sqrt{\pi}$ and is sharp, attained on the flat disc and
+on nothing else \cite[Thm.~3]{Brendle21}. With it, \cref{prop:l1-bound} closes.
+
+\begin{corollary}\label{cor:l1-closed}
+\begin{equation*}
+  \left| 2\int_0^T\!\!\int_{\Sigma(t)} K v^2 \dd A \dd t \right|
+  \;\le\; 2\bigl(2\mathcal{W}(0) - 2\pi\min_t\chi(t)\bigr)
+    \int_0^T \sup_{\Sigma(t)} |v|^2 \dd t ,
+\end{equation*}
+and the right side is finite by \cref{prop:second-dissip}.
+\end{corollary}
+
+The supremum belongs inside the time integral, which is all
+\cref{prop:l1-bound} ever needed and is strictly less than a supremum over
+spacetime. That is where the gap was: \cref{prop:dissip} controls $v$ in $L^2$
+of spacetime and never in $L^\infty_t$, so a bound written with $\sup_t$ rests
+on more than the flow supplies.
+
+The asymmetry follows from which norms the flow supplies. H\"older at
+conjugate exponents bounds the correction by
+$\|K\|_{L^p}\|v\|_{L^{2p'}}^2$, and the curvature side is available at every $p$,
+since $|K|^p \le \|K\|_\infty^{p-1}|K|$ pointwise gives
+$\|K\|_{L^p} \le \ell^{-2(1-1/p)}(2\mathcal{W}-2\pi\chi)^{1/p}$, interpolating
+\cref{lem:noncollapse} at $p = \infty$ with \cref{prop:l1-bound} at $p = 1$.
+The speed side is available at $p = \infty$ alone, since $\|v\|_{L^2}$ over
+spacetime is what \cref{prop:dissip} supplies and every finite $p$ asks for a
+higher norm. The family therefore has one computable member, which is
+\cref{thm:corr-bound}, and \cref{prop:l1-bound} complements it without
+improving on it. What \cref{cor:l1-closed} changes is a different thing: it
+removes the supremum over spacetime, which is the one quantity the flow never
+controls, and leaves the second member conditional on the form of $L$ alone.
+
+A neck of waist radius $c$ has $|k| = 1/c$ there, so a nondegenerate slab
+requires $c > \ell$: the neck cannot close, and a pathway must be cut at the
+leaflet separation. The embeddedness condition of the rim in \cref{sec:rim}
+floors a pore at the same length, so one cutoff serves both.
+
+\begin{proposition}\label{prop:steiner}
+The slab has volume $V = 2\ell A + \tfrac{4}{3}\pi \ell^3 \chi(\Sigma)$. At fixed
+$V$ and fixed $\ell$ a surgery changes the area by
+$\Delta A = -\tfrac{2}{3}\pi \ell^2\,\Delta\chi$.
+\end{proposition}
+
+\begin{proof}
+Integrate the area factor of \cref{lem:noncollapse} over $s \in [-\ell,\ell]$.
+The term linear in $s$ is odd and drops, leaving $2\ell + \tfrac{2}{3}\ell^3 K$
+pointwise, and $\mu(\Sigma) = 2\pi\chi$.
+\end{proof}
+
+A surgery therefore costs a definite area, set by the thickness alone: at
+$\ell = 1.5\,\mathrm{nm}$ a pinch moves $4\pi\ell^2/3 \approx 9.4\,\mathrm{nm}^2$,
+some twenty-six lipid head groups. A surface model cannot see this, the shift
+vanishing with $\ell$.
+
+\begin{corollary}\label{cor:areadiff}
+The two leaflets differ in area by
+$\;A_+ - A_- = -4\ell \int_\Sigma H \dd A$.
+\end{corollary}
+
+\begin{proof}
+Subtract the two area elements $\bigl(1 \mp 2H\ell + K\ell^2\bigr)\dd A$ and
+integrate.
+\end{proof}
+
+\Cref{cor:areadiff} is the relation on which area-difference elasticity is built
+\cite[Eq.~2.4]{MiaoSeifertWortisDobereiner94}, obtained here from
+\cref{lem:noncollapse}. Its left side counts lipids and its right side is a
+geometric invariant of the mid-surface, and $\ell$ converts one into the other.
+
+\begin{proposition}\label{prop:third}
+Under a normal motion of a closed surface,
+\begin{equation*}
+  \delta \int_\Sigma \dd A \;=\; -\int_\Sigma 2Hv \dd A ,
+  \qquad
+  \delta \int_\Sigma H \dd A \;=\; -\int_\Sigma K v \dd A ,
+\end{equation*}
+and $\delta \operatorname{vol} = \int_\Sigma v \dd A$. The three constrained
+quantities are therefore conjugate to $1$, $2H$ and $K$.
+\end{proposition}
+
+\begin{proof}
+The first and third are \cref{eq:evol} and the divergence theorem. For the
+second, \cref{eq:evol} gives $\partial_t (H \dd A) = \bigl(\tfrac12\Delta v +
+(\tfrac12 |h|^2 - 2H^2)v\bigr)\dd A$, and $\tfrac12|h|^2 - 2H^2 = -K$ in two
+dimensions, while $\int \Delta v \dd A = 0$.
+\end{proof}
+
+Lipids do not exchange between leaflets on the timescale of a pathway, so $A_+ -
+A_-$ is fixed, so $\int H \dd A$ is fixed by \cref{cor:areadiff}. The three
+constraints of \cref{def:flow} are thus conjugate to $1$, $H$ and $K$, and they
+span a three-dimensional subspace except where $K$ is an affine function of $H$
+pointwise. Spheres, cylinders and tori of revolution all satisfy such a
+relation, so the degeneracy is common.
+
+\subsection{Total squared curvature and the confinement of events}
+
+\begin{definition}\label{def:tsc}
+The \emph{total squared curvature} of a configuration is
+$\;\mathcal{E}(\Sigma) = \int_\Sigma |h|^2 \dd A$.
+\end{definition}
+
+\begin{lemma}\label{lem:tsc}
+$\mathcal{E} = 4\mathcal{W} - 4\pi\chi$, it is invariant under
+$\Sigma \mapsto \mu\Sigma$, and $\mathcal{E} \ge 2\mathcal{W} \ge 8\pi m$ for a
+configuration of $m$ components.
+\end{lemma}
+
+\begin{proof}
+$|h|^2 = 4H^2 - 2K$ and $\mu(\Sigma) = 2\pi\chi$ by \cref{def:curvmeasure},
+which is what the second term means at a configuration with joins. Both terms
+are
+scale invariant. Pointwise $k_1^2 + k_2^2 \ge \tfrac12 (k_1+k_2)^2$, and
+$\mathcal{W} \ge 4\pi$ on each closed component \cite{Willmore65}.
+\end{proof}
+
+Scale invariance is what a blow-up argument requires of $\mathcal{E}$, and
+neither the area nor the enclosed volume has it. A catenoid of any waist has
+$\mathcal{E} = 8\pi$, and the part of it within half-height $\xi c$ has
+$8\pi\tanh\xi$, the same function of the same neck parameter that governs the
+saddle-splay accrual and the bending energy of the capped neck. A pinching neck
+therefore concentrates $8\pi$ of $\mathcal{E}$ into a ball of shrinking radius,
+and by \cref{lem:noncollapse} it stops short of doing so.
+
+\begin{theorem}\label{thm:confine}
+Let $\mathcal{W}$ be nonincreasing along a pathway. Every surgery occurs at a
+time in $\{t : \mathcal{W}(t) \ge 8\pi\}$, which is an initial interval. Once the
+energy falls below $8\pi$ the diffeomorphism type of $\Sigma(t)$ is constant,
+and below $2\pi^2$ every component is a sphere.
+\end{theorem}
+
+\begin{proof}
+A surgery passes through a configuration with a point of multiplicity two, where
+$\mathcal{W} \ge 8\pi$ \cite[Thm.~6]{LiYau82}. The limit configuration is not
+smooth, so the bound is applied to it in the setting of \cref{def:curvmeasure},
+where \cref{cor:concentrate} preserves the total mass through the degeneration
+and lower semicontinuity of $\mathcal{W}$ extends the inequality to the limit. A
+nonincreasing function is below $8\pi$ on a terminal interval. The second
+statement is the genus bound of \cite{MarquesNeves14}.
+\end{proof}
+
+\begin{theorem}\label{thm:event-numbers}
+Write $m(t)$ for the number of components. Then $m(t) \le \mathcal{W}(0)/4\pi$
+throughout. A pathway on which no component splits performs at most
+$m(0) - 1 \le \mathcal{W}(0)/4\pi - 1$ merges, and a pathway on which none merge
+performs at most $\mathcal{W}(0)/4\pi - m(0)$ splits. A pathway with both
+satisfies only the difference of the two numbers.
+\end{theorem}
+
+\begin{proof}
+The first is \cref{lem:tsc}. A merge lowers $m$ by one and $m \ge 1$, which
+gives the second. A split raises $m$ by one and lowers $\mathcal{E}$ by $8\pi$,
+since $\chi$ rises by $2$ while $\mathcal{W}$ is continuous across the cut, so
+$n$ splits require $\mathcal{E}(0) - 8\pi n \ge 8\pi(m(0) + n)$ by
+\cref{lem:tsc}; with $\chi(0) = 2m(0)$ that is the third. A merge raises
+$\mathcal{E}$ by $8\pi$ and a split restores a component, so an interleaved
+pathway satisfies $m(0) - 1 \ge \#\text{merges} - \#\text{splits}$ and no more.
+\end{proof}
+
+Both bounds are attained. For $k$ round vesicles $\mathcal{W}(0) = 4\pi k$ and
+\cref{thm:event-numbers} returns exactly the $k-1$ merges they need; for one round
+sphere it returns no splits, and for a dumbbell at $\mathcal{W} = 8\pi$ exactly
+one.
+
+\begin{remark}\label{rem:driving}
+\Cref{thm:confine} and \cref{thm:event-numbers} need only that $\mathcal{W}$ is
+nonincreasing, which \cref{prop:dissip} supplies for any number of constraints.
+An external force $f$ not derived from the energy gives
+$\dd\mathcal{W}/\dd t = -\|P\delta\mathcal{W}\|^2 + \langle \delta\mathcal{W},
+f\rangle$, and for $f = 2\,\delta\mathcal{W}$ that is
+$\|P\delta\mathcal{W}\|^2 + 2\|(1-P)\delta\mathcal{W}\|^2 > 0$. A membrane that
+fuses more often than \cref{thm:event-numbers} allows is therefore being driven, and
+the work done on it is at least $4\pi\kappa_m$ per event beyond the bound.
+\end{remark}
+
+\subsection{Minimisers and the flow}\label{sec:minflow}
+
+The same threshold appears throughout the literature. Three numbers order the
+Willmore energy of a closed surface, and each is attained: $4\pi$ at the round
+sphere and nowhere else \cite{Willmore65}, $2\pi^2$ at the Clifford torus and
+nowhere else in positive genus \cite{MarquesNeves14}, and $8\pi$ as a floor at
+any point of multiplicity two \cite[Thm.~6]{LiYau82}. They are distinct and in
+that order, $4\pi < 2\pi^2 < 8\pi$.
+
+The genus-one minimum sits below the threshold. A torus can therefore exist at
+energies at which \cref{thm:confine} forbids any event, so the threshold is a
+statement about events and not about genus: it bounds when the type may change,
+never which types occur. That is the sense in which $\Delta$ and $\mathcal{W}$
+are independent coordinates, as \cref{cor:resolution} has it for $\Delta$ and
+the energy.
+
+The same number arrives from the evolution. The Willmore flow from initial data
+of small energy exists for all time and converges to a round sphere
+\cite{KuwertSchatzle01}, and the threshold for that is $8\pi$, since the only
+Willmore spheres below $8\pi$ in energy are the round ones \cite{Bryant84}. A
+surface below $8\pi$ therefore flows to a sphere without changing type, which is
+\cref{thm:confine} read forwards in time. The static route through
+\cite{LiYau82} and the dynamic route through \cite{KuwertSchatzle01} give the
+same $8\pi$, and \cref{thm:event-numbers} is the counting form of it.
+
+The constrained problem is settled at every genus. At fixed isoperimetric ratio
+a minimiser of sphere type exists at every ratio \cite{Schygulla12}; at genus
+$\mathrm{g} \ge 1$ one exists at every ratio at which the constrained infimum
+lies below $8\pi$ \cite[Thm.~1.2]{KellerMondinoRiviere14}; and that condition
+holds at every genus and every ratio in $(0,1)$, by a comparison surface built
+from catenoidal bridges over a solution of the linearised Willmore equation
+\cite[Thm.~1.2]{KusnerMcGrath21}. Under the constraints of \cref{def:flow} the
+matching statement is available at fixed area and fixed total mean curvature
+\cite[Thm.~1.1]{ScharrerWest25}, which by \cref{cor:areadiff} is fixed area
+difference, and for the full \cref{eq:ch} at sphere type
+\cite{MondinoScharrer20}. For the constrained gradient flow of \cref{eq:ch},
+global existence and convergence are proved below computed energy thresholds
+\cite{RuppScharrerSchlierf24}. The threshold in every one of these is $8\pi$,
+which is \cref{thm:confine}'s. Each fixes the topology. A pathway does not, and
+\cref{sec:limits} returns to what that costs.
+
+\subsection{Cost of a cut}\label{sec:cut}
+
+\Cref{sec:swept} splits the surgery number between the classes and
+\cref{sec:energy} gives its energy. One number is left, and
+\cref{thm:event-numbers} is finite as soon as it is positive.
+
+\begin{proposition}\label{prop:count-eta}
+Let $t_1 < \dots < t_N$ be the event times of a pathway along which
+$\mathcal{W}$ is nonincreasing, and suppose
+$\mathcal{W}(t_i) - \mathcal{W}(t_{i+1}) \ge \eta > 0$ for each $i$. Then
+\begin{equation*}
+  N \;\le\; 1 + \frac{\mathcal{W}(0) - 8\pi}{\eta} .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Every $t_i$ lies in $\{\mathcal{W} \ge 8\pi\}$ by \cref{thm:confine}, so the
+$N-1$ drops sum to at most $\mathcal{W}(t_1) - \mathcal{W}(t_N) \le
+\mathcal{W}(0) - 8\pi$.
+\end{proof}
+
+The interleaved case, which \cref{thm:event-numbers} constrains only through the
+difference of the two counts, therefore needs a floor on the dissipation between
+consecutive events. The slab supplies one. A pathway on a nondegenerate slab
+never pinches, since \cref{lem:noncollapse} floors every neck at $\ell$, so an
+event is a cut made at a finite scale, and not a singularity of the flow. A cut
+has a computable cost.
+
+Write $\kappa[\gamma] = \oint_\gamma k_g \dd s$ for the total geodesic curvature
+of a seam, taken with the conormal pointing into the region named.
+
+\begin{lemma}\label{lem:cap}
+Let $D \subset \Sigma$ be a disc. Then
+\begin{equation*}
+  \mathcal{W}(D) \;\ge\; 2\pi - \kappa[\partial D] ,
+\end{equation*}
+with equality exactly when $D$ is umbilic. The flat disc and every spherical cap
+attain it.
+\end{lemma}
+
+\begin{proof}
+$H^2 - K = \bigl(\tfrac12(k_1-k_2)\bigr)^2 \ge 0$ pointwise, so
+$\mathcal{W}(D) \ge \int_D K \dd A$, and Gauss--Bonnet on a disc gives
+$\int_D K \dd A = 2\pi\chi(D) - \kappa[\partial D]$ with $\chi(D) = 1$. Equality
+forces $k_1 = k_2$ throughout. On a sphere of radius $a$ the cap of polar
+half-angle $\theta$ has $\mathcal{W} = 2\pi(1 - \cos\theta)$ against a seam
+of $2\pi\cos\theta$, which sum to $2\pi$ at every $\theta$; the seam is a
+geodesic at $\theta = \pi/2$ alone, and the flat disc has nothing against a seam
+of $2\pi$.
+\end{proof}
+
+A seam term is constrained by what the merge puts on the other side of it, and
+the two seams of a merge bound the tube.
+
+\begin{lemma}\label{lem:seam}
+Form $\Sigma'$ from $\Sigma$ by removing two discs $D_\pm$ and gluing an annulus
+$N$ along $\partial D_+ \cup \partial D_-$, with $\Sigma'$ of class $C^1$ across
+both seams. Then
+\begin{equation*}
+  \kappa[\partial D_+] + \kappa[\partial D_-] \;=\; -\!\int_N K \dd A .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $\Sigma_r = \Sigma \setminus (D_+ \cup D_-)$, the part both surfaces
+retain. Along either seam the tangent plane of $N$ agrees with that of
+$\Sigma_r$, and so with that of the disc removed, since both surfaces are $C^1$
+there, so a seam has one geodesic curvature up to the conormal. The annulus
+occupies the side of the seam its disc vacated, which is the side away from
+$\Sigma_r$, so the conormal into $N$ is the conormal into that disc, with the
+same sign. Gauss--Bonnet on $N$ reads $\int_N K \dd A + \kappa[\partial N] =
+2\pi\chi(N) = 0$, and $\kappa[\partial N]$ is the sum above.
+\end{proof}
+
+A pore fixes the sign, both of its terms being elementary. Its two removed discs
+are flat, so each seam term is $2\pi$ by Gauss--Bonnet and their sum is $4\pi$,
+while the rim it glues in has $\int_N K \dd A = -4\pi$ by \cref{lem:rim},
+whatever its profile and radii. A cut whose seams are geodesics into a tube of
+vanishing Gaussian curvature reports nothing here, both sides being zero.
+
+\begin{theorem}\label{thm:floor}
+Let a merge remove two discs $D_\pm \subset \Sigma$ and glue in a tube $N$ as in
+\cref{lem:seam}. Then
+\begin{equation*}
+  \mathcal{W}(\Sigma) - \mathcal{W}(\Sigma')
+  \;\ge\; 4\pi - \int_N \bigl(H^2 - K\bigr) \dd A ,
+\end{equation*}
+an equality when both discs are umbilic. The integrand is nonnegative, so the
+drop never exceeds $4\pi$; it exceeds $4\pi - |N|/\ell^2$, and so is positive
+whenever the tube has area below $4\pi\ell^2$.
+\end{theorem}
+
+\begin{proof}
+$\mathcal{W}(\Sigma) - \mathcal{W}(\Sigma') = \mathcal{W}(D_+) +
+\mathcal{W}(D_-) - \mathcal{W}(N)$, each disc obeys \cref{lem:cap}, and
+\cref{lem:seam} moves the two seam terms onto the tube, where they join
+$\mathcal{W}(N)$ as the single integrand $H^2 - K$. That integrand is
+$\bigl(\tfrac12(k_1-k_2)\bigr)^2$, which is half the squared trace-free second
+fundamental form and is at most $\ell^{-2}$ on the box of
+\cref{lem:noncollapse}, attained at $k_1 = -k_2 = \ell^{-1}$. For sharpness, two
+round vesicles of radius $c$ joined along their equators by a cylinder of radius
+$c$ and length $L$ have $4\pi + \pi L/2c$ against the $8\pi$ they had apart, a
+drop of $4\pi - \pi L/2c$ which is the bound exactly, the caps being
+umbilic, and which reaches $4\pi$ as the two touch.
+\end{proof}
+
+Writing $\mathring{h} = h - Hg$ for the trace-free part of the second
+fundamental form, $H^2 - K = \tfrac12|\mathring{h}|^2$, and $\int|\mathring
+h|^2$ is invariant under conformal maps of the ambient space. Seams that are
+geodesics give $\int_N K \dd A = 0$ and return $4\pi - \mathcal{W}(N)$, so the
+general form contains that one and sharpens it, the tube's Willmore energy
+giving way to its conformally invariant part. At $\ell = 1.4\,\mathrm{nm}$ the
+area condition is a tube below $24.6\,\mathrm{nm}^2$, which at radius $\ell$ is
+a length below $2.8\,\mathrm{nm}$, and a fusion stalk is that object.
+
+\begin{corollary}\label{cor:pore-floor}
+The pore of \cref{thm:shape} attains \cref{thm:floor}, and the value attained is
+$-\mathcal{W}(N)$, the bending part of \cref{eq:rim-energy} divided by $2\kappa$.
+A pore costs bending energy and releases none.
+\end{corollary}
+
+\begin{proof}
+The two discs a pore removes are flat, hence umbilic, which is the equality case
+of \cref{lem:cap}, and each has a seam term of $2\pi$. Its rim has $\int_N K \dd
+A = -4\pi$ by \cref{lem:rim} whatever its profile and radii, which
+is $-(2\pi + 2\pi)$ as \cref{lem:seam} requires. The floor is then
+$4\pi - \bigl(\mathcal{W}(N) + 4\pi\bigr) = -\mathcal{W}(N)$, and
+$\mathcal{W}(D_+) + \mathcal{W}(D_-) - \mathcal{W}(N) = -\mathcal{W}(N)$ is the
+change itself.
+\end{proof}
+
+At the aspect ratio $\rho^\ast$ of \cref{cor:free-rim} that is
+$-1.895$, so a released rim costs $3.79\kappa$ in bending, which is
+\cref{cor:free-rim} reached along a second route.
+
+A minimal tube shows how much the seams can cost. A catenoid has $H \equiv 0$
+and $K < 0$ everywhere, so a catenoidal neck of waist $a$ and half-height $w$
+has $\int_N K \dd A = -4\pi\tanh(w/a)$, its seams contribute $4\pi\tanh(w/a)$
+between them, and the floor is $4\pi\bigl(1 - \tanh(w/a)\bigr)$: positive at
+every
+finite length and decaying as the neck draws out. That the seam sum is nonzero
+is exactly what stops a catenoidal neck from meeting both its seams as
+geodesics, so a hypothesis of a geodesic cut would exclude the minimal tube
+outright. The floor $4\pi$ is the constant in
+the connected-sum inequality $\mathcal{W}(\Sigma_1 \# \Sigma_2) <
+\mathcal{W}(\Sigma_1) + \mathcal{W}(\Sigma_2) - 4\pi$
+\cite[Thm.~1.2]{ScharrerWest25}, strict there because the round sphere is
+excluded and attained here because it is not.
+
+The same family settles the area threshold of \cref{thm:floor} in terms of the
+rims alone. Write $\xi = w/a$ for the neck parameter, as elsewhere in this
+section.
+
+\begin{corollary}\label{cor:ring-radius}
+A catenoidal tube of waist $a$ and half-height $w$ spans two coaxial circles of
+radius $r = a\cosh\xi$, and
+\begin{equation*}
+  |N| \;\le\; 2\xi_\ast\,\pi r^2 \;=\; 2.39936\,\pi r^2 ,
+  \qquad \xi_\ast \tanh \xi_\ast = 1 ,
+\end{equation*}
+with equality exactly at $\xi = \xi_\ast = 1.19968\ldots$. The drop of
+\cref{thm:floor} is therefore positive for every catenoidal tube whose rims
+satisfy $r < \ell\sqrt{2/\xi_\ast} = 1.29117\,\ell$, whatever its length.
+\end{corollary}
+
+\begin{proof}
+The tube has area $\pi a^2(2\xi + \sinh 2\xi)$ and rim radius $a\cosh\xi$, so
+\begin{equation*}
+  \frac{|N|}{\pi r^2} \;=\; \frac{2\xi + \sinh 2\xi}{\cosh^2 \xi}
+  \;=\; 2\xi \operatorname{sech}^2 \xi + 2\tanh\xi ,
+\end{equation*}
+whose derivative is $4\operatorname{sech}^2\xi\,(1 - \xi\tanh\xi)$. The factor
+$\xi\tanh\xi$ is a product of positive increasing functions, so it meets $1$
+once, the derivative changes sign once, and the ratio has a single maximum, at
+$\xi_\ast$. There $\tanh\xi_\ast = 1/\xi_\ast$ and
+$\operatorname{sech}^2\xi_\ast = 1 - \xi_\ast^{-2}$, so the ratio collapses to
+$2\xi_\ast$. The second statement is $2\xi_\ast \pi r^2 < 4\pi\ell^2$ against
+\cref{thm:floor}.
+\end{proof}
+
+The extremal tube is the longest one that exists. The same $\xi_\ast$ is where
+$w/r = \xi\operatorname{sech}\xi$ is stationary, which is the classical fold
+beyond which no catenoid spans a given pair of rings, so the case deciding the
+threshold is the limiting member of the family and not an interior one.
+
+The hypothesis of the next theorem should be read against that. \Cref{thm:floor}
+returns $4\pi$ only where the tube's trace-free curvature integrates to nothing,
+which on an annulus is the vanishing tube of the family above, and the integrand
+$\bigl(\tfrac12(k_1-k_2)\bigr)^2$ is largest exactly at $k_1 = -k_2$, the shape
+a neck takes. A stalk at the area threshold above leaves little of the floor.
+What follows therefore describes pathways whose necks are small against $\ell$,
+and \cref{prop:count-eta} is what a smaller $\eta$ leaves.
+
+\begin{theorem}\label{thm:count-total}
+Along a pathway on which $\mathcal{W}$ is nonincreasing and every merge meets
+\cref{thm:floor} with $\eta \ge 4\pi$, the total number of events is at most
+\begin{equation*}
+  \frac{\mathcal{E}(0) - 8\pi}{8\pi}
+  \;=\; \frac{\mathcal{W}(0)}{2\pi} - \frac{\chi(0)}{2} - 1 ,
+\end{equation*}
+and this is attained: $k$ round vesicles give exactly $k-1$.
+\end{theorem}
+
+\begin{proof}
+$\mathcal{E} = 4\mathcal{W} - 4\pi\chi$ by \cref{lem:tsc}, so an event changes it
+by $4\Delta\mathcal{W} - 4\pi\Delta\chi$. A split raises $\chi$ by $2$ and
+cannot raise $\mathcal{W}$, so it lowers $\mathcal{E}$ by at least $8\pi$; a
+merge lowers $\chi$ by $2$ and lowers $\mathcal{W}$ by at least $4\pi$, so it
+lowers $\mathcal{E}$ by at least $8\pi$ as well, the topological gain being
+cancelled exactly. Between events $\chi$ is constant and $\mathcal{W}$
+nonincreasing, so $\mathcal{E}$ is nonincreasing there too, and
+$\mathcal{E} \ge 8\pi$ throughout by \cref{lem:tsc}. For $k$ round vesicles
+$\mathcal{E}(0) = 8\pi k$.
+\end{proof}
+
+The split needs no floor of its own. It is the merge that pays, and it pays
+exactly enough: at $\eta = 4\pi$ the $8\pi$ a merge gains in $\mathcal{E}$ by
+lowering $\chi$ is spent in full on the bending energy, so both kinds of event
+spend from the same $\mathcal{E}$ and the interleaved case is bounded by the
+same number as either pure case. Below $\eta = 2\pi$ that cancellation fails, a
+merge returns $\mathcal{E}$ to the pathway, and the two counts have to be
+bounded separately: \cref{prop:count-eta} for the merges and \cref{lem:tsc} for
+the splits.

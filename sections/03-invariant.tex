@@ -1,0 +1,94 @@
+\section{Director degree and class imbalance}\label{sec:invariant}
+
+A lipid monolayer has a unit director field $n$ giving the mean orientation of
+its molecules. Without tilt $n$ coincides with the surface unit normal $N$; in
+general $n = (N + t)/|N + t|$ for a tangential tilt field $t$.
+
+\begin{proposition}\label{prop:tilt}
+Let $\Sigma$ be a closed oriented surface with unit normal $N$, and let $t$ be a
+continuous tangential field. Then $\dgr(n) = \dgr(N) = \chi(\Sigma)/2$ for every
+$t$, with no bound on $|t|$.
+\end{proposition}
+
+\begin{proof}
+Let $n_s = (N + s\,t)/|N + s\,t|$ for $s \in [0,1]$. Since $t$ is tangential and
+$N$ is a unit normal, $|N + s\,t|^2 = 1 + s^2|t|^2 \geq 1$, so $n_s$ is defined
+and continuous on $\Sigma \times [0,1]$ and gives a homotopy from $N$ to $n$.
+The degree of a map to $\mathbb{S}^2$ is a homotopy invariant. The value
+$\chi(\Sigma)/2$ for the Gauss map follows from Gauss--Bonnet together with
+$\int_\Sigma K \dd A = 4\pi \dgr(N)$.
+\end{proof}
+
+An expansion of $\int K \dd A$ in the tilt is valid to first order, and at a
+fusion intermediate the correction is large. The degree requires no expansion,
+which is why \cref{def:delta} is exact.
+
+\begin{remark}
+The homotopy requires $n \cdot N > 0$, and $n \cdot N = (1 + |t|^2)^{-1/2}$ is
+positive for every finite tilt. An inverted director is therefore beyond the
+reach of tilt of any magnitude, and this is where the degree and $\chi$ separate.
+\end{remark}
+
+\begin{definition}\label{def:delta}
+For a configuration classified as in \cref{def:config}, let $D(c) =
+\sum_{\Sigma_i \in c} \dgr(n_i)$. The \emph{class imbalance} is
+$\Delta = D(\prox) - D(\dis) \in \ZZ$.
+\end{definition}
+
+\begin{theorem}\label{thm:delta-surgeries}
+Let a pathway start from two apposed vesicles. Then at every time
+\begin{equation}\label{eq:delta-surgeries}
+  \Delta \;=\; n_{\dis} \;-\; n_{\prox},
+\end{equation}
+where $n_c$ is the number of surgeries performed on class $c$ up to that time.
+\end{theorem}
+
+\begin{proof}
+Each class initially consists of two spheres, so $D(\prox) = D(\dis) = 2$ and
+$\Delta = 0$. By \cref{prop:tilt}, $D(c) = \chi(c)/2$ at all times. A surgery on
+class $c$ lowers $\chi(c)$ by $2$, hence $D(c)$ by $1$, and leaves the other
+class untouched. Therefore $D(\prox) = 2 - n_\prox$ and $D(\dis) = 2 - n_\dis$,
+and subtracting gives \cref{eq:delta-surgeries}.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+With $n = n_\prox + n_\dis$, we have $n \equiv \Delta \pmod 2$. A pathway has
+performed an odd number of surgeries if and only if $\Delta$ is odd.
+\end{corollary}
+
+\begin{proof}
+$n - \Delta = (n_\prox + n_\dis) - (n_\dis - n_\prox) = 2 n_\prox$.
+\end{proof}
+
+For the standard pathway the values are as follows.
+
+\begin{table}[h]
+\centering
+\caption{Per-class surgery numbers, director degrees and class imbalance along
+the standard pathway.}
+\label{tab:standard}
+\begin{tabular}{lccccc}
+\hline
+state & $n_\prox$ & $n_\dis$ & $D(\prox)$ & $D(\dis)$ & $\Delta$ \\
+\hline
+unfused    & 0 & 0 & 2 & 2 & \phantom{-}0 \\
+stalk      & 1 & 0 & 1 & 2 & $-1$ \\
+fused      & 1 & 1 & 1 & 1 & \phantom{-}0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent
+$\Delta$ vanishes at both endpoints and is non-zero at hemifusion, the endpoints
+are separated by the total degree $4 - n$, and the sign of $\Delta$ names the
+route. A simultaneous merge of both classes keeps $\Delta = 0$ throughout, so
+the imbalance records the order of the two surgeries. \Cref{cor:parity} sharpens
+this: hemifusion is an odd surgery number, and no intermediate shape has to be
+inspected to detect it. The converse fails: $(3,0)$ and $(1,0)$ are both odd and
+differ in $\Delta$, so parity alone leaves it undetermined.
+
+\begin{remark}
+Reversing the director convention globally flips the sign of $\Delta$, the
+antipodal map having degree $-1$ on $\mathbb{S}^2$. That $\Delta$ vanishes at the
+endpoints and not at hemifusion is independent of the convention.
+\end{remark}

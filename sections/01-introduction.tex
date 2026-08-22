@@ -1,0 +1,165 @@
+\section{Introduction}
+
+Two lipid membranes that fuse pass through a sequence of intermediates. Each
+membrane is a bilayer of two monolayers, or leaflets, and when two vesicles are
+brought into apposition the leaflets facing the gap between them are called
+\emph{proximal} and the leaflets facing away \emph{distal}. Fusion begins when
+the two proximal leaflets merge along a narrow neck, the stalk; the stalk
+expands radially, bringing the two distal leaflets into contact across a single
+new bilayer, the hemifusion diaphragm; and fusion completes when a pore opens
+inside that diaphragm, joining the two distal leaflets and the two interior
+compartments. The diaphragm is an intermediate: it forms, and it then
+decays by nucleating that pore within itself
+\cite{KozlovskyChernomordikKozlov02}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fusion-lifecycle.pdf}
+  \caption{The fusion pathway in meridional half-section, each panel to be
+  turned about the axis on its left. Proximal monolayers are drawn in gold and
+  distal in red, and the two classes overlap in radius throughout, being
+  separated in height. Every turn is a half-circle meeting its two faces
+  tangentially, so its tube radius equals their half-separation. The stalk and
+  the diaphragm have the same pair $(1,0)$: a diaphragm is a stalk whose neck
+  has widened, and no second surgery has occurred between them. The diaphragm is
+  an intermediate, and it decays by nucleating the pore inside itself, which is
+  the last transition drawn.}
+  \label{fig:fusion-lifecycle}
+\end{figure} Chernomordik and Kozlov review the process and the elastic models
+built for it \cite{ChernomordikKozlov08}, and the stalk and the diaphragm are
+treated quantitatively by Kozlovsky and Kozlov \cite{KozlovskyKozlov02} and by
+Kozlovsky, Chernomordik and Kozlov \cite{KozlovskyChernomordikKozlov02}.
+
+Two features of this sequence matter here. Every step changes the topology of
+the surfaces involved, and the steps are distinguished by \emph{which} leaflets
+merge. A stalk merges two proximal leaflets and a pore merges two distal ones,
+while the failure mode in which a vesicle ruptures merges a proximal leaflet
+with a distal one. The Euler characteristic of the whole configuration does not
+separate these, and the leaflet partition does.
+
+The standard continuum model assigns to a closed membrane surface $\Sigma$ the
+Helfrich energy \cite{Helfrich73}
+\begin{equation}\label{eq:helfrich}
+  E[\Sigma] \;=\; 2\kappa \int_\Sigma (H - c_0)^2 \dd A
+  \;+\; \kbar \int_\Sigma K \dd A ,
+\end{equation}
+with $H$ the mean curvature, $K$ the Gaussian curvature, $c_0$ the spontaneous
+curvature, $\kappa$ the bending modulus and $\kbar$ the saddle-splay, or
+Gaussian, modulus. At $c_0 = 0$ the first term is the Willmore energy up to
+normalisation, and the variational theory of \cref{eq:helfrich} is well
+developed at fixed topology. Willmore minimisers exist within each fixed genus,
+by Simon for the torus and by Bauer and Kuwert above it, and the minimum over
+all surfaces of genus one is attained by the Clifford torus, which is the
+Willmore conjecture proved by Marques and Neves \cite{MarquesNeves14}. Under the
+constraint fixing the isoperimetric ratio, which is what a vesicle of given area
+and enclosed volume imposes, Schygulla proved existence of a minimiser of sphere
+type at every ratio \cite{Schygulla12}; Keller, Mondino and Rivière extended
+that to every genus below $8\pi$ \cite{KellerMondinoRiviere14}, and Kusner and
+McGrath
+built the comparison surface that puts every genus and every ratio below $8\pi$
+\cite{KusnerMcGrath21}, so the constrained minimiser exists throughout. At fixed
+area and total mean curvature the same holds, by Scharrer and West
+\cite{ScharrerWest25}. For the evolution, Rupp, Scharrer and
+Schlierf give global existence and convergence for the constrained gradient flow
+below energy thresholds they compute \cite{RuppScharrerSchlierf24}.
+
+In each of these the second term of \cref{eq:helfrich} plays no part. On a
+closed surface the Gauss--Bonnet theorem gives $\int_\Sigma K \dd A = 2\pi
+\chi(\Sigma)$, so that term equals $2\pi\kbar\,\chi(\Sigma)$ and is constant on
+each topological type. Fixing the type reduces \cref{eq:helfrich} to its first
+term, and the saddle-splay modulus never enters; Rupp, Scharrer and Schlierf
+drop it for this reason, and it is dropped throughout the literature just cited.
+Membrane fusion is a sequence of topology changes, so along a fusion pathway
+that term varies. It is the only part of \cref{eq:helfrich} that
+responds to the topology at all, and its behaviour across a change of type is
+what we describe.
+
+We attach two integers to a fusion pathway and determine what each of them
+governs. The surfaces of a pathway divide into the proximal and distal classes
+of
+\cref{sec:setting}. A monolayer has a unit \emph{director} field giving the
+mean orientation of its molecules, which agrees with the surface normal where
+the molecules stand normal to the surface and tilts away from it where they do
+not, and $\Delta$ is the difference of the two classes' director degrees. In
+\cref{sec:invariant} that degree is shown to be a homotopy invariant of the
+director field, so that $\Delta$ is insensitive to lipid tilt of any magnitude,
+and
+\begin{equation*}
+  \Delta \;=\; n_\dis - n_\prox,
+  \qquad
+  n_\prox + n_\dis \;\equiv\; \Delta \pmod 2,
+\end{equation*}
+where $n_c$ is the number of surgeries performed on class $c$. Hemifusion is
+therefore an odd surgery number, and no intermediate shape has to be identified
+to detect
+it.
+
+What one topology change costs is computed in \cref{sec:rim}, and the
+computation reduces to a single identity for surfaces of revolution. From it the
+$-4\pi$ of a pore rim is seen to be independent of the rim's profile, of its two
+radii, and of which surface inside a leaflet of finite thickness is taken to
+represent it. A hemifusion diaphragm has two such rims, in the sense made
+precise there, and hence $-8\pi$.
+
+\Cref{sec:swept} treats the region a pathway sweeps in $\RR^3 \times [0,T]$,
+given the product metric. The region one leaflet class sweeps is a compact
+oriented cobordism between the initial and final surfaces of that class, on
+which the time function is a Morse function whose critical points are the
+surgeries. The bordism class of the endpoints records nothing, since every
+closed oriented surface bounds, so what $\Delta$ measures is a property of the
+cobordism with its handle decomposition. Halving the Euler characteristic of an
+odd-dimensional cobordism gives the surgery number a second time, without
+reference to the director degree. That region is also a hypersurface in flat
+four-space, and its scalar curvature reduces by the Gauss equation to twice the
+Gaussian curvature of the slice at any instant at which the flow stops, so the
+saddle-splay integrals below are the static part of a curvature integral over
+it. The surgery number is then a curvature integral over the boundary of the
+swept region. \Cref{sec:energy} determines which of the two integers the energy
+resolves: under a single modulus it is a function of their sum, so $\Delta$
+records the information the energy discards, and $\Delta$ enters the energy
+exactly when the two classes have different moduli. \Cref{sec:barrier} evaluates
+the energy of one surgery at the measured modulus and compares the result with
+the measured barrier for pore nucleation. \Cref{sec:tension} restores the
+tension term the rest of that section sets to zero, which turns the open-pore
+energy into a barrier. That barrier is in the hundreds of $k_BT$ at every line
+tension anyone has measured, so the rim is reached after the barrier and not at
+it.
+
+\Cref{sec:flow} asks what a pathway costs in the term the sections before it set
+aside. A bilayer of half-thickness $\ell$ has every principal curvature below
+$\ell^{-1}$, which bounds the Willmore gradient, its linearisation and the
+coefficients of that linearisation; along the constrained gradient flow the
+Willmore energy is nonincreasing, and every topology change needs $\mathcal{W}
+\ge 8\pi$, so all of them fall in an initial interval. The slab also forbids the
+pinch an $\varepsilon$-regularity estimate would govern, which makes an event a
+cut at a finite scale and its cost computable: a merge dissipates at least
+$4\pi$ less the integral of $H^2 - K$ over the tube it inserts, which is
+positive for any tube below $4\pi\ell^2$ in area, and a fusion stalk is that
+object. A pore attains the bound, and returns the rim energy \cref{sec:barrier}
+computes by another route. The floor reaches $4\pi$ as the tube vanishes, and a
+pathway meeting it there performs at most $\mathcal{W}(0)/2\pi - \chi(0)/2 - 1$
+events, which $k$ round vesicles attain. \Cref{sec:limits} then treats the cases
+in which the construction fails.
+
+The geometric input is classical, save for one estimate. Beyond Gauss--Bonnet we
+use the degree of the
+Gauss map and Hopf's theorem; Morse theory and the handle calculus of
+cobordisms, together with the halving of the Euler characteristic in odd
+dimensions; the Gauss equation for a hypersurface of a flat space, which gives
+\cref{prop:scal}; the Steiner formulae for parallel surfaces, which give
+\cref{thm:offset}; and, for the setting in which the saddle-splay term survives
+a degeneration, curvature measures in the sense of normal cycles, following
+Pokorn\'y and Rataj \cite{PokornyRataj13}. The estimate is the sharp
+Michael--Simon Sobolev inequality of \cref{eq:ms}, whose constant $2\sqrt{\pi}$
+is Brendle's \cite[Cor.~2]{Brendle21}. The thresholds $4\pi$ and $8\pi$ that
+\cref{sec:flow} works against are Willmore's \cite{Willmore65} and Li and Yau's
+\cite[Thm.~6]{LiYau82}. We construct no minimiser and no flow. What we take from
+\cref{eq:helfrich} is its
+second term, which \cref{sec:ch} shows is the only one a topology change moves;
+the first enters in \cref{sec:barrier}, where a measured line tension turns out
+to bear on the rim's bending energy, and again throughout
+\cref{sec:flow}. Existence for the full energy across a topology change rests on
+the constrained minimisers cited above, which exist at every genus and every
+ratio. What no such theorem supplies is a principle selecting the pathway
+between two types, and \cref{sec:limits} says where that leaves the
+construction.
