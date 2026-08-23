@@ -11,8 +11,8 @@ measured energetics of pore formation.
 
 \subsection{Canham--Helfrich energy}\label{sec:ch}
 
-\Cref{eq:helfrich} is the part of the membrane energy that survives at fixed
-area and fixed enclosed volume. In full, with a tension $\sigma$ and a pressure
+\Cref{eq:helfrich} is what remains of the membrane energy at fixed area and
+fixed enclosed volume. In full, with a tension $\sigma$ and a pressure
 difference $\Delta p$, the functional is
 \begin{equation}\label{eq:ch}
   \mathcal{F}[\Sigma] \;=\; 2\kappa\!\int_\Sigma (H - c_0)^2 \dd A
@@ -83,7 +83,7 @@ same imbalance and different surgery numbers do not. The energy and the class
 imbalance are independent coordinates on $(n_\prox, n_\dis)$.
 \end{corollary}
 
-By \cref{cor:resolution} the class imbalance records the information the
+By \cref{cor:resolution} the class imbalance retains the information the
 saddle-splay term discards. By \cref{eq:energy} it enters the energy exactly
 when the two classes differ in modulus, with coefficient $2\pi(\kbar_\dis -
 \kbar_\prox)$. The same difference of moduli weights the transfer in
@@ -219,8 +219,8 @@ The saddle-splay term is $-4\pi\kbar$ at every $R$, so its derivative vanishes,
 and a line tension is a derivative. No measurement of a pore line tension bears
 on $\kbar$ at any radius or for any lipid.
 
-That settles the comparison. Of the two quantities reported, one cannot see the
-saddle-splay term and the other is recorded before the rim exists. Setting
+Of the two quantities reported, one cannot see the saddle-splay term and the
+other is recorded before the rim exists. Setting
 $4\pi|\kbar_m|$ against $\Delta G_{\mathrm{nuc}}$ compares a completed surgery's
 topological constant with a state that has not performed one, and the two do not
 measure the same thing. \Cref{fig:barrier-comparison} draws the rim energy with
@@ -232,12 +232,12 @@ its two parts separated, which is where that is visible.
   \caption{The rim energy of \cref{eq:rim-energy} against pore radius at
   $\kappa_m = 9.66\,k_BT$, $\ell = 1.4\,\mathrm{nm}$ and
   $\kbar_m = -0.88\,\kappa_m$, with its two parts separated. Nothing is fitted.
-  The saddle-splay part is level, so it shifts the curve and never its slope,
-  and a fitted line tension measures the bending part alone. The dashed wedge
-is the measured range of line tensions, hinged on the model's own curve at the
-midpoint of the window over which the measurement is fitted, so what is compared
-is
-  the slope: the wedge rises where the model falls.}
+The saddle-splay part is level, so it shifts the curve and never its slope, and
+a fitted line tension measures the bending part alone. The two straight lines
+are the measured range of line tensions, hinged on the total at the midpoint of
+the window over which the measurement is fitted, so what is compared is the
+slope: they rise where the model falls, the bending part turning at $R =
+2.24\,\mathrm{nm}$ inside that window.}
   \label{fig:barrier-comparison}
 \end{figure}
 
@@ -245,7 +245,7 @@ What the measurement does bear on is the bending term, and there the agreement
 holds only where \cref{eq:rim-split} is derived. The reported line tensions are
 fitted over $1.6 \le R \le 2.6\,\mathrm{nm}$, which at $\ell = 1.4\,\mathrm{nm}$
 is $1.14 \le \rho \le 1.86$, and \cref{eq:rim-energy} is far from its asymptote
-there: it exceeds it by $86\%$ at the lower end, it turns at
+there: the asymptotic split misses it by $86\%$ at the lower end, it turns at
 $R = 2.24\,\mathrm{nm}$ inside the window, and a fit across the window returns a
 negative slope. A rim of fixed tube radius therefore predicts a pore that widens
 on its own at exactly the radii where the measurement finds one that resists
@@ -276,8 +276,8 @@ formation'' because ``the formation of a pore changes the topology of the
 membrane and involves the formation of an additional boundary''
 \cite[p.~7]{Starke25}.
 \Cref{prop:only-topological} supplies it, and by \cref{cor:norelax} and
-\cref{cor:offset} its value survives both a reshaping of the rim and a move to
-another surface inside the leaflet, neither of which the bending term survives.
+\cref{cor:offset} its value is unchanged by a reshaping of the rim and by a move
+to another surface inside the leaflet, where the bending term's value changes.
 
 What remains empirical is the modulus. Whether $\kbar$ takes a different value
 on the highly curved set where the curvature concentrates is a question about
@@ -296,7 +296,7 @@ a trilaminar contact it contributes an amount equal to the bending contribution
 \subsection{Tension and the pore barrier}\label{sec:tension}
 \Cref{prop:rim-energy} holds at $c_0 = \sigma = \Delta p = 0$, which is why it
 gives an energy and no barrier. Tension is the control an experiment turns,
-and restoring it costs one area computation. Opening a pore removes a disc of
+and restoring it requires one area computation. Opening a pore removes a disc of
 radius $R$ from each of the two leaflets the surgery joins and glues in the rim,
 so the area traded is
 \begin{equation}\label{eq:pore-area}
@@ -359,8 +359,8 @@ What does test something is the barrier. At $\sigma_{\mathrm{bi}} =
 landscape nothing nucleates at any tension an experiment reaches. The cause is
 not the rim drawn here. To leading order the barrier is
 $\pi\gamma^2/\sigma_{\mathrm{bi}}$, a function of the line tension alone, and at
-$\gamma = 35\,\mathrm{pN}$, the low end of the measured range quoted in
-\cref{sec:barrier}, it is still $180\,k_BT$ at $5\,\mathrm{mN/m}$. A barrier a
+$\gamma = 40\,\mathrm{pN}$, the low end of the measured range quoted in
+\cref{sec:barrier}, it is still $235\,k_BT$ at $5\,\mathrm{mN/m}$. A barrier a
 laboratory timescale would cross needs $\gamma = 13\,\mathrm{pN}$, below that
 whole range. No repair to the bending geometry reaches it, and $\kbar$ has
 cancelled out of it by \cref{cor:barrier-kbar}, so neither modulus is the

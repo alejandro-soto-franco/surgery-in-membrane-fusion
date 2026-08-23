@@ -332,7 +332,7 @@ $\|b\|_{L^2} \le C\ell^{-1}\|\nabla h\|_{L^2}$, which is the fourth rung of
 derivatives onto $v^2$, since $\int (\Delta K) v^2 = \int K\,\Delta(v^2) =
 2\int K\bigl(v\Delta v + |\nabla v|^2\bigr)$, which \cref{lem:noncollapse}
 bounds and which removes $|\nabla h|^2$ from the estimate altogether. The
-surviving terms of $c$ pair $\|\Delta H\|_{L^2}$, $\|\nabla^2 H\|_{L^2}$ and
+remaining terms of $c$ pair $\|\Delta H\|_{L^2}$, $\|\nabla^2 H\|_{L^2}$ and
 $\|\nabla H\|_{L^4}^2$ against $\|v\|_{L^4}^2$, all rungs of
 \cref{prop:ladder}. Finally $|\int Hv^3| \le \ell^{-1}\|v\|_{L^2}\|v\|_{L^4}^2$
 with $\|v\|_{L^4}^2 \le \pi^{-1/2}(\|v\|_{L^2}\|\nabla v\|_{L^2} +
@@ -396,7 +396,8 @@ The term linear in $s$ is odd and drops, leaving $2\ell + \tfrac{2}{3}\ell^3 K$
 pointwise, and $\mu(\Sigma) = 2\pi\chi$.
 \end{proof}
 
-A surgery therefore costs a definite area, set by the thickness alone: at
+A surgery therefore changes the area by a definite amount, set by the thickness
+alone: at
 $\ell = 1.5\,\mathrm{nm}$ a pinch moves $4\pi\ell^2/3 \approx 9.4\,\mathrm{nm}^2$,
 some twenty-six lipid head groups. A surface model cannot see this, the shift
 vanishing with $\ell$.
@@ -560,7 +561,7 @@ difference, and for the full \cref{eq:ch} at sphere type
 global existence and convergence are proved below computed energy thresholds
 \cite{RuppScharrerSchlierf24}. The threshold in every one of these is $8\pi$,
 which is \cref{thm:confine}'s. Each fixes the topology. A pathway does not, and
-\cref{sec:limits} returns to what that costs.
+\cref{sec:limits} returns to what that leaves open.
 
 \subsection{Cost of a cut}\label{sec:cut}
 
@@ -587,8 +588,8 @@ The interleaved case, which \cref{thm:event-numbers} constrains only through the
 difference of the two counts, therefore needs a floor on the dissipation between
 consecutive events. The slab supplies one. A pathway on a nondegenerate slab
 never pinches, since \cref{lem:noncollapse} floors every neck at $\ell$, so an
-event is a cut made at a finite scale, and not a singularity of the flow. A cut
-has a computable cost.
+event is a cut made at a finite scale, and not a singularity of the flow. The
+energy a cut dissipates is computable.
 
 Write $\kappa[\gamma] = \oint_\gamma k_g \dd s$ for the total geodesic curvature
 of a seam, taken with the conormal pointing into the region named.
@@ -697,7 +698,8 @@ At the aspect ratio $\rho^\ast$ of \cref{cor:free-rim} that is
 $-1.895$, so a released rim costs $3.79\kappa$ in bending, which is
 \cref{cor:free-rim} reached along a second route.
 
-A minimal tube shows how much the seams can cost. A catenoid has $H \equiv 0$
+A minimal tube shows how much the seams can contribute. A catenoid has $H \equiv
+0$
 and $K < 0$ everywhere, so a catenoidal neck of waist $a$ and half-height $w$
 has $\int_N K \dd A = -4\pi\tanh(w/a)$, its seams contribute $4\pi\tanh(w/a)$
 between them, and the floor is $4\pi\bigl(1 - \tanh(w/a)\bigr)$: positive at

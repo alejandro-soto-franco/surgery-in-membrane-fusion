@@ -94,7 +94,7 @@ therefore an odd surgery number, and no intermediate shape has to be identified
 to detect
 it.
 
-What one topology change costs is computed in \cref{sec:rim}, and the
+\Cref{sec:rim} evaluates the integral one topology change contributes, and the
 computation reduces to a single identity for surfaces of revolution. From it the
 $-4\pi$ of a pore rim is seen to be independent of the rim's profile, of its two
 radii, and of which surface inside a leaflet of finite thickness is taken to
@@ -105,7 +105,7 @@ precise there, and hence $-8\pi$.
 given the product metric. The region one leaflet class sweeps is a compact
 oriented cobordism between the initial and final surfaces of that class, on
 which the time function is a Morse function whose critical points are the
-surgeries. The bordism class of the endpoints records nothing, since every
+surgeries. The bordism class of the endpoints distinguishes nothing, since every
 closed oriented surface bounds, so what $\Delta$ measures is a property of the
 cobordism with its handle decomposition. Halving the Euler characteristic of an
 odd-dimensional cobordism gives the surgery number a second time, without
@@ -116,7 +116,7 @@ saddle-splay integrals below are the static part of a curvature integral over
 it. The surgery number is then a curvature integral over the boundary of the
 swept region. \Cref{sec:energy} determines which of the two integers the energy
 resolves: under a single modulus it is a function of their sum, so $\Delta$
-records the information the energy discards, and $\Delta$ enters the energy
+retains the information the energy discards, and $\Delta$ enters the energy
 exactly when the two classes have different moduli. \Cref{sec:barrier} evaluates
 the energy of one surgery at the measured modulus and compares the result with
 the measured barrier for pore nucleation. \Cref{sec:tension} restores the
@@ -125,14 +125,16 @@ energy into a barrier. That barrier is in the hundreds of $k_BT$ at every line
 tension anyone has measured, so the rim is reached after the barrier and not at
 it.
 
-\Cref{sec:flow} asks what a pathway costs in the term the sections before it set
-aside. A bilayer of half-thickness $\ell$ has every principal curvature below
+\Cref{sec:flow} bounds the Willmore energy a pathway dissipates, which is the
+first term of \cref{eq:helfrich}. A bilayer of
+half-thickness $\ell$ has every principal curvature below
 $\ell^{-1}$, which bounds the Willmore gradient, its linearisation and the
 coefficients of that linearisation; along the constrained gradient flow the
 Willmore energy is nonincreasing, and every topology change needs $\mathcal{W}
 \ge 8\pi$, so all of them fall in an initial interval. The slab also forbids the
 pinch an $\varepsilon$-regularity estimate would govern, which makes an event a
-cut at a finite scale and its cost computable: a merge dissipates at least
+cut at a finite scale and the energy it dissipates computable: a merge
+dissipates at least
 $4\pi$ less the integral of $H^2 - K$ over the tube it inserts, which is
 positive for any tube below $4\pi\ell^2$ in area, and a fusion stalk is that
 object. A pore attains the bound, and returns the rim energy \cref{sec:barrier}
@@ -147,8 +149,9 @@ Gauss map and Hopf's theorem; Morse theory and the handle calculus of
 cobordisms, together with the halving of the Euler characteristic in odd
 dimensions; the Gauss equation for a hypersurface of a flat space, which gives
 \cref{prop:scal}; the Steiner formulae for parallel surfaces, which give
-\cref{thm:offset}; and, for the setting in which the saddle-splay term survives
-a degeneration, curvature measures in the sense of normal cycles, following
+\cref{thm:offset}; and, for the saddle-splay total at a configuration where no
+density represents it, curvature measures in the sense of normal cycles,
+following
 Pokorn\'y and Rataj \cite{PokornyRataj13}. The estimate is the sharp
 Michael--Simon Sobolev inequality of \cref{eq:ms}, whose constant $2\sqrt{\pi}$
 is Brendle's \cite[Cor.~2]{Brendle21}. The thresholds $4\pi$ and $8\pi$ that
