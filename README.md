@@ -1,5 +1,7 @@
 # Surgery in membrane fusion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22063174.svg)](https://doi.org/10.5281/zenodo.22063174)
+
 LaTeX source for the preprint *Surgery in membrane fusion*.
 
 The Gaussian curvature term of the Helfrich energy is topological, so a theory
@@ -31,6 +33,13 @@ XeLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 Figures are included as PDFs rather than re-typeset from their TikZ sources on
 every build. The six meshes come to some thirty-two thousand paths, each with
 its own colour mix, which exhausts TeX's main memory pool.
+
+## Archive
+
+This repository is archived on Zenodo at
+[`10.5281/zenodo.22063174`](https://doi.org/10.5281/zenodo.22063174). The concept
+DOI [`10.5281/zenodo.22063173`](https://doi.org/10.5281/zenodo.22063173) always
+resolves to the latest version.
 
 ## Licence
 
