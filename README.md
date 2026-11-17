@@ -4,7 +4,7 @@
 
 LaTeX source for the preprint *Surgery in membrane fusion*.
 
-The Gaussian curvature term of the Helfrich energy is topological, so a theory
+The Gaussian curvature term of the Helfrich energy is topological. A theory
 posed at fixed topological type discards it. Membrane fusion is a sequence of
 topology changes, and the paper determines what that term records along one.
 Two leaflet classes divide a pathway's surfaces, their class imbalance is
@@ -30,7 +30,7 @@ XeLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 - `figures/`: the six figures
 - `refs.bib`: bibliography, biblatex with the alphabetic style
 
-Figures are included as PDFs rather than re-typeset from their TikZ sources on
+Figures are included as PDFs and are not re-typeset from their TikZ sources on
 every build. The six meshes come to some thirty-two thousand paths, each with
 its own colour mix, which exhausts TeX's main memory pool.
 
