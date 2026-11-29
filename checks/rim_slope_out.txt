@@ -1,0 +1,14 @@
+
+T = 300 K   kappa_m = 9.66 kT = 4.001e-20 J
+  asymptotic line tension pi kappa / 2 l = 44.9 pN
+  closed form against quadrature, worst error 6.22e-15
+  turning point of the shape factor at rho* = 1.5984, R = 2.24 nm
+  paper convention R = R_Starke    rho 1.14 to 1.86   slope -459.4 to +21.3 pN   turning point inside: True   inside 40 to 100 pN: False
+  corrected R = R_Starke + l       rho 2.14 to 2.86   slope +30.9 to +39.2 pN   turning point inside: False   inside 40 to 100 pN: False
+
+T = 310 K   kappa_m = 9.66 kT = 4.134e-20 J
+  asymptotic line tension pi kappa / 2 l = 46.4 pN
+  closed form against quadrature, worst error 6.22e-15
+  turning point of the shape factor at rho* = 1.5984, R = 2.24 nm
+  paper convention R = R_Starke    rho 1.14 to 1.86   slope -474.8 to +22.0 pN   turning point inside: True   inside 40 to 100 pN: False
+  corrected R = R_Starke + l       rho 2.14 to 2.86   slope +31.9 to +40.5 pN   turning point inside: False   inside 40 to 100 pN: False
