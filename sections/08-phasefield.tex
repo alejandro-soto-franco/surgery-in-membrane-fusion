@@ -1,0 +1,135 @@
+\section{Phase fields}\label{sec:phasefield}
+
+Let $\Omega \subset \RR^3$ be a bounded domain with smooth boundary and $c_{\max}$ a constant. Put
+\begin{equation}\label{eq:pf-class}
+  \mathcal{M} = \{\phi \in C^\infty(\bar\Omega) : \phi > c_{\max} \text{ on } \partial\Omega \text{ and } \phi \text{ is Morse in } \Omega\}.
+\end{equation}
+For $\phi \in \mathcal{M}$ write $\mathrm{Crit}(\phi)$ for its critical points, and give a critical point $p$ of index $\lambda_p$ the charge $m_p = (-1)^{\lambda_p}$. The charge equals the index of $\nabla\phi$ at $p$. Membranes are level sets of $\phi$.
+
+\subsection{Level sets and events}\label{sec:pf-level}
+
+\begin{lemma}\label{lem:pf-level}
+For $\phi \in \mathcal{M}$ and a regular value $c < c_{\max}$ the level set $\{\phi = c\}$ is a closed surface with
+\begin{equation*}
+  \int_{\{\phi = c\}} K \dd A = 4\pi \sum_{p \in \mathrm{Crit}(\phi),\ \phi(p) < c} m_p .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Morse theory gives $\chi(\{\phi \le c\}) = \sum_{\phi(p) < c} m_p$. The closed surface $\{\phi = c\}$ bounds the compact $3$-manifold $\{\phi \le c\}$ and has twice its Euler characteristic. Gauss--Bonnet completes the proof.
+\end{proof}
+
+For a field $\phi(x,t)$ that depends on time, an event of the membrane $\{\phi(\cdot,t) = c\}$ is a point $(x_\ast,t_\ast)$ with $\phi = c$ and $\nabla\phi = 0$.
+
+\begin{lemma}\label{lem:pf-charge}
+Let $(x_\ast,t_\ast)$ be an event at which $\partial_t\phi \neq 0$ and $x_\ast$ is a nondegenerate critical point of $\phi(\cdot,t_\ast)$. Its charge in the sense of \cref{def:charge} is $-\operatorname{sign}(\partial_t\phi)\, m_{x_\ast}$.
+\end{lemma}
+
+\begin{proof}
+Near the event the swept region is the graph $t = h(x)$ with $\phi(x,h(x)) = c$. Differentiating twice at $x_\ast$, where $\nabla\phi$ vanishes, gives $\nabla^2 h = -\nabla^2\phi/\partial_t\phi$. In three dimensions $\operatorname{sign}\det(-A/a) = -\operatorname{sign}(a)\operatorname{sign}\det A$.
+\end{proof}
+
+A saddle of $\phi$ whose value falls through $c$ is therefore a merge. When the same saddle rises through $c$ it is the reverse split.
+
+\subsection{Saddle-splay energy}\label{sec:pf-energy}
+
+Fix $w \in C_c^\infty((-\infty, c_{\max}))$ with $w \ge 0$ and $\int w = 1$. Put $S(v) = \int_v^\infty w$ and $W = 1 - S$.
+
+\begin{definition}\label{def:pf-energy}
+The saddle-splay energy of $\phi \in \mathcal{M}$ with band $w$ is
+\begin{equation*}
+  \mathcal{E}_w(\phi) = 2\pi\kbar \int w(c)\, \chi(\{\phi = c\}) \dd c .
+\end{equation*}
+\end{definition}
+
+\begin{theorem}\label{thm:pf-energy}
+Let $\phi \in \mathcal{M}$.
+\begin{enumerate}
+\item $\mathcal{E}_w(\phi) = 4\pi\kbar \sum_{p \in \mathrm{Crit}(\phi)} m_p\, S(\phi(p))$.
+\item $\mathcal{E}_w(\phi) = \kbar \int_\Omega w(\phi)\, K_\phi\, |\nabla\phi| \dd x$ with $K_\phi = \nabla\phi^\top \operatorname{adj}(\nabla^2\phi)\,\nabla\phi\,/\,|\nabla\phi|^4$, the Gaussian curvature of the level sets of $\phi$. The integrand is $O(|x - p|^{-1})$ at each critical point and therefore integrable.
+\item Along a path in $\mathcal{M}$ on which one critical value passes from above $\operatorname{supp} w$ to below it while the others stay outside $\operatorname{supp} w$, the energy changes by exactly $4\pi\kbar\, m_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating \cref{lem:pf-level} against $w$ gives part 1. For part 2 let $\nu = \nabla\phi/|\nabla\phi|$ and let $\omega$ be the area form of $S^2$. The $2$-form $\nu^\ast\omega$ is closed on $\Omega \setminus \mathrm{Crit}(\phi)$ and restricts to $K \dd A$ on each level set. By the coarea formula $w(\phi) K_\phi |\nabla\phi| \dd x = w(\phi)\dd\phi \wedge \nu^\ast\omega$. The expression for $K_\phi$ is the Gaussian curvature of an implicit surface \cite{Goldman05}. Near a nondegenerate critical point $|\nabla\phi| \sim r$ and $K_\phi \sim r^{-2}$. Part 3 follows from part 1 because $S$ decreases from $1$ to $0$ across $\operatorname{supp} w$.
+\end{proof}
+
+Part 2 expresses the energy as a local integral that needs no search for critical points.
+
+\begin{theorem}[first variation]\label{thm:pf-variation}
+For $\phi \in \mathcal{M}$ and $\psi \in C_c^\infty(\Omega)$
+\begin{equation*}
+  \frac{\dd}{\dd\varepsilon}\Big|_{\varepsilon = 0} \mathcal{E}_w(\phi + \varepsilon\psi) = -4\pi\kbar \sum_{p \in \mathrm{Crit}(\phi)} m_p\, w(\phi(p))\, \psi(p) .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal{M}$ is open in $C^2$, the function $\phi + \varepsilon\psi$ lies in $\mathcal{M}$ for small $\varepsilon$ and its critical points depend smoothly on $\varepsilon$ with unchanged charges. At first order the critical value at $p$ moves by $\varepsilon\psi(p)$ alone because $\nabla\phi(p) = 0$. Differentiating part 1 of \cref{thm:pf-energy} gives the formula.
+\end{proof}
+
+Off $\mathrm{Crit}(\phi)$ the integrand of part 2 is the null Lagrangian $\dd(W(\phi)\,\nu^\ast\omega)$. Stokes's theorem reduces $\mathcal{E}_w$ to small spheres around the critical points, a reduction of which \cref{thm:pf-variation} is the variational form. The field feels the saddle-splay energy as point forces of strength $4\pi\kbar\,m_p\,w(\phi(p))$ at the critical points whose values lie in the band.
+
+\subsection{Monolayers as levels}\label{sec:pf-classes}
+
+A bilayer is represented by one field $\phi$ whose levels $+\delta$ and $-\delta$ are its proximal and distal monolayers. Distinct level sets of a function are disjoint and satisfy \cref{ass:sep}. With bands $w_\pm$ about the two levels and moduli $\kbar_\pm$ the energy of \cref{def:pf-energy} becomes
+\begin{equation*}
+  \mathcal{E}(\phi) = 4\pi \sum_{p \in \mathrm{Crit}(\phi)} m_p \bigl(\kbar_+ S_+(\phi(p)) + \kbar_- S_-(\phi(p))\bigr).
+\end{equation*}
+Two apposed vesicles have between them a saddle of $\phi$ whose value decreases as they approach. Its passage through $+\delta$ merges the proximal monolayers in a stalk and moves the energy by $4\pi\kbar_+$. While its value lies between the two levels the configuration is in the hemifusion state $(1,0)$. Its passage through $-\delta$ merges the distal monolayers and completes the state $(1,1)$ with the step $4\pi\kbar_-$. The positions of the critical values relative to the two levels determine the state $(n_\prox, n_\dis)$. In a hemifusion diaphragm the two distal sheets are apposed as a bilayer. Its classes are represented by two fields $\phi_\prox$ and $\phi_\dis$ whose energies add, together with a penalty on the overlap of their bands that imposes \cref{ass:sep}.
+
+\subsection{Density of critical points}\label{sec:pf-density}
+
+Let $\eta_\varepsilon$ be a mollifier on $\RR^3$ of unit mass supported in $B_\varepsilon(0)$.
+
+\begin{definition}\label{def:pf-density}
+The critical-point density of $\phi$ at scale $\varepsilon$ is
+\begin{equation*}
+  \rho_\varepsilon = \eta_\varepsilon(\nabla\phi)\,\det\nabla^2\phi .
+\end{equation*}
+\end{definition}
+
+\begin{theorem}\label{thm:pf-kacrice}
+For $\phi \in \mathcal{M}$ and $g \in C^0(\Omega)$
+\begin{equation*}
+  \lim_{\varepsilon \to 0} \int_\Omega g\,\rho_\varepsilon \dd x = \sum_{p \in \mathrm{Crit}(\phi)} m_p\, g(p).
+\end{equation*}
+The same holds with $|\det\nabla^2\phi|$ in place of $\det\nabla^2\phi$ and $1$ in place of $m_p$.
+\end{theorem}
+
+\begin{proof}
+For small $\varepsilon$ the support of $\eta_\varepsilon(\nabla\phi)$ lies in disjoint neighbourhoods of the critical points. On each of them $\nabla\phi$ is a diffeomorphism whose Jacobian $\det\nabla^2\phi$ has the sign $m_p$. The change of variables $y = \nabla\phi(x)$ gives $m_p \int g(x(y))\eta_\varepsilon(y)\dd y \to m_p\,g(p)$.
+\end{proof}
+
+The limit $\rho = \delta(\nabla\phi)\det\nabla^2\phi$ is the density of \cite{HalperinMazenko} for the zeros of the gradient. Its integral over a region is the charge of the events inside. With $|\det|$ it counts them.
+
+\begin{theorem}[conservation]\label{thm:pf-conservation}
+Let $\phi_s$, $s \in I$, be a smooth family of smooth functions on $\Omega$ without critical points on $\partial\Omega$. For every $\varepsilon > 0$
+\begin{equation*}
+  \partial_s\rho_\varepsilon + \operatorname{div} J_\varepsilon = 0, \qquad J_\varepsilon = -\eta_\varepsilon(\nabla\phi)\,\operatorname{adj}(\nabla^2\phi)\,\partial_s\nabla\phi .
+\end{equation*}
+At every $s$ at which $\phi_s$ is Morse, $J_\varepsilon$ tends to $\rho\, v$ as $\varepsilon \to 0$, where $v = -(\nabla^2\phi)^{-1}\partial_s\nabla\phi$ is the velocity of the critical points.
+\end{theorem}
+
+\begin{proof}
+Let $u(s,x) = \nabla\phi_s(x)$ and let $\Theta = \eta_\varepsilon(y)\dd y^1 \wedge \dd y^2 \wedge \dd y^3$, a closed $3$-form on $\RR^3$ whose pullback $u^\ast\Theta$ to $I \times \Omega$ is again closed. The component of $u^\ast\Theta$ along $\dd x^1\wedge\dd x^2\wedge\dd x^3$ is $\rho_\varepsilon$ and its components along the forms containing $\dd s$ are those of $-J_\varepsilon$. Closedness of $u^\ast\Theta$ is therefore the continuity equation. Differentiating $u(s,x(s)) = 0$ gives $v$.
+\end{proof}
+
+\begin{corollary}\label{cor:pf-worldlines}
+The critical points of $\phi_s$ trace curves in $I \times \Omega$ along which charge is conserved.
+\begin{enumerate}
+\item At a birth $\det\nabla^2\phi = 0$ and the velocity diverges. The curve turns back in $s$ and creates a pair of charges $-1$ and $+1$ while the unsigned count rises by two.
+\item At a swallowtail three branches meet at a cusp and conserve their total charge.
+\item A critical circle of a family of revolution is degenerate. A generic perturbation breaks it into a cancelling pair, in agreement with \cref{thm:mb-step}.
+\end{enumerate}
+\end{corollary}
+
+The cobordic flow of the events is the flow of the conserved density $\rho$ with velocity $v$. Nucleation is pair creation in that flow. An event occurs where the critical value along a worldline passes through a membrane level. There the energy of \cref{def:pf-energy} moves by exactly $4\pi\kbar\,m$.
+
+\subsection{Dynamics}\label{sec:pf-dynamics}
+
+For $\varepsilon > 0$ put
+\begin{equation*}
+  \mathcal{E}_{w,\varepsilon}(\phi) = 4\pi\kbar \int_\Omega S(\phi)\, \rho_\varepsilon \dd x .
+\end{equation*}
+This functional is smooth on $C^2(\bar\Omega)$ and tends to $\mathcal{E}_w$ on $\mathcal{M}$ by \cref{thm:pf-kacrice}. Its gradient spreads the point forces of \cref{thm:pf-variation} over the region $\{|\nabla\phi| < \varepsilon\}$. The dynamics is a gradient flow of $\mathcal{F}_{\mathrm{bend}} + \mathcal{E}_{w,\varepsilon}$ with thermal noise, in conserved or nonconserved form. Here $\mathcal{F}_{\mathrm{bend}}$ is a diffuse bending energy of the type of \cite{DuLiuWang04}. Under the flow the critical values move, events occur when they cross the bands and part 3 of \cref{thm:pf-energy} fixes the total of every step. The width of the band is the width of the event in \cref{cor:gen-starke}.

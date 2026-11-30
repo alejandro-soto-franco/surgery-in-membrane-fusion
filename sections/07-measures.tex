@@ -1,0 +1,96 @@
+\section{Curvature measures and the step}\label{sec:general}
+
+\subsection{Saddle-splay energy of a domain}\label{sec:gen-setting}
+
+Let $D \subset \RR^3$ be a compact domain of positive reach or a finite union of such domains. Its normal cycle $N(D)$ is the Legendrian integral current in $\RR^3 \times S^2$ formed by the outward unit normals \cite{Fu94,Morvan08}. Integrating fixed $\mathrm{SO}(3)$-invariant forms over $N(D)$ gives the Lipschitz--Killing curvature measures $\Phi_0(D;\cdot)$, $\Phi_1(D;\cdot)$ and $\Phi_2(D;\cdot)$. For a $C^2$ boundary $\Sigma = \partial D$
+\begin{equation}\label{eq:lk}
+  4\pi\,\Phi_0(D;\cdot) = K \dd A, \qquad \Phi_0(D;\RR^3) = \chi(D) = \tfrac12 \chi(\Sigma).
+\end{equation}
+On a polyhedral domain $\Phi_0$ is the measure of angle defects at the vertices. On a sublevel set $\{\phi \le c\}$ of a smooth function at a regular value $c$ it is the Gaussian curvature measure of the level set.
+
+\begin{definition}\label{def:gen-ss}
+A monolayer bounding $D$ with saddle-splay modulus $\kbar \in C^0(\RR^3)$ has the saddle-splay energy
+\begin{equation*}
+  \mathcal{E}_{\kbar}(D) = 4\pi \int \kbar \dd\Phi_0(D;\cdot) .
+\end{equation*}
+\end{definition}
+
+The energy is defined for every slice of a pathway, singular slices at event times included, for every mesh of the solver and for every sublevel set of a phase field.
+
+\subsection{Isolated events}\label{sec:gen-local}
+
+\begin{theorem}\label{thm:local-step}
+Let a pathway have an event of charge $m$ at $p$ and let $\kbar$ be continuous at $p$. Suppose that for some $\delta > 0$ the total absolute curvature $\int_{\Sigma_t \cap B_\delta(p)} |K| \dd A$ is bounded uniformly in $t$ near the event time. Then in the iterated limit of \cref{thm:cone}
+\begin{equation*}
+  \lim \bigl(\mathcal{E}_{\kbar}(D_{t_\ast + 0}) - \mathcal{E}_{\kbar}(D_{t_\ast - 0})\bigr) = 4\pi\,\kbar(p)\, m .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Outside $B_\delta(p)$ the slices converge smoothly from both sides and their contributions agree in the limit. Inside, write $\kbar = \kbar(p) + (\kbar - \kbar(p))$. By \cref{prop:charge} the constant part contributes $\kbar(p)$ times a difference of Gaussian masses equal to $4\pi m$. The remainder is at most $\sup_{B_\delta(p)}|\kbar - \kbar(p)|$ times the uniform bound and tends to $0$ with $\delta$.
+\end{proof}
+
+Every event of the form of \cref{thm:homog-cone} satisfies the hypothesis because its rescaled slices converge to the surfaces $\{P = \pm 1\}$ of finite total absolute curvature.
+
+\begin{corollary}\label{cor:local-step}
+At an event of charge $m$ at $p$ the saddle-splay energy jumps by $4\pi m\,\kbar(p)$. Between events $\int \kbar K \dd A$ varies continuously with a first variation supported on $\{\nabla\kbar \neq 0\}$.
+\end{corollary}
+
+\subsection{Tilt}\label{sec:gen-tilt}
+
+A monolayer with tilt has the director $n = N + t$ for a tangent field $t$ \cite{HammKozlov00}. Its saddle-splay density is $\kbar\det(b + \nabla t)$, the determinant of the tangential block of the splay tensor of $n$. Here $b$ is the shape operator and $\nabla t$ the covariant derivative of $t$ viewed as an endomorphism of the tangent plane.
+
+\begin{proposition}\label{prop:tilt}
+For every $C^2$ tangent field $t$ on a closed oriented $C^3$ surface $\Sigma$
+\begin{equation*}
+  \int_\Sigma \det(b + \nabla t) \dd A = 2\pi\chi(\Sigma) + \frac12\int_\Sigma K |t|^2 \dd A .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+For endomorphisms of a plane $\det(b + \nabla t) = \det b + \operatorname{tr}(\operatorname{cof}(b)\,\nabla t) + \det \nabla t$. Gauss--Bonnet integrates the first term to $2\pi\chi(\Sigma)$. Since the Codazzi equations make $\operatorname{cof}(b) = 2H\,\mathrm{Id} - b$ divergence free, the second term is the divergence of $\operatorname{cof}(b)\,t$. The Bochner identity on a surface
+\begin{equation*}
+  \operatorname{div}(\nabla_t t - t \operatorname{div} t) = \operatorname{tr}\bigl((\nabla t)^2\bigr) - (\operatorname{div} t)^2 + K|t|^2
+\end{equation*}
+together with $2\det\nabla t = (\operatorname{div} t)^2 - \operatorname{tr}((\nabla t)^2)$ shows that $\det \nabla t - \tfrac12 K|t|^2$ is a divergence.
+\end{proof}
+
+Gauss--Bonnet, the Codazzi equations and the identity $\int \det\nabla t \dd A = \frac12\int K|t|^2 \dd A$ of the second variation of area are classical. Their assembly gives the following.
+
+\begin{corollary}\label{cor:tilt-step}
+For constant $\kbar$ the saddle-splay energy of a tilted monolayer is $\kbar\,[2\pi\chi(\Sigma) + \frac12\int_\Sigma K|t|^2 \dd A]$. Its step at an event is $4\pi\kbar\, m$ for every smooth tilt field.
+\end{corollary}
+
+\subsection{Critical submanifolds}\label{sec:gen-mb}
+
+Let the time function of a smooth pathway have at $t_\ast$ a nondegenerate critical submanifold $C$ of normal index $\lambda$ in the sense of Bott. Write $\mu_C$ for the Gaussian curvature that concentrates on $C$ in the iterated limit of \cref{thm:cone}.
+
+\begin{theorem}\label{thm:mb-step}
+\begin{enumerate}
+\item Across $t_\ast$ the Euler characteristic of the slice changes by $2(-1)^\lambda\chi(C)$ and $\mu_C(C) = 4\pi(-1)^\lambda\chi(C)$.
+\item For continuous $\kbar$ the saddle-splay energy changes by $\int_C \kbar \dd\mu_C$.
+\item If $C$ is a circle then $\mu_C(C) = 0$. If moreover the pathway is invariant under rotation about an axis of which $C$ is an orbit, then $\mu_C = 0$ and the energy is continuous at $t_\ast$ for every continuous $\kbar$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Crossing $t_\ast$ attaches to the sublevel region the disc bundle of the negative normal bundle of $C$ along its sphere bundle. Multiplicativity of the Euler characteristic in fibre bundles gives the pair the Euler characteristic $\chi(C)(-1)^\lambda$ whether or not the negative bundle is orientable. The slice has twice the Euler characteristic of the region it bounds. Gauss--Bonnet then gives the total of $\mu_C$, and part 2 follows as in \cref{thm:local-step}. Since a circle has $\chi(C) = 0$ and a rotation-invariant measure of zero total mass on an orbit circle is zero, part 3 follows.
+\end{proof}
+
+Under a generic perturbation $C$ breaks into isolated events whose charges sum to $(-1)^\lambda\chi(C)$. On a circle these events come in cancelling pairs.
+
+\subsection{Size of the step at a fusion pore}\label{sec:gen-starke}
+
+\begin{corollary}\label{cor:gen-starke}
+In every model with the saddle-splay energy of \cref{def:gen-ss} and
+smooth tilt, the merge of a class at a point event $p$ raises the energy
+by $4\pi|\kbar(p)|$. That step lies below the smallest pore nucleation
+free energy of \cref{sec:step-size} exactly when
+$|\kbar(p)| \le 0.288\,\kappa_m$.
+\end{corollary}
+
+\begin{proof}
+\Cref{thm:local-step,cor:tilt-step} give the step. The bound is the arithmetic of \cref{sec:step-size}.
+\end{proof}
+
+A fusion-competent neck therefore has a small saddle-splay modulus at its event point, through lipid sorting, or an event of finite width. \Cref{sec:phasefield} constructs events of finite width.

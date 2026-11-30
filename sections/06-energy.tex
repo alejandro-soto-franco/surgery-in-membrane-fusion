@@ -946,4 +946,56 @@ $296$ and $148\,k_BT$ for the barrier at tensions of $1$, $5$ and
 $10\,\mathrm{mN/m}$ \cite{Litster75}. At constant tension no radius is stable.
 A pore stabilises only where the tension falls as the pore grows, a case whose
 dimensional predictions need an area stretch modulus that \cref{sec:limits}
-leaves outside the scope of this paper.
+leaves outside the scope of this paper.\subsection{Pore and diaphragm}\label{sec:diaphragm}
+
+A pore in a hemifusion diaphragm, the state $(1,1)$ of \cref{thm:tworims}, has two rims of the geometry of \cref{prop:rim-energy}. Its pore rim has waist radius $a$ and its outer rim waist radius $b$, where $\ell < a < b$. Write $\sigma$ for the tension of the bilayers outside the diaphragm, $\sigma_d$ for that of the diaphragm and $e_{\mathrm{app}}$ for the excess free energy per unit area of the apposed pair of bilayers over two free bilayers. Put $\lambda_b = 2\sigma - \sigma_d + e_{\mathrm{app}}$ and
+\begin{equation*}
+  \Phi(x) = 2\pi\gamma\,(x + \ell) + \pi\kappa\, r\Bigl(\frac{x + \ell}{\ell}\Bigr),
+\end{equation*}
+with $\gamma = \pi\kappa/2\ell$ and $r$ the remainder of \cref{eq:rim-split}.
+
+\begin{proposition}\label{prop:dp-energy}
+Measured from the apposed bilayers without a diaphragm, the free energy of the state $(1,1)$ is
+\begin{equation*}
+  F(a,b) = \Phi(a) + \Phi(b) - \pi\sigma_d\, a^2 - \pi\lambda_b\, b^2 - 8\pi\kbar_m
+\end{equation*}
+on the domain $\ell < a < b$. Its saddle-splay part $-8\pi\kbar_m$ is the value of \cite[p.~6]{SiegelKozlov04}.
+\end{proposition}
+
+\begin{proof}
+Each rim contributes \cref{eq:rim-split} at its ring radius $x + \ell$. Their saddle-splay parts sum to $-8\pi\kbar_m$ by \cref{thm:tworims}. Inside radius $b$ one bilayer of tension $\sigma_d$ replaces two of tension $\sigma$ together with the apposition between them and contributes $-\pi\lambda_b b^2$. The pore removes diaphragm of area $\pi a^2$ and contributes $-\pi\sigma_d a^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:dp-separation}
+On $\ell < a < b$ the free energy is the sum of a function of $a$ and a function of $b$. The coordinates interact only through the boundary $a = b$, at which the diaphragm vanishes and the configuration is the fusion pore. Both sides of that boundary are in the state $(1,1)$ with the saddle-splay energy $-8\pi\kbar_m$, and crossing it is no event.
+\end{corollary}
+
+The pore rim moves lipid through the diaphragm and the distal monolayers beyond it. The outer rim moves lipid through the proximal monolayers. For overdamped motion with friction coefficients $\zeta_a$ and $\zeta_b$ the radii obey $\zeta_a\dot a = -\partial_a F$ and $\zeta_b\dot b = -\partial_b F$. For one bilayer of surface viscosity $\eta_s$ without solvent drag each coefficient equals $4\pi\eta_s$, as in \cref{prop:poredyn}. Dropping the remainder $r$, whose derivative is $O(\rho^{-2})$, gives the linear system
+\begin{equation*}
+  \zeta_a\dot a = 2\pi(\sigma_d a - \gamma), \qquad \zeta_b\dot b = 2\pi(\lambda_b b - \gamma),
+\end{equation*}
+with unstable fixed points $a^\ast = \gamma/\sigma_d$ and $b^\ast = \gamma/\lambda_b$ for $\lambda_b > 0$, rates $r_a = 2\pi\sigma_d/\zeta_a$ and $r_b = 2\pi\lambda_b/\zeta_b$, and solutions $a(t) = a^\ast + A e^{r_a t}$, $b(t) = b^\ast + B e^{r_b t}$ for $A = a_0 - a^\ast$ and $B = b_0 - b^\ast$.
+
+\begin{proposition}\label{prop:dp-completion}
+Let $A > 0$ and $d = b - a$.
+\begin{enumerate}
+\item If $B < 0$ or $\lambda_b \le 0$, then $d$ reaches $0$ in finite time.
+\item If $B > 0$ and $r_a > r_b$, then $d$ reaches $0$ in finite time.
+\item If $B > 0$, $r_a \le r_b$ and $r_b B \ge r_a A$, then $d(t) \ge b_0 - a_0$ for all $t \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In case 1 the radius $b$ is bounded while $a$ grows without bound. In case 2 the difference $d(t) = (b^\ast - a^\ast) + B e^{r_b t} - A e^{r_a t}$ tends to $-\infty$. For case 3 the derivative $B r_b e^{r_b t} - A r_a e^{r_a t}$ is at least $e^{r_a t}(B r_b - A r_a) \ge 0$.
+\end{proof}
+
+\begin{corollary}\label{cor:dp-adhesion}
+Let the diaphragm tension equal the reservoir tension, $\sigma_d = \sigma$, and let $\zeta_a = \zeta_b$. A pore in an expanding diaphragm completes the fusion for every initial state in case 2 exactly when $e_{\mathrm{app}} < 0$. For $e_{\mathrm{app}} > 0$ the diaphragm outgrows any pore that satisfies the condition of case 3. With $\zeta_b > \zeta_a$ completion requires only $\sigma_d/\zeta_a > \lambda_b/\zeta_b$.
+\end{corollary}
+
+\begin{proof}
+With $\sigma_d = \sigma$ the coefficient is $\lambda_b = \sigma + e_{\mathrm{app}}$, and for equal friction $r_a > r_b$ is $\sigma_d > \lambda_b$. The last statement is $r_a > r_b$ for unequal friction.
+\end{proof}
+
+Completion of fusion from an expanding diaphragm thus requires adhesion between the apposed bilayers or a slower outer rim. A ring of proteins at the junction of the diaphragm slows the outer rim. Since $a^\ast = \gamma/\sigma_d$, a diaphragm has room for a critical pore only when $b > a^\ast$. At $\gamma = 44.9\,\mathrm{pN}$ the bound is $b > 9.0\,\mathrm{nm}$ for $\sigma_d = 5\,\mathrm{mN/m}$ and $b > 4.5\,\mathrm{nm}$ for $10\,\mathrm{mN/m}$. None of these statements depends on $\kbar$.
+
