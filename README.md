@@ -61,9 +61,10 @@ apiece.
 
 This repository is archived on Zenodo. The concept DOI
 [`10.5281/zenodo.22063173`](https://doi.org/10.5281/zenodo.22063173) always
-resolves to the latest version. Version 2 of the deposit, the tag `v2`, has the
-DOI [`10.5281/zenodo.24667584`](https://doi.org/10.5281/zenodo.24667584) and
-version 1 has [`10.5281/zenodo.22063174`](https://doi.org/10.5281/zenodo.22063174).
+resolves to the latest version. Version 3 of the deposit, the tag `v3`, has the
+DOI [`10.5281/zenodo.24677622`](https://doi.org/10.5281/zenodo.24677622).
+Version 2 has [`10.5281/zenodo.24667584`](https://doi.org/10.5281/zenodo.24667584)
+and version 1 has [`10.5281/zenodo.22063174`](https://doi.org/10.5281/zenodo.22063174).
 
 ## Licence
 
