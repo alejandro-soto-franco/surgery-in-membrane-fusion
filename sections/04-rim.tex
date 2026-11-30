@@ -271,7 +271,15 @@ one-sided limit of \cref{rem:neck} the density is lost and the mass is
 retained.
 
 The mass that concentrates at an event is fixed by the asymptotic cone of
-\cref{rem:smooth-pinch} and by nothing else.
+\cref{rem:smooth-pinch} and by nothing else. Both ingredients are classical.
+Gauss--Bonnet on a surface with conical singularities assigns a vertex of total
+angle $\theta$ the curvature $2\pi - \theta$ \cite{Troyanov91}. In the piecewise
+flat case that quantity is the angle defect of Cheeger, M\"uller and Schrader
+\cite{CheegerMullerSchrader84}. On a complete open surface of finite total
+curvature the integral falls below $2\pi\chi$ by the contribution of the ends
+\cite{Huber58}. The theorem
+below applies the second of these to the hyperboloid slices of
+\cref{rem:smooth-pinch}.
 
 \begin{theorem}\label{thm:cone}
 Let a smooth pathway have an event point $p = (x_0, t_\ast)$, let $A$ be the
@@ -317,17 +325,21 @@ applied to $Q_\pm \cap B_R$ gives
 \end{equation*}
 A hyperboloid of one sheet meets a large ball in an annulus of Euler
 characteristic $0$ and one of two sheets in two discs of total Euler
-characteristic $2$. Those two values are the $\chi_\pm$ of the statement. An
+characteristic $2$. For small $s$ the smooth convergence makes
+$\Sigma(t) \cap B_{hR}(x_0)$ diffeomorphic to $Q_\pm \cap B_R$. Those two values
+are therefore the $\chi_\pm$ of the statement. An
 event of index one has one negative eigenvalue, under which $Q_-$ has two sheets
 and $Q_+$ has one. An event of index two reverses the two.
 
 Since $\oint k_g \dd\sigma$ is invariant under dilations, the boundary term over
 $Q_\pm \cap \partial B_R$ equals the one over $(R^{-1}Q_\pm) \cap \partial B_1$
-and converges to the one over $C \cap \partial B_1$ as $R \to \infty$. Since the
-cone $C$ is intrinsically flat and developable away from its vertex, the curve
-$C \cap \partial B_1$ develops to a union of circular arcs of radius $1$ whose
-geodesic curvature is $1$. Its boundary term is therefore the length $L$ of
-$\gamma$. Letting $s \to 0^\pm$ first and then $R \to \infty$ gives
+and converges to the one over $C \cap \partial B_1$ as $R \to \infty$. In the parametrisation
+$(\varrho, u) \mapsto \varrho\,\gamma(u)$ by arclength $\sigma$ on $\gamma$ the
+induced metric of $C$ is $\dd\varrho^2 + \varrho^2 \dd\sigma^2$. That metric is
+flat with total angle $L$ about the vertex whatever the shape of $\gamma$. Each
+component of $C \cap \partial B_1$ therefore develops to a circular arc of
+radius $1$ whose geodesic curvature is $1$. The boundary term is the length $L$
+of $\gamma$. Letting $s \to 0^\pm$ first and then $R \to \infty$ gives
 \cref{eq:cone}.
 
 The link $\gamma$ and its length $L$ are attached to the event and take one
@@ -371,8 +383,12 @@ $\varrho(t)\,|t-t_\ast|^{-1/2} \to \infty$ would need the Gaussian mass of the
 rescaled slices on a shell $B_{R'} \setminus B_R$ to be small uniformly in $t$.
 No hypothesis of the theorem supplies that bound.
 
-Since only the Euler characteristic of the slice inside a shrinking ball enters
-the difference of the two limits, the saddle-splay discontinuity of
+That the two limits differ by $-4\pi$ at a merge also follows from
+Gauss--Bonnet on the closed slice together with the smooth convergence away from
+$p$, since $\int_{\Sigma(t)} K \dd A = 2\pi\chi(\Sigma(t))$ and a merge lowers
+$\chi$ by $2$. The content of \cref{thm:cone} is the value on each side
+separately. Since only the Euler characteristic of the slice inside a shrinking
+ball enters the difference, the saddle-splay discontinuity of
 \cref{prop:only-topological} takes the same value at every smooth pinch. The
 mass that concentrates on one side of an event differs from the mass on the
 other. The single number $L$ fixes both. As $L$ increases towards $4\pi$ the

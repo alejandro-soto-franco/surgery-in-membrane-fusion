@@ -120,9 +120,8 @@ that of the Euler characteristic of an odd-dimensional cobordism in
 \subsection{Deformations of a pathway}\label{sec:deform}
 
 The endpoints of a pathway fix $n_c$ by \cref{prop:morse} and leave the number
-of events free. Cerf's stratification of a space of functions bounds that
-freedom from below and leaves it unbounded above. Pairs of events appear and
-cancel along a deformation while $n_c$ and $\Delta$ stay where they are.
+of events free. Cerf's stratification of a space of functions says how two
+pathways on one cobordism differ.
 
 \begin{definition}\label{def:timefn}
 Let $W$ be a compact oriented smooth $3$-manifold with boundary
@@ -135,95 +134,104 @@ $\lambda(p)$ is the index of $p$.
 \end{definition}
 
 By \cref{def:regularity} the time coordinate of a smooth pathway restricts to a
-time function on each $W_c$, whose signed count \cref{prop:morse} evaluates from
-the endpoints as $-n_c$.
+time function on each $W_c$.
+
+\begin{lemma}\label{lem:convex}
+Take smooth functions $f$ and $g$ from
+$(W, \Sigma_0, \Sigma_1)$ to $([0,T], 0, T)$ with no critical point on
+$\partial W$. Then $(1-s)f + sg$ is a function of the same kind for every
+$s \in [0,1]$.
+\end{lemma}
+
+\begin{proof}
+Write $h_s = (1-s)f + sg$. The boundary values give $h_s = 0$ on $\Sigma_0$ and
+$h_s = T$ on $\Sigma_1$. Since $f$ and $g$ take values in $(0,T)$ on the
+interior of $W$, so does $h_s$, under which $h_s^{-1}(0) = \Sigma_0$ and
+$h_s^{-1}(T) = \Sigma_1$. At a point of $\Sigma_0$ the function $f$ takes its
+minimum. Its differential there vanishes on the tangent space of $\Sigma_0$ and
+its inward normal derivative is nonnegative. That derivative is nonzero because
+$f$ has no critical point on the boundary. The same holds for $g$. The
+inward normal derivative of $h_s$ is then a convex combination of two positive
+numbers. At a point of
+$\Sigma_1$ the same argument applies to the outward normal derivative.
+\end{proof}
+
+Any two time functions on one $W$ are joined by a homotopy of this kind. No
+invariant is read from the homotopy class of a time function.
 
 \begin{definition}\label{def:deform}
-Time functions $f_0$ and $f_1$ on $W$ are \emph{deformation equivalent} if a
-homotopy $(f_s)_{s \in [0,1]}$ joins them inside the space of smooth functions
-$(W, \Sigma_0, \Sigma_1) \to ([0,T], 0, T)$ with no critical point on
-$\partial W$.
+A \emph{deformation} of time functions on $W$ is a homotopy $(f_s)_{s\in[0,1]}$
+through smooth functions $(W, \Sigma_0, \Sigma_1) \to ([0,T], 0, T)$ with no
+critical point on $\partial W$ whose ends $f_0$ and $f_1$ are time functions.
 \end{definition}
 
+\begin{corollary}\label{cor:deform}
+Consider a time function $f$ on $W$. Its signed count is
+$\varsigma(f) = \chi(W, \Sigma_0)$ and its total count $N(f)$ has the parity of
+$\chi(W, \Sigma_0)$ with $N(f) \ge |\chi(W, \Sigma_0)|$. On the swept region of
+a smooth pathway $\varsigma = -n_c$ and
+\begin{equation*}
+  N_c \;\ge\; |n_c| , \qquad N_c \;\equiv\; n_c \pmod 2 .
+\end{equation*}
+The surgery number and the class imbalance therefore depend on the cobordism
+alone. No cobordism bounds its event count above.
+\end{corollary}
+
+\begin{proof}
+\Cref{prop:morse} gives both the identity
+$\varsigma(f) = \chi(W, \Sigma_0)$ and the value $\chi(W,\Sigma_0) = -n_c$ on
+$W_c$ from the Euler characteristics of the endpoints. Write $M$ for the number of merges and $S$ for the number of splits.
+Then $N = M + S$ and $\varsigma = S - M$, whose difference is $2M$ and whose
+absolute values satisfy $M + S \ge |S - M|$. Given a time function, pick a ball
+in the interior of $W$ on which $f$ has no critical point and perform a birth of
+indices one and two inside it. The result is a time function with two more
+critical points. The construction repeats in a ball disjoint from the previous
+ones.
+\end{proof}
+
 \begin{proposition}\label{prop:cerf}
-Let $f_0$ and $f_1$ be deformation equivalent time functions on $W$. Then a
-homotopy between them may be chosen so that $f_s$ is a time function for all but
-finitely many $s$, at each of which either two critical values coincide or a
-pair of critical points of indices $\lambda$ and $\lambda + 1$ appears or
-disappears. Along such a homotopy
-\begin{equation}\label{eq:deform}
-  \varsigma(f_s) \;=\; \varsigma(f_0) ,
-  \qquad
-  N(f_s) \;\equiv\; N(f_0) \pmod 2 .
-\end{equation}
+Take time functions $f_0$ and $f_1$ on $W$. Then a deformation between them may
+be chosen so that $f_s$ is a time function for all but finitely many $s$, at
+each of which either two critical values coincide or a pair of critical points
+of indices $\lambda$ and $\lambda + 1$ appears or disappears. Along such a
+deformation $N(f_s)$ changes by $0$ or by $\pm 2$.
 \end{proposition}
 
 \begin{proof}
 For a compact triad with boundary $V \cup V'$ Cerf stratifies the space of
 smooth functions $(W, V, V') \to (I, 0, 1)$ with no critical point on the
 boundary \cite[p.~22]{Cerf70}. Scaling $I$ onto $[0,T]$ identifies that space
-with the one of \cref{def:timefn}. He stratifies it by the codimension of its
-elements and classifies the critical points of low codimension: those of
-codimension zero are the Morse points, those of codimension one are the birth
-points and those of codimension two are the swallowtail points
-\cite[p.~23]{Cerf70}. The functions of codimension one form a submanifold of
-codimension one. Paths that meet the stratification in codimension zero and
-codimension one alone are dense in all paths \cite[p.~24]{Cerf70}. One such path
-meets the codimension-one stratum at finitely many parameters, at each of which
-two critical values coincide or one birth occurs. In the normal form of a birth
-two critical points of successive index appear \cite[pp.~9--10]{GayKirby14}.
-
-A coincidence of two critical values leaves $N$ and $\varsigma$ unchanged. A
-birth raises $N$ by $2$ and leaves $\varsigma$ unchanged, since the two points
-contribute $(-1)^{\lambda} + (-1)^{\lambda+1} = 0$. For the same reason a death
-lowers $N$ by $2$ and leaves $\varsigma$ unchanged.
-\end{proof}
-
-By \cref{def:pathway} the event points of a pathway have index one or two. Call
-a deformation \emph{admissible} when every interior critical point of every
-$f_s$ has index one or two.
-
-\begin{corollary}\label{cor:deform}
-Consider a smooth pathway with $N_c$ event points on $W_c$ and surgery number
-$n_c$ on the class $c$. Then every pathway reached from it by an admissible
-deformation has the same $n_c$ and the same class imbalance $\Delta$. Its event
-count satisfies
-\begin{equation*}
-  N_c \;\ge\; |n_c| ,
-  \qquad
-  N_c \;\equiv\; n_c \pmod 2 .
-\end{equation*}
-No admissible deformation class bounds the event count above.
-\end{corollary}
-
-\begin{proof}
-Since an event of index one contributes $-1$ to $\varsigma$ and one of index two
-contributes $+1$, we have $\varsigma = -n_c$. By \cref{eq:deform} a deformation
-therefore fixes $n_c$. By \cref{eq:delta-chi} the Euler characteristics of the
-endpoints determine the imbalance. A deformation leaves those characteristics
-where they were. Since $N_c$ is the number of merges plus the
-number of splits and $n_c$ their difference, the two agree in parity and
-$N_c \ge |n_c|$. Given a pathway, pick a ball in the interior of $W_c$ on which
-$f$ has no critical point and perform a birth inside it. Choosing the
-indices one and two in the normal form keeps the result admissible and gives two
-more events. The construction repeats in a ball disjoint from the previous
-ones.
+with the one of \cref{def:timefn}. By \cref{lem:convex} it is convex and
+therefore connected. He stratifies it by the codimension of its elements and
+classifies the critical points of low codimension: those of codimension zero are
+the Morse points, those of codimension one are the birth points and those of
+codimension two are the swallowtail points \cite[p.~23]{Cerf70}. The functions
+of codimension one form a submanifold of codimension one. Paths that meet the
+stratification in codimension zero and codimension one alone are dense in all
+paths \cite[p.~24]{Cerf70}. One such path meets the codimension-one stratum at
+finitely many parameters, at each of which two critical values coincide or one
+birth occurs. In the normal form of a birth two critical points of successive
+index appear \cite[pp.~9--10]{GayKirby14}. A coincidence of two critical values
+leaves $N$ alone, a birth raises it by $2$ and a death lowers it by $2$.
 \end{proof}
 
 \begin{remark}\label{rem:nucleation}
 A deformation leaves both endpoint configurations alone and leaves the cobordism
-class of each $W_c$ alone. What it changes is the number of events, in
-cancelling pairs, at the parameters where a birth or a death occurs. A pathway
-therefore nucleates events of its own accord inside one class. None of the
-quantities that \cref{sec:invariant} reads from the endpoints records that
-nucleation. Beyond the births lies the swallowtail, the stratum of codimension
-two \cite[p.~23]{Cerf70}. A two-parameter family of pathways meets that stratum.
+of each class alone. What it changes is the number of events, in cancelling
+pairs, at the parameters where a birth or a death occurs. Since the two points
+of a pair have successive index, each pair contributes $(-1)^{\lambda} +
+(-1)^{\lambda+1} = 0$ to the signed count that \cref{cor:deform} reads from the
+endpoints. A pathway therefore nucleates events of its own accord inside one
+cobordism. None of the quantities that \cref{sec:invariant} reads from the
+endpoints records that nucleation. Beyond the births lies the swallowtail,
+the stratum of codimension two \cite[p.~23]{Cerf70}. A two-parameter family of
+pathways meets that stratum.
 
 \Cref{prop:cerf} also allows a birth of a pair of indices $(0,1)$ or $(2,3)$, at
 which a component appears from nothing or disappears. A time function with a
 critical point of index zero or three is no pathway in the sense of
-\cref{def:pathway}. \Cref{cor:deform} asks for an admissible deformation on that
-account. Which pathways an admissible deformation connects is open.
+\cref{def:pathway}. Which pathways a deformation through indices one and two
+alone connects is open.
 \end{remark}
 
 \subsection{Second fundamental form of the swept region}

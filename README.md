@@ -24,12 +24,12 @@ $\rho^\ast = 1.5985$ for a rim free to choose its tube radius and $(\pi +
 comparison with simulated line tensions was specified before it was run and
 fails narrowly, since in the water-pore convention the model gives $31$ to $39$ pN against a simulated range of $40$ to $100$ pN. Along an evolution of finite bending energy and bounded area whose Willmore
 energy does not increase, a pinch whose limiting varifold has density two
-requires a Willmore energy of at least $8\pi$. Under Cerf's stratification of a
-space of functions the surgery number and the class imbalance are invariants of
-a deformation of the pathway while the number of pinches stays free above $|n|$
-at fixed parity. A pathway therefore nucleates cancelling pairs of pinches
-inside one cobordism class, where a pair at the peak raises the saddle-splay
-maximum by $4\pi|\bar\kappa|$.
+requires a Willmore energy of at least $8\pi$. The surgery number and the class imbalance
+depend on the cobordism alone while the number of pinches stays free above $|n|$
+at fixed parity. Under Cerf's stratification of a space of functions two
+pathways on one cobordism differ by crossings of pinch times and by cancelling
+pairs of pinches, where a pair at the peak raises the saddle-splay maximum by
+$4\pi|\bar\kappa|$.
 
 ## Build
 
