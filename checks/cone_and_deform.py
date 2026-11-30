@@ -23,7 +23,8 @@ triangulated annulus is glued between the two boundary loops, which drops the
 Euler characteristic by two. Three pathways run from three apposed spheres to
 one. The first uses the two merges the endpoints require. The second splits the
 fused component and merges it again. The third attaches a handle to the single
-component and removes it. The total angle defect of each slice is reported
+component and removes it, which is the nucleated pair placed where the
+saddle-splay energy is largest. The total angle defect of each slice is reported
 against 2 pi chi.
 
 Falsification: a measured mass that differs from the predicted one by more than
@@ -221,16 +222,16 @@ def part_two() -> float:
     handled = glue_annulus(*excise(*excise(*second, +1.0, 5.15), -1.0, 0.75))
 
     pathways = {
-        "least count": [("three", three), ("one merge", join(*first, *C)),
-                         ("two merges", second)],
-        "split first": [("three", three), ("one merge", join(*first, *C)),
-                        ("two merges", second), ("split", join(*first, *C)),
-                        ("three merges", second)],
-        "merge at the peak": [("three", three), ("one merge", join(*first, *C)),
+        "two merges": [("three", three), ("one merge", join(*first, *C)),
+                       ("two merges", second)],
+        "split and merge": [("three", three), ("one merge", join(*first, *C)),
+                            ("two merges", second), ("split", join(*first, *C)),
+                            ("three merges", second)],
+        "handle on and off": [("three", three), ("one merge", join(*first, *C)),
                               ("two merges", second), ("handle on", handled),
                               ("handle off", second)],
     }
-    print("\n== three deformation equivalent pathways, three spheres into one ==")
+    print("\n== three pathways from three spheres to one ==")
     worst = 0.0
     nets = []
     for label, states in pathways.items():

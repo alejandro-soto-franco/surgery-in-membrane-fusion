@@ -42,32 +42,27 @@ is the vesicle-shape problem as posed in the literature
 \cite{RuppScharrerSchlierf24}.
 
 \begin{proposition}\label{prop:rigid}
-Fix a closed oriented surface $\Sigma$ and immersions
-$f_s \colon \Sigma \to \RR^3$ for $s \in [0,1]$. Then
+Take an immersion $f$ of a closed oriented surface $\Sigma$ into $\RR^3$ and
+write $K$ for the Gaussian curvature of the induced metric. Then
 \begin{equation*}
-  \int_\Sigma K_s \dd A_s \;=\; 2\pi\chi(\Sigma)
+  \int_\Sigma K \dd A \;=\; 2\pi\chi(\Sigma) .
 \end{equation*}
-for every $s$. At a constant $\kbar$ the saddle-splay term of \cref{eq:ch} is
-therefore constant along the family. A family of immersions of one fixed surface
-realises no jump of that term. The $-4\pi\kbar$ per merge requires a change of
-the diffeomorphism type of $\Sigma$ or a parameter at which $f_s$ fails to be an
-immersion.
 \end{proposition}
 
 \begin{proof}
-Since the metric induced by an immersion is a Riemannian metric on $\Sigma$
-whose intrinsic curvature is $K_s$, the Gauss--Bonnet theorem applied to that
-metric gives the stated value for each $s$.
+Since the induced metric is a Riemannian metric on $\Sigma$ whose intrinsic
+curvature is $K$, the Gauss--Bonnet theorem applied to that metric gives the
+value.
 \end{proof}
 
-\Cref{prop:rigid} forces the event model of \cref{def:pathway}. Whatever the
-shapes it passes through, a pathway along which every slice is an immersion of
-one surface has a constant Gaussian term. The jump that Siegel and Kozlov
-measure \cite{SiegelKozlov04} therefore requires a slice at which the surface is
-replaced. This paper admits two such slices. One is the singular slice of
-\cref{def:pathway}, whose two sides take the one-sided masses of
-\cref{thm:cone}. The other is the limiting varifold with a point of density two
-in \cref{sec:flow}.
+At a constant $\kbar$ the saddle-splay term of \cref{eq:ch} therefore takes one
+value on all the immersions of a fixed $\Sigma$. Whatever its shapes, a family
+of surfaces that are the images of immersions of one closed surface has a
+constant saddle-splay term. Since a merge lowers the Euler characteristic by two
+(\cref{prop:morse}), the slices of a pathway with an event are the images of no
+one closed surface. This paper describes that slice in two ways. The singular
+slice of \cref{def:pathway} takes the one-sided masses of \cref{thm:cone}. The
+limiting varifold of \cref{sec:flow} has a point of density two.
 
 \begin{proposition}\label{prop:only-topological}
 Let a pathway of finite bending energy have an event at time $t_\ast$ at a point
@@ -153,52 +148,59 @@ $2\pi(k_\dis - k_\prox)$ exactly when the two classes differ in
 modulus.
 
 \begin{corollary}\label{cor:barrier-deform}
-Let a single modulus $k = |\kbar|$ weight every event and let $E(t)$ be the
-saddle-splay energy of a pathway measured from its initial configuration. Then
-$E(T) = 4\pi k\,n$ is a deformation invariant by \cref{cor:deform}. The maximum
-$\max_t E(t)$ is no deformation invariant. A nucleated pair whose merge precedes
-its split and sits at a time of that maximum raises it by $4\pi k$. A nucleated
-pair whose split comes first leaves the maximum where it was.
+Let a single modulus $k = |\kbar|$ weight every event and let $E$ take, on each
+interval between consecutive events, the value $4\pi k$ times the number of
+merges minus the number of splits performed up to that interval. Write
+$E_{\max}$ for the largest value of $E$. Then the final value $4\pi k\,n$
+depends on the endpoints alone by \cref{cor:deform} and $E_{\max}$ does not. A
+birth raises $E$ by $4\pi k$ on the interval between its two new events and
+leaves $E$ elsewhere. It raises $E_{\max}$ by $4\pi k$ when that interval meets
+an interval on which $E = E_{\max}$ and leaves $E_{\max}$ otherwise.
 \end{corollary}
 
 \begin{proof}
-By \cref{cor:deform} a deformation fixes $n$. \Cref{thm:energy} gives
-$E(T) = 4\pi k\,n$. A birth inserts one merge and one split at two adjacent
-times and leaves $E$ unchanged outside the interval between them. On that
-interval $E$ rises by $4\pi k$ when the merge comes first and falls by $4\pi k$
-when the split comes first. A fall raises no maximum. A rise placed at a time of
-the maximum raises the maximum by $4\pi k$.
+By \cref{cor:deform} the number $n$ is read from the endpoints. The final value
+$4\pi k\,n$ is then \cref{thm:energy}. By \cref{prop:cerf} a birth
+inserts one merge and one split at two adjacent times with the merge first,
+under which $E$ rises by $4\pi k$ between them and is unchanged outside. Since
+$E$ takes values in $4\pi k\,\ZZ$, an interval on which $E < E_{\max}$ has
+$E \le E_{\max} - 4\pi k$ and the rise there reaches at most $E_{\max}$.
 \end{proof}
 
 The saddle-splay part of a fusion barrier is therefore bounded below by its
-value on a pathway of least event count and is not determined by that value.
-\Cref{tab:deform} measures the quantities of \cref{cor:deform} and
-\cref{cor:barrier-deform} on three pathways from three apposed spheres to one.
-Each slice is a triangulated surface whose total angle defect gives
-$\int K \dd A$. A simplicial $1$-handle performs each event.
+value on a pathway of least event count and is not determined by the endpoints.
+Since the Gaussian term is constant on each topological type, the literature
+drops it and reports the net change alone at a change of type
+\cite{HuBriguglioDeserno12,Deserno15}. A pathway with a nucleated pair returns
+the same net change and reaches a higher $E_{\max}$. \Cref{tab:deform} measures
+three pathways from three apposed spheres to one. Each slice is a triangulated
+surface whose total angle defect gives $\int K \dd A$. A simplicial $1$-handle
+performs each event.
 
 \begin{table}[h]
 \centering
-\caption{Event counts and saddle-splay profile of three deformation equivalent
-pathways from three apposed spheres to one with $\int K \dd A$ measured as the
-total angle defect of each slice}
+\caption{Event counts and saddle-splay profile of three pathways from three
+apposed spheres to one with $\int K \dd A$ measured as the total angle defect of
+each slice}
 \label{tab:deform}
 \begin{tabular}{lcccccc}
 \hline
 pathway & events & merges & splits & $n$ & $E(T)/4\pi k$ & $\max_t E/4\pi k$ \\
 \hline
-least count        & 2 & 2 & 0 & 2 & 2 & 2 \\
-split first        & 4 & 3 & 1 & 2 & 2 & 2 \\
-merge at the peak  & 4 & 3 & 1 & 2 & 2 & 3 \\
+two merges          & 2 & 2 & 0 & 2 & 2 & 2 \\
+split and merge     & 4 & 3 & 1 & 2 & 2 & 2 \\
+handle on and off   & 4 & 3 & 1 & 2 & 2 & 3 \\
 \hline
 \end{tabular}
 \end{table}
 
 The third pathway attaches a handle to the single component and removes it,
 under which the Euler characteristics of its slices run $6, 4, 2, 0, 2$ and the
-measured $\int K \dd A$ runs $12\pi, 8\pi, 4\pi, 0, 4\pi$. The second splits the
-fused component and merges it again, under which the characteristics run
-$6, 4, 2, 4, 2$. Both end at the configuration the first reaches in two events.
+measured $\int K \dd A$ runs $12\pi, 8\pi, 4\pi, 0, 4\pi$. Its handle is the
+nucleated pair of \cref{cor:barrier-deform} placed where $E = E_{\max}$. The
+second pathway splits the fused component and merges it again, under which the
+characteristics run $6, 4, 2, 4, 2$ and $E_{\max}$ stays where the first leaves
+it. Both end at the configuration the first reaches in two events.
 
 Since a pathway passes through configurations at which the saddle-splay
 integrand is not a function, \cref{eq:energy} is well posed only through

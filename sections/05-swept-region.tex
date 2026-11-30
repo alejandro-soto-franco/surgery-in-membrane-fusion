@@ -174,7 +174,7 @@ a smooth pathway $\varsigma = -n_c$ and
   N_c \;\ge\; |n_c| , \qquad N_c \;\equiv\; n_c \pmod 2 .
 \end{equation*}
 The surgery number and the class imbalance therefore depend on the cobordism
-alone. No cobordism bounds its event count above.
+alone. Every $W$ admits time functions of arbitrarily large count.
 \end{corollary}
 
 \begin{proof}
@@ -194,7 +194,8 @@ Take time functions $f_0$ and $f_1$ on $W$. Then a deformation between them may
 be chosen so that $f_s$ is a time function for all but finitely many $s$, at
 each of which either two critical values coincide or a pair of critical points
 of indices $\lambda$ and $\lambda + 1$ appears or disappears. Along such a
-deformation $N(f_s)$ changes by $0$ or by $\pm 2$.
+deformation $N(f_s)$ changes by $0$ or by $\pm 2$. At a birth the point of index
+$\lambda$ takes the lower of the two critical values.
 \end{proposition}
 
 \begin{proof}
@@ -213,7 +214,26 @@ finitely many parameters, at each of which two critical values coincide or one
 birth occurs. In the normal form of a birth two critical points of successive
 index appear \cite[pp.~9--10]{GayKirby14}. A coincidence of two critical values
 leaves $N$ alone, a birth raises it by $2$ and a death lowers it by $2$.
+
+That normal form is $-x_1^2 - \dots - x_\lambda^2 + h(x_{\lambda+1}) +
+x_{\lambda+2}^2 + \dots + x_m^2$ with $h(x) = x^3 - \tau x$ for the deformation
+parameter $\tau$ \cite[pp.~9--10]{GayKirby14}. At $\tau > 0$ the two critical
+points sit at $x_{\lambda+1} = \pm(\tau/3)^{1/2}$ with
+$h''(x_{\lambda+1}) = 6x_{\lambda+1}$, under which the one at
+$x_{\lambda+1} > 0$ has index $\lambda$. Its critical value is
+$-\tfrac23\tau(\tau/3)^{1/2}$ against $+\tfrac23\tau(\tau/3)^{1/2}$ for the
+other.
 \end{proof}
+
+\begin{remark}\label{rem:realise}
+\Cref{cor:deform} and \cref{prop:cerf} are statements about the time functions
+on $W$. A pathway asks for more. Its slices are surfaces in $\RR^3$ and its swept
+region sits in $\RR^3 \times [0,T]$ with the ambient time coordinate restricting
+to $f$. The two classes meet \cref{ass:sep} at every time. Whether a time
+function on $W_c$ of larger count is realised by a pathway is a question about
+embeddings and is left open here. The pathways of \cref{tab:deform} are built
+one event at a time.
+\end{remark}
 
 \begin{remark}\label{rem:nucleation}
 A deformation leaves both endpoint configurations alone and leaves the cobordism

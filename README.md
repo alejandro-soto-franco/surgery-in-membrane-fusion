@@ -26,10 +26,12 @@ fails narrowly, since in the water-pore convention the model gives $31$ to $39$ 
 energy does not increase, a pinch whose limiting varifold has density two
 requires a Willmore energy of at least $8\pi$. The surgery number and the class imbalance
 depend on the cobordism alone while the number of pinches stays free above $|n|$
-at fixed parity. Under Cerf's stratification of a space of functions two
-pathways on one cobordism differ by crossings of pinch times and by cancelling
-pairs of pinches, where a pair at the peak raises the saddle-splay maximum by
-$4\pi|\bar\kappa|$.
+at fixed parity. Under Cerf's stratification of a space of functions two time
+functions on one cobordism differ by crossings of critical values and by
+cancelling pairs of critical points. A pair inserted where the saddle-splay
+energy is largest raises that maximum by $4\pi|\bar\kappa|$. The net
+saddle-splay energy of a fusion is therefore read from its endpoints while its
+barrier is not.
 
 ## Build
 

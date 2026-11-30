@@ -271,7 +271,7 @@ one-sided limit of \cref{rem:neck} the density is lost and the mass is
 retained.
 
 The mass that concentrates at an event is fixed by the asymptotic cone of
-\cref{rem:smooth-pinch} and by nothing else. Both ingredients are classical.
+\cref{rem:smooth-pinch} together with the index of the event. Both ingredients are classical.
 Gauss--Bonnet on a surface with conical singularities assigns a vertex of total
 angle $\theta$ the curvature $2\pi - \theta$ \cite{Troyanov91}. In the piecewise
 flat case that quantity is the angle defect of Cheeger, M\"uller and Schrader
@@ -284,19 +284,19 @@ below applies the second of these to the hyperboloid slices of
 \begin{theorem}\label{thm:cone}
 Let a smooth pathway have an event point $p = (x_0, t_\ast)$, let $A$ be the
 Hessian of \cref{rem:smooth-pinch} at $p$ and set $q(y) = \tfrac12 y^\top A y$.
-Write
+The link of the asymptotic cone of the event is the smooth closed $1$-manifold
 \begin{equation*}
-  \gamma \;=\; \{\, y \in \mathbb{S}^2 \,:\, q(y) = 0 \,\}
+  \gamma \;=\; \{\, y \in \mathbb{S}^2 \,:\, q(y) = 0 \,\} .
 \end{equation*}
-for the link of the asymptotic cone of the event, of total length $L$. Then
+Write $L$ for its total length. Then
 \begin{equation}\label{eq:cone}
   \lim_{R \to \infty} \;\lim_{t \to t_\ast^\pm}
   \int_{\Sigma(t) \cap B_{R|t - t_\ast|^{1/2}}(x_0)} K \dd A
   \;=\; 2\pi\chi_\pm \;-\; L ,
 \end{equation}
-where $\chi_\pm$ is the Euler characteristic of the slice inside the ball and
-equals $2$ on the side on which that slice is two discs and $0$ on the side on
-which it is an annulus. Whatever the Hessian, the two limits differ by $-4\pi$
+where, for every large $R$, $\chi_\pm$ is the Euler characteristic of the slice
+inside the ball and equals $2$ on the side on which that slice is two discs and
+$0$ on the side on which it is an annulus. Whatever the Hessian, the two limits differ by $-4\pi$
 at a merge and by $4\pi$ at a split.
 \end{theorem}
 
@@ -312,7 +312,10 @@ $s$. Since $K \dd A$ is invariant under dilations,
 \end{equation*}
 as $s \to 0^\pm$ with $R$ fixed.
 
-Because $q$ is quadratic, $R^{-1}Q_\pm = \{q = \pm R^{-2}\}$. These surfaces
+Since $Ay = \lambda y$ together with $q(y) = 0$ forces $\lambda = 0$ against the
+nondegeneracy of $A$, the gradient of the restriction of $q$ to $\mathbb{S}^2$ is
+nonzero on $\gamma$ and $\gamma$ is a smooth closed $1$-manifold. Because $q$ is
+quadratic, $R^{-1}Q_\pm = \{q = \pm R^{-2}\}$. These surfaces
 converge smoothly on compact subsets of $\RR^3 \setminus \{0\}$ to the cone
 $C = \{q = 0\}$ as $R \to \infty$. Since $\nabla q$ is nonzero on
 $C \setminus \{0\}$ and $C$ is a cone, both $C$ and $R^{-1}Q_\pm$ for large $R$
@@ -387,11 +390,12 @@ That the two limits differ by $-4\pi$ at a merge also follows from
 Gauss--Bonnet on the closed slice together with the smooth convergence away from
 $p$, since $\int_{\Sigma(t)} K \dd A = 2\pi\chi(\Sigma(t))$ and a merge lowers
 $\chi$ by $2$. The content of \cref{thm:cone} is the value on each side
-separately. Since only the Euler characteristic of the slice inside a shrinking
-ball enters the difference, the saddle-splay discontinuity of
-\cref{prop:only-topological} takes the same value at every smooth pinch. The
-mass that concentrates on one side of an event differs from the mass on the
-other. The single number $L$ fixes both. As $L$ increases towards $4\pi$ the
+separately. At a smooth pinch the value $-4\pi$ therefore needs no hypothesis on the neck.
+\Cref{prop:only-topological} is unavailable there, since \cref{eq:neck-small}
+fails at every event of a smooth pathway. On the two sides of an event the
+concentrated masses differ. Their pair is fixed by $L$ while the index settles
+which side takes which, since the forms $A$ and $-A$ have the same link and
+exchange the two sides. As $L$ increases towards $4\pi$ the
 mass on the side of the two sheets falls to zero and the whole $-4\pi$ appears
 on the side of the neck. \Cref{rem:neck} obtains that behaviour for a catenoidal
 neck of vanishing waist.

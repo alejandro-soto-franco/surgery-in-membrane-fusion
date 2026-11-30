@@ -22,20 +22,20 @@ waist    1e-02  mass    -12.565740  error 6.302e-04
 waist    1e-03  mass    -12.566364  error 6.284e-06
 waist    1e-04  mass    -12.566371  error 6.284e-08
 
-== three deformation equivalent pathways, three spheres into one ==
-least count:
+== three pathways from three spheres to one ==
+two merges:
             three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
         one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
        two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
     events 2  merges 2  splits 0  n 2  parity 0  E(T)/4 pi k +2  max E/4 pi k +2
-split first:
+split and merge:
             three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
         one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
        two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
             split  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
      three merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
     events 4  merges 3  splits 1  n 2  parity 0  E(T)/4 pi k +2  max E/4 pi k +2
-merge at the peak:
+handle on and off:
             three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
         one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
        two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
