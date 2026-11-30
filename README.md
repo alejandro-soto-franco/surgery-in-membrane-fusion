@@ -1,6 +1,6 @@
 # Surgery in membrane fusion
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22063174.svg)](https://doi.org/10.5281/zenodo.22063174)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22063173.svg)](https://doi.org/10.5281/zenodo.22063173)
 
 LaTeX source for the preprint *Surgery in membrane fusion*.
 
@@ -47,10 +47,11 @@ apiece.
 
 ## Archive
 
-This repository is archived on Zenodo at
-[`10.5281/zenodo.22063174`](https://doi.org/10.5281/zenodo.22063174). The concept
-DOI [`10.5281/zenodo.22063173`](https://doi.org/10.5281/zenodo.22063173) always
-resolves to the latest version.
+This repository is archived on Zenodo. The concept DOI
+[`10.5281/zenodo.22063173`](https://doi.org/10.5281/zenodo.22063173) always
+resolves to the latest version. Version 2 of the deposit, the tag `v2`, has the
+DOI [`10.5281/zenodo.24667584`](https://doi.org/10.5281/zenodo.24667584) and
+version 1 has [`10.5281/zenodo.22063174`](https://doi.org/10.5281/zenodo.22063174).
 
 ## Licence
 
