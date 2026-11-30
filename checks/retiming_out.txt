@@ -1,0 +1,49 @@
+==========================================================================
+Test 1: the birth normal form -x^2 + y^2 + z^3 - tau z
+==========================================================================
+  tau = -1: critical points none
+  tau = +1:
+    z = +0.577350   index 1 (merge)   critical value -0.384900
+    z = -0.577350   index 2 (split)   critical value +0.384900
+    merge value -0.384900 < split value +0.384900: True
+  Euler characteristic of the level surface inside B_2:
+    c = -0.6349  ( below the merge)  chi = +1
+    c = +0.0000  (         between)  chi = -1
+    c = +0.6349  ( above the split)  chi = +1
+    jumps: -2 at the merge, +2 at the split
+
+==========================================================================
+Test 2: order preservation against the revisit relation
+==========================================================================
+
+  moving point: t0 = 0.125, normal velocity = +6.66432
+    box radius 0.2000   least later gap   0.01615
+    box radius 0.1000   least later gap   0.13419
+    box radius 0.0500   least later gap   0.19231
+    box radius 0.0250   least later gap   0.22121
+    box radius 0.0125   least later gap   0.23562
+
+  turning point: t0 = 0.25, normal velocity = +0.00000
+    box radius 0.2000   least later gap       inf
+    box radius 0.1000   least later gap       inf
+    box radius 0.0500   least later gap       inf
+    box radius 0.0250   least later gap   0.00000
+    box radius 0.0125   least later gap   0.00000
+
+  turning point: the sheet stays in the ball out to |dt| = sqrt(rho / (2 pi^2 A)), which exceeds the window rho for rho < 0.0338,
+  so the least later gap is zero rather than small. Measured above: infinite for the
+  three larger boxes, whose windows swallow the whole return, and zero below that.
+
+  Reading. At the moving point the least gap grows as the box
+  shrinks and stays bounded below, so one delta satisfies condition
+  one for the whole box and Corollary A.3 applies as written. At a
+  stalling instant no such uniform margin exists, and condition one
+  becomes a pointwise comparison between the bump profile and the
+  local revisit gap, both of which vanish at the box edge. The
+  hypothesis that p lies off Z is what secures the clean case.
+
+  Static class, Z = W. Any g with dg(d_t) > 0 has dg nonzero at
+  every point, so A(e) contains no time function with an event.
+
+==========================================================================
+every prediction of Section 5.3 holds on these tests

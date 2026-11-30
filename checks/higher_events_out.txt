@@ -1,0 +1,50 @@
+==========================================================================
+Claim 1: charge as the Brouwer degree of grad P / |grad P| on S^2
+==========================================================================
+         x^4+y^4-z^4  predicted -1   measured -1.000000 -1.000000 -1.000000000   ok
+      Re(x+iy)^4+z^4  predicted -3   measured -3.000000 -3.000000 -3.000000000   ok
+         x^3+y^3+z^3  predicted +0   measured -0.000000 +0.000000 +0.000000000   ok
+
+==========================================================================
+Claim 2 and 3: Euler characteristic, mass and the link length
+==========================================================================
+
+  P = x^4+y^4-z^4   predicted charge -1
+    link length L on {P=0} cap S^2: 9.35180 9.35179 9.35179   (4 pi = 12.56637)
+    side s = +1
+      R=   4  chi=  0  mass=   -9.2842  bdry=    9.2842  2pi*chi-L=   -9.3518  GB residual=+3.57e-12  (42072 v, 83308 f)
+      R=   8  chi=  0  mass=   -9.3461  bdry=    9.3461  2pi*chi-L=   -9.3518  GB residual=-7.57e-12  (56536 v, 112084 f)
+      R=  16  chi=  0  mass=   -9.4767  bdry=    9.4767  2pi*chi-L=   -9.3518  GB residual=+3.53e-11  (73840 v, 146570 f)
+    side s = -1
+      R=   4  chi=  2  mass=    3.1397  bdry=    9.4267  2pi*chi-L=    3.2146  GB residual=+1.51e-11  (37320 v, 73820 f)
+      R=   8  chi=  2  mass=    3.2191  bdry=    9.3472  2pi*chi-L=    3.2146  GB residual=-9.07e-12  (54432 v, 107878 f)
+      R=  16  chi=  2  mass=    3.2189  bdry=    9.3474  2pi*chi-L=    3.2146  GB residual=-4.72e-11  (72360 v, 143608 f)
+    mass jump (s=+1 minus s=-1): -12.6956   4 pi * charge = -12.5664
+
+  P = Re(x+iy)^4+z^4   predicted charge -3
+    link length L on {P=0} cap S^2: 14.98098 14.98112 14.98115   (4 pi = 12.56637)
+    side s = +1
+      R=   4  chi= -2  mass=  -27.4468  bdry=   14.8804  2pi*chi-L=  -27.5475  GB residual=-1.53e-11  (62688 v, 124034 f)
+      R=   8  chi= -2  mass=  -27.5301  bdry=   14.9638  2pi*chi-L=  -27.5475  GB residual=+1.55e-11  (84792 v, 167954 f)
+      R=  16  chi= -2  mass=  -27.5638  bdry=   14.9974  2pi*chi-L=  -27.5475  GB residual=+1.02e-11  (110440 v, 219068 f)
+    side s = -1
+      R=   4  chi=  4  mass=   10.0084  bdry=   15.1243  2pi*chi-L=   10.1516  GB residual=-1.83e-11  (55728 v, 110052 f)
+      R=   8  chi=  4  mass=   10.1288  bdry=   15.0040  2pi*chi-L=   10.1516  GB residual=-2.71e-12  (82248 v, 162870 f)
+      R=  16  chi=  4  mass=   10.1351  bdry=   14.9976  2pi*chi-L=   10.1516  GB residual=-9.04e-11  (109616 v, 217408 f)
+    mass jump (s=+1 minus s=-1): -37.6989   4 pi * charge = -37.6991
+
+  P = x^3+y^3+z^3   predicted charge +0
+    link length L on {P=0} cap S^2: 6.89255 6.89258 6.89259   (4 pi = 12.56637)
+    side s = +1
+      R=   4  chi=  1  mass=   -0.5996  bdry=    6.8828  2pi*chi-L=   -0.6094  GB residual=-1.13e-12  (30897 v, 61169 f)
+      R=   8  chi=  1  mass=   -0.6023  bdry=    6.8854  2pi*chi-L=   -0.6094  GB residual=-4.72e-12  (42180 v, 83622 f)
+      R=  16  chi=  1  mass=   -0.6149  bdry=    6.8981  2pi*chi-L=   -0.6094  GB residual=-1.37e-12  (55164 v, 109527 f)
+    side s = -1
+      R=   4  chi=  1  mass=   -0.5996  bdry=    6.8828  2pi*chi-L=   -0.6094  GB residual=-8.65e-12  (30897 v, 61169 f)
+      R=   8  chi=  1  mass=   -0.6023  bdry=    6.8854  2pi*chi-L=   -0.6094  GB residual=-4.68e-12  (42180 v, 83622 f)
+      R=  16  chi=  1  mass=   -0.6149  bdry=    6.8981  2pi*chi-L=   -0.6094  GB residual=-1.34e-13  (55164 v, 109527 f)
+    mass jump (s=+1 minus s=-1): +0.0001   4 pi * charge = +0.0000
+
+==========================================================================
+worst charge error 4.417e-17
+every charge matches its predicted integer

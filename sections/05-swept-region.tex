@@ -225,16 +225,6 @@ $-\tfrac23\tau(\tau/3)^{1/2}$ against $+\tfrac23\tau(\tau/3)^{1/2}$ for the
 other.
 \end{proof}
 
-\begin{remark}\label{rem:realise}
-\Cref{cor:deform} and \cref{prop:cerf} are statements about the time functions
-on $W$. A pathway asks for more. Its slices are surfaces in $\RR^3$ and its swept
-region sits in $\RR^3 \times [0,T]$ with the ambient time coordinate restricting
-to $f$. The two classes meet \cref{ass:sep} at every time. Whether a time
-function on $W_c$ of larger count is realised by a pathway is a question about
-embeddings and is left open here. The pathways of \cref{tab:deform} are built
-one event at a time.
-\end{remark}
-
 \begin{remark}\label{rem:nucleation}
 A deformation leaves both endpoint configurations alone and leaves the cobordism
 of each class alone. What it changes is the number of events, in cancelling
@@ -253,6 +243,169 @@ critical point of index zero or three is no pathway in the sense of
 \cref{def:pathway}. Which pathways a deformation through indices one and two
 alone connects is open.
 \end{remark}
+
+\subsection{Realisation of a time function}\label{sec:realise}
+
+\Cref{cor:deform} and \cref{prop:cerf} concern the time functions on $W$ alone.
+A pathway asks for more. Its slices are surfaces in $\RR^3$ and its swept region
+sits in $\RR^3 \times [0,T]$ with the ambient time coordinate restricting to
+$f$. At every time the two classes meet \cref{ass:sep}. This subsection
+realises a cone of time functions by pathways on one spatial trace.
+
+Fix a class $c$ and write $e = (F, f)$ for the embedding of $W = W_c$ into
+$\RR^3 \times [0,T]$, where $F$ is the spatial position and $f$ the time
+function. Write $F'$ for the spatial position of the other class and $W'$ for
+its swept region. Three objects record how the sweep sits in space. The
+\emph{revisit relation} $\mathcal{R}$ consists of the pairs $(w, w')$ of
+distinct points of $W$ with $F(w) = F(w')$, on which the injectivity of $e$
+gives $f(w) \ne f(w')$. The \emph{cross relation} $\mathcal{R}'$ consists of the
+pairs $(w, w') \in W \times W'$ with $F(w) = F'(w')$. At the points of the
+\emph{stall set} $Z$ the differential $\dd F_w$ has a kernel on $T_w W$. Since
+$e$ is an immersion, that kernel meets $\ker \dd f_w$ in zero alone. On $Z$ it
+is therefore a line spanned by a unique $v_w$ with $\dd f(v_w) = 1$. Away from the event points
+a point lies in $Z$ exactly when the normal velocity of its slice vanishes
+there.
+
+\begin{definition}\label{def:order}
+A time function $g$ on $W$ \emph{preserves the order of} $e$ when it satisfies
+the three conditions below.
+\begin{enumerate}
+  \item $g(w) > g(w')$ for every $(w, w') \in \mathcal{R}$ with $f(w) > f(w')$.
+  \item $\dd g(v_w) > 0$ at every $w \in Z$.
+  \item $g(w) - f'(w')$ has the sign of $f(w) - f'(w')$ for every
+    $(w, w') \in \mathcal{R}'$.
+\end{enumerate}
+Write $\mathcal{A}(e)$ for the set of such time functions.
+\end{definition}
+
+\begin{theorem}\label{thm:retime}
+Let $g \in \mathcal{A}(e)$. Then $e_g = (F, g)$ embeds $W$ in
+$\RR^3 \times [0,T]$ with the ambient time coordinate restricting to $g$, under
+which the set $F(g^{-1}(\tau))$ at every regular value $\tau$ of $g$ is an
+embedded surface disjoint from the other class. The endpoint configurations are
+unchanged. If every critical point of $g$ has index one or two and the event
+times of the two classes are distinct, those slices form a pathway with time
+function $g$ and spatial trace $F(W)$. The set $\mathcal{A}(e)$ is convex and
+contains $f$.
+\end{theorem}
+
+\begin{proof}
+Suppose $e_g(w) = e_g(w')$ for distinct $w$ and $w'$. Then
+$(w, w') \in \mathcal{R}$ and the first condition gives $g(w) \ne g(w')$. No such
+pair exists and $e_g$ is injective. For the immersion take
+$u \in T_w W$ with $\dd F(u) = 0$ and $\dd g(u) = 0$. A nonzero such $u$ puts
+$w$ in $Z$ and has the form $c\,v_w$ with $c \ne 0$, whence
+$\dd g(u) = c\,\dd g(v_w) \ne 0$ by the second condition. An injective immersion
+of a compact manifold is an embedding. Since the ambient time coordinate
+restricts to $g$ on $e_g(W)$, the slice at a regular value $\tau$ is the
+embedded surface $F(g^{-1}(\tau))$. The third condition excludes a common point of the two classes at time $\tau$,
+since such a point would give $(w, w') \in \mathcal{R}'$ with
+$g(w) = f'(w') = \tau$. As $g$ takes the values $0$ and $T$ on
+$\partial W$, the end slices are those of $e$. Each of the three conditions is a
+strict inequality linear in $g$, and over such inequalities \cref{lem:convex}
+keeps a convex combination among the time functions. The function $f$ satisfies all three.
+\end{proof}
+
+\Cref{thm:retime} realises every element of $\mathcal{A}(e)$, a cone that the
+given pathway alone determines. The realised pathway reuses the spatial trace of
+the original and changes only the time at which the membrane occupies each point
+of that trace. Its new events come from a change of schedule on a fixed
+geometry.
+
+\begin{corollary}\label{cor:realise-nucleation}
+Suppose some regular point $p$ of $W$ lies off $Z$, equivalently that the slice
+through $p$ has nonzero normal velocity at $F(p)$. Then for every $k \ge 0$
+there is a pathway with the same endpoint configurations and the same cobordism
+for each class whose event count is $N(f) + 2k$ and whose new events form pairs
+of indices one and two inside flow boxes at $p$ of arbitrarily small size and
+duration. Every count that the last sentence of \cref{cor:deform} permits is
+therefore realised by a pathway.
+\end{corollary}
+
+\begin{proof}
+Since $p$ lies off $Z$, the differential $\dd F_p$ is invertible and $F$
+restricts to a diffeomorphism from a neighbourhood of $p$ onto an open set of
+$\RR^3$. The point $p$ is then isolated in $F^{-1}(F(p))$, whose remaining
+points form a compact set on which the injectivity of $e$ makes $f$ differ from
+$f(p)$ by at least some $2m > 0$. By \cref{ass:sep} the same bound holds for
+the times of the points of $W'$ over $F(p)$, and by compactness it passes to a
+neighbourhood of $F(p)$. Take for $U$ a flow box over a small disc in the slice
+through $p$ with $f(U) = (t_0 - \varepsilon, t_0 + \varepsilon)$ and
+$\varepsilon < m$, small enough that every point of $W \setminus U$ and of $W'$
+lying over $F(U)$ has a time at distance at least $m$ from $t_0$. The
+construction in the proof of \cref{cor:deform} places a birth pair of indices
+one and two in a coordinate ball through the model $x^3 - \tau x$ with a
+nondegenerate quadratic form of amplitude $\tau^{3/2}$. It therefore supplies a time function $g$ equal to $f$ off a
+compact $K \subset U$ with $|g - f| < \delta$ on $K$ for any prescribed
+$\delta$. Take $\delta < m - \varepsilon$. For
+$(w, w') \in \mathcal{R}$ with $w \in K$ the time $f(w') = g(w')$ lies outside
+$(t_0 - m, t_0 + m)$ while $f(w)$ and $g(w)$ lie inside it. That leaves the first
+condition. The same margin for $W'$ leaves the third. Since $K$
+misses $Z$, on which $v_w$ is defined, the second condition reads
+$\dd g(v_w) = \dd f(v_w) = 1 > 0$. Repeat in $k$ disjoint flow boxes and perturb
+$g$ to separate the event times of the two classes.
+\end{proof}
+
+The hypothesis on $p$ does quantitative work. At a point of $Z$ the sheet near
+$p$ returns to $F(U)$ at times arbitrarily close to $t_0$ and no margin $m$
+exists. Inside $F(U)$ the new slices are the level sets of $g \circ F^{-1}$. The local
+sheet folds back at the merge so that its two folds join along a tube that the
+split then cuts, in the order that \cref{prop:cerf} fixes.
+Since the time $t_0$ is free, the interval between the two new events may be
+placed before, inside or after a maximal interval of the saddle-splay energy. Pathways
+therefore realise both cases of \cref{cor:barrier-deform}.
+
+\begin{corollary}\label{cor:no-revisit}
+Let $\mathcal{R}$, $\mathcal{R}'$ and $Z$ be empty. Then $\mathcal{A}(e)$ is the
+whole set of time functions on $W$ and the map $F$ embeds $W$ in $\RR^3$. Every
+deformation of \cref{prop:cerf} through time functions with events of index one
+and two is then realised by pathways on the trace $F(W)$.
+\end{corollary}
+
+Once the membrane passes twice through a point of space or stalls,
+$\mathcal{A}(e)$ omits some time functions, each of which asks for a different
+spatial trace. Two mechanisms can block every such trace. A split
+needs its attaching circle to bound an embedded disc in the complement of the
+slice on the side the event specifies, and by the theorem of Papakyriakopoulos
+known as Dehn's lemma that happens exactly when the circle is null-homotopic in
+that complementary region, a condition on which the abstract time function says
+nothing. The two classes also constrain each other through \cref{ass:sep}: a
+disc that compresses a proximal neck may have to cross the distal monolayer, in
+which case the distal class needs an earlier event of its own. The third
+condition of \cref{def:order} is the linear form of that coupling.
+
+A sharper form of the open question therefore replaces the count alone. Given a
+pathway $e$ and a time function $g$ outside $\mathcal{A}(e)$, we ask for a
+pathway $\tilde{e}$ with the same endpoint configurations and with
+$g \in \mathcal{A}(\tilde{e})$, that is, whether the cones
+$\mathcal{A}(\tilde{e})$ over all pathways on one cobordism cover the time
+functions. One case is settled negatively. A wholly static class has $Z = W$ and
+$\mathcal{A}(e) = \{\, g : \dd g(\partial_t) > 0 \,\}$, no element of which has a
+critical point. Nucleation in a static class needs spatial motion.
+
+\subsection{Events as point defects}\label{sec:defect}
+
+The gradient $\nabla_W f$ of the time function is a vector field on the compact
+$3$-manifold $W$. It vanishes exactly at the event points, points into $W$ along
+$\Sigma_0$ and points out of $W$ along $\Sigma_1$. Its direction
+$n = \nabla_W f / |\nabla_W f|$ is a field of unit vectors with order space
+$\mathbb{S}^2$ on $W$ less the events, whose point defects are the events
+themselves. The charge of \cref{def:charge} is the degree of $n$ on a sphere
+linking an event. That degree is the charge of a hedgehog in a polar medium and
+takes its values in $\pi_2(\mathbb{S}^2) = \ZZ$. Since an orientation-preserving diffeomorphism leaves the index of a gradient
+unchanged, it agrees with the charge computed from $h = f \circ F^{-1}$.
+
+Four of the statements above read as laws on that field. The charges sum to
+$\chi(W, \Sigma_0)$, the signed count of \cref{cor:deform}. The endpoints fix
+that sum as boundary conditions fix the total charge of a medium. Each unit of
+charge takes $4\pi$ of Gaussian curvature by \cref{prop:charge}, an amount that
+\cref{thm:cone} with \cref{thm:homog-cone} divides between the two sides of the
+defect. A birth of \cref{prop:cerf} creates a pair of defects of charges $-1$
+and $+1$ in a defect-free region, pair creation that
+\cref{cor:realise-nucleation} realises by pathways on one spatial trace. An
+event of charge $m$ with $|m| \ge 2$ is a hedgehog of higher charge that a
+generic perturbation splits into $|m|$ defects of its own sign together with
+cancelling pairs.
 
 \subsection{Second fundamental form of the swept region}
 

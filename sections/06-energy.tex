@@ -212,6 +212,55 @@ point mass at the event point of \cref{rem:neck}, in whose limit the density is
 lost while the mass from which the class imbalance is read is retained. A
 pointwise energy has no value at an event.
 
+
+\begin{proposition}\label{prop:unfold}
+Let $p$ be an event of charge $m \ne 0$ in the sense of \cref{def:charge} and
+let $B$ be a small ball about $F(p)$. Then every Morse perturbation of $h$ that
+is small on $\partial B$ has at least $|m|$ critical points in $B$ and a count of
+them congruent to $m$ modulo two. Along the perturbed pathway the saddle-splay
+energy reaches at least the value that $|m|$ events of the sign of $m$ reach in
+succession. Each cancelling pair whose interval meets a maximal interval of $E$
+raises $E_{\max}$ by a further $4\pi k$ as in \cref{cor:barrier-deform}.
+\end{proposition}
+
+\begin{proof}
+A perturbation small on $\partial B$ leaves unchanged the degree of
+$\nabla h / |\nabla h|$ there, the sum of the local indices of the critical
+points inside $B$. Since each Morse point contributes $+1$ or $-1$, both the lower bound and the
+parity follow. The statement on $E_{\max}$ is
+\cref{cor:barrier-deform} applied to the cancelling pairs of the perturbation.
+\end{proof}
+
+Since the Morse functions are dense, an event of charge $m$ with $|m| \ge 2$
+splits under a generic perturbation. A pathway reaches one only through a
+symmetry or a tuned parameter. The net energy of the unfolding equals that of
+the single event, since \cref{prop:charge} reads the jump from the charge alone
+and the charges sum to $m$.
+
+Beyond the births lies the swallowtail, the stratum of codimension two that a
+two-parameter family of pathways meets \cite[p.~23]{Cerf70}. The swallowtail is the $A_3$
+singularity, of normal form $x^4 + a x^2 + b x$ together with a nondegenerate
+quadratic form in the two remaining variables. Since its charge is $+1$ or $-1$, it
+is a degenerate event of Morse type and no higher event in the sense of
+\cref{def:charge}. The critical points solve the cubic $4x^3 + 2ax + b = 0$
+of discriminant $-16(8a^3 + 27b^2)$. In the $(a,b)$ plane the cusp
+$8a^3 + 27b^2 = 0$ therefore bounds the region of three events. In order of time their
+indices are $\lambda$, $\lambda$ and $\lambda + 1$ for a positive quartic term
+and $\lambda$, $\lambda + 1$ and $\lambda + 1$ for a negative one. Each fold of
+the cusp is a birth curve on which \cref{prop:cerf} fixes which two events
+cancel: for a positive quartic term the point of index $\lambda + 1$ pairs with
+one of the two points of index $\lambda$ below it, and for a negative one the
+point of index $\lambda$ pairs with one of the two points of index
+$\lambda + 1$ above it.
+
+Take $\lambda = 1$ with a positive quartic term and no other event nearby. The
+three events run merge, merge and split, under which $E$ climbs two units of
+$4\pi k$ above its initial value before falling back to one unit. A single merge
+climbs one unit. The three-event region is therefore a plateau $4\pi k$
+above its surroundings and is bounded by both folds of the cusp. The cusp point
+adds no wall of its own. On a two-parameter family of pathways the birth folds
+alone determine $E_{\max}$. A swallowtail is a corner at which two of them meet.
+
 \subsection{Rim energy against simulated line tensions}\label{sec:barrier}
 
 In this subsection we fix the moduli, compute the energy of a pore rim in
@@ -699,3 +748,202 @@ barrier of Starke et al.\ unchanged. That barrier is determined before the rim
 forms by molecular degrees of freedom such as tilt and the hydrophobic defect,
 for which \cref{eq:ch} has no coordinate.
 \Cref{sec:limits} returns to that limitation.
+
+
+\subsection{Size of the topological step}\label{sec:step-size}
+
+The step $4\pi|\kbar_m| = 100.8\,k_BT$ of \cref{sec:barrier} is
+$260\,\mathrm{kJ/mol}$ at $310\,\mathrm{K}$. Starke, Allolio and Hub report pore
+nucleation free energies from $90\,\mathrm{kJ/mol}$ for the Golgi membrane to
+$180\,\mathrm{kJ/mol}$ for the plasma membrane \cite[Fig.~3b]{Starke25}, that is
+$34.9$ to $69.8\,k_BT$. Their line tension runs from $40$ to
+$100\,\mathrm{pN}$ \cite[Fig.~3c]{Starke25}. The step alone exceeds the largest of those totals by
+a factor of $1.4$ and the smallest by $2.9$. For it to fit inside the smallest,
+$|\kbar_m|/\kappa_m$ would have to fall from $0.83$ to $0.288$, and for it to be
+a subdominant $10\,k_BT$ to $0.082$. Since the ratio $-0.83$ is measured for
+DOPE-Me and those free energies are computed for complex biological membranes,
+the comparison is indicative.
+
+Two readings remain open. Either the modulus at a molecular neck is smaller than
+its bulk value by a factor between three and ten, or the step spreads over the
+molecular rearrangement and is never a single jump. The second needs no change
+of modulus and is the more economical of the two. Starke, Allolio and Hub leave
+the term out of their own elastic model and state why it may matter
+\cite[\S\,Pore line tension correlates with Helfrich bending energy, after
+Eq.~1]{Starke25}:
+
+\begin{quote}
+The Gaussian curvature $\tilde{K}_G$ and its associated modulus $\bar\kappa$ are
+typically ignored in studies of membrane deformations as, according to the
+Gauss--Bonnet theorem, the integral over $\tilde{K}_G$ for a closed surface is a
+topological invariant. However, the formation of a pore changes the topology of
+the membrane and involves the formation of an additional boundary, hence this
+modulus is potentially relevant for pore formation.
+\end{quote}
+
+\Cref{sec:invariant} reaches the same position along a separate route. The
+topological argument puts the term into every pore and every fusion. With the
+bulk modulus it exceeds every measured nucleation free energy. How the step
+distributes itself over the molecular transition is an open quantitative
+question. Every factor $\exp(4\pi\beta k)$ below is subject to that caveat.
+
+\subsection{Rates across a topological step}\label{sec:rates}
+
+Reduce a stage of fusion to one coordinate $q$ with free energy
+$F(q) = G(q) + E(q)$, whose continuous part $G$ collects bending, tension,
+pressure and the hydration repulsion between apposed bilayers while $E$ is the
+saddle-splay energy of \cref{thm:energy}, constant between events and moving by
+$4\pi k$ at each event. Let the motion be overdamped with friction $\zeta$ and
+diffusivity $D = k_BT/\zeta$, and write $\beta = 1/k_BT$.
+
+\begin{proposition}\label{prop:mfpt}
+Let $F = G + E$ on $[x_0, b]$ with $G$ continuous, $E$ piecewise constant and
+$D$ constant. Then, for a reflecting wall at $x_0$ and absorption at $b$, the mean first
+passage time from $x_0$ to $b$ is
+\begin{equation}\label{eq:mfpt}
+  \tau \;=\; D^{-1} \int_{x_0}^{b} \dd y \; e^{\beta F(y)}
+           \int_{x_0}^{y} \dd z \; e^{-\beta F(z)} ,
+\end{equation}
+and as $\beta$ grows $\beta^{-1}\log\tau$ tends to
+$\max_{x_0 \le z \le y \le b} [F(y) - F(z)]$.
+\end{proposition}
+
+\begin{proof}
+For a Smoluchowski equation in one dimension the quadrature \cref{eq:mfpt}
+solves the backward equation with a reflecting left end and an absorbing right
+end for any $F$ of bounded variation \cite[Eq.~(7.8)]{Hanggi90}. At a jump of $E$ the flux $e^{-\beta F}\tau'$ is continuous while
+$\tau'$ jumps by the factor $e^{\beta\Delta}$. Laplace's method on the double
+integral gives the largest climb, into which a step of height $\Delta$ enters
+with its full weight.
+\end{proof}
+
+A topological step therefore acts on the rate as a barrier of its own height and
+contributes no singular prefactor.
+
+\begin{corollary}\label{cor:kinetic-weight}
+A birth whose interval meets a maximal interval of $E$ multiplies the passage
+time by $e^{4\pi\beta k}$. A birth away from every maximal interval leaves the
+topological part of the climb alone and acts through $G$ only.
+\end{corollary}
+
+At $\kbar_m = -0.83\,\kappa_m$ that factor is $e^{101}$. Taken at face value such
+a pair never occurs on a physical time scale. A merge and split pair away
+from the maximum adds no saddle-splay energy to the climb. Such a pair is a pore
+that opens and closes in a diaphragm already below the peak. A flicker of
+the pore is such a pair, whose merge \cref{prop:cerf} puts first.
+
+\subsection{Barrier at a merge with a molecular cutoff}\label{sec:cutoff}
+
+\Cref{rem:smooth-pinch} gives a smooth pathway with an event unbounded bending
+energy. The divergence is logarithmic and its coefficient is the link of the
+asymptotic cone.
+
+\begin{proposition}\label{prop:logbarrier}
+Let a slice near a Morse event lie between the neck scale $a$ and an outer scale
+$\delta$. Then as $a \to 0$ its bending energy inside $B_\delta$ is
+\begin{equation}\label{eq:logbarrier}
+  2\kappa \int H^2 \dd A \;=\;
+  \frac{\kappa}{2} \left( \int_\gamma k_g^2 \dd s \right)
+  \log\frac{\delta}{a} \;+\; O(1) ,
+\end{equation}
+where $\gamma$ is the link of \cref{thm:cone} and $k_g$ its geodesic curvature
+in $\mathbb{S}^2$.
+\end{proposition}
+
+\begin{proof}
+Between the two scales the slice is the cone over $\gamma$ up to an error that
+decays in the distance $\varrho$ from the vertex. On that cone the principal
+curvatures at distance $\varrho$ are zero along the rulings and $k_g/\varrho$
+across them. Hence $H = k_g/2\varrho$ against the area element
+$\varrho \dd\varrho \dd s$. The integral of $H^2$ over
+$a < \varrho < \delta$ is therefore
+$\tfrac14 \int_\gamma k_g^2 \dd s \cdot \log(\delta/a)$. The neck region and the
+region outside $\delta$ each contribute $O(1)$.
+\end{proof}
+
+For a circular double cone of half-angle $\alpha$ the link is two circles of
+geodesic curvature $\cot\alpha$ and total length $4\pi\sin\alpha$, under which
+the coefficient of \cref{eq:logbarrier} is
+$c(\alpha) = 2\pi\kappa\cos^2\!\alpha / \sin\alpha$. A membrane of finite
+thickness admits no event at $a = 0$. Let one happen at a molecular neck radius
+$a_c$. The continuous barrier of the merge is then $c(\alpha)\log(\delta/a_c)$
+and the rate contains the power $(a_c/\delta)^{\beta c(\alpha)}$.
+\Cref{tab:cutoff} evaluates it.
+
+\begin{table}[h]
+\centering
+\caption{Logarithmic coefficient $c(\alpha) = 2\pi\kappa\cos^2\!\alpha/\sin\alpha$
+of the bending barrier at a merge and its value at two cutoff ratios in units of
+$k_BT$ at $\kappa_m = 9.66\,k_BT$}
+\label{tab:cutoff}
+\begin{tabular}{rrrr}
+\hline
+$\alpha$ & $c(\alpha)$ & $\delta/a_c = 2$ & $\delta/a_c = 3$ \\
+\hline
+$45^\circ$ & $42.92$ & $29.75$ & $47.15$ \\
+$60^\circ$ & $17.52$ & $12.15$ & $19.25$ \\
+$75^\circ$ & $4.21$  & $2.92$  & $4.62$ \\
+$80^\circ$ & $1.86$  & $1.29$  & $2.04$ \\
+$85^\circ$ & $0.46$  & $0.32$  & $0.51$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The coefficient falls to zero as $\alpha$ approaches $\pi/2$, where the cone is
+flat and the two sheets are nearly parallel and touch at a point. A merge
+between closely apposed sheets is therefore the cheap one and a steep pinch
+between sheets that meet at an angle is suppressed by the large exponent. At
+$\alpha = 45^\circ$ and $\delta/a_c$ between $2$ and $3$ the barrier lies
+between $30$ and $47\,k_BT$, the range of the stalk energies that tilt-splay
+models report \cite{KozlovskyKozlov02}. That agreement is no independent check,
+since the model leaves both $\delta$ and $a_c$ free.
+
+The statement is a selection rule. The cone of a physical merge is flat, its
+link has length close to $4\pi$, and by \cref{thm:cone} the concentrated mass on
+the side of the two sheets is close to zero while the side of the neck takes
+nearly the whole $-4\pi$.
+
+\subsection{Pore radius and its dynamics}\label{sec:poredyn}
+
+\begin{proposition}\label{prop:poredyn}
+Let a pore of radius $R$ and line tension $\gamma$ sit in a planar bilayer of
+tension $\sigma$ and surface viscosity $\eta_s$, and neglect the drag of the
+solvent. Then
+\begin{equation}\label{eq:poredyn}
+  \frac{\dd R}{\dd t} \;=\; \frac{\sigma R - \gamma}{2\eta_s} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Incompressible radial flow around the pore has velocity $v = R\,\dot{R}/r$ with
+strain rates $-R\dot{R}/r^2$ and $R\dot{R}/r^2$. The rate of dissipation
+$2\eta_s \int (e_{rr}^2 + e_{\theta\theta}^2) \dd A$ over $r > R$ is therefore
+$4\pi\eta_s \dot{R}^2$. The free energy $2\pi\gamma R - \pi\sigma R^2 + C$ has
+derivative $2\pi\gamma - 2\pi\sigma R$. Equating the rate of dissipation with
+the rate at which the free energy falls gives \cref{eq:poredyn}.
+\end{proof}
+
+Brochard-Wyart, de Gennes and Sandre balance the same two terms in a stretched
+vesicle and add the leak-out of the interior liquid \cite[pp.~6,
+9]{BrochardWyart00}. Leak-out relieves the tension and closes the pore. \Cref{eq:poredyn} is the
+case of a fixed tension.
+
+The constant $C$ is the saddle-splay energy $-4\pi\kbar$ of the rim and does not
+enter \cref{eq:poredyn}, since \cref{sec:barrier} already shows the line tension
+of a pore to be independent of $\kbar$. It does enter the equilibrium between
+the open and the closed pore, where the ratio of the opening to the closing rate
+has the factor $e^{-\beta C}$. For DOPE-Me that factor is $e^{-101}$, under the
+caveat of \cref{sec:step-size}. The spontaneous curvature leaves $C$ alone. Its
+contribution $-4\pi\kappa c_0(\pi R - 4\ell)$ of \cref{sec:barrier} depends on
+$R$ and therefore belongs to the line tension. For DOPE-Me it multiplies that
+tension by $(1 - 2c_0\ell)^2 = 2.10$.
+
+The fixed point $R^\ast = \gamma/\sigma$ of \cref{eq:poredyn} is unstable. A
+pore below it closes and one above it grows. In the classical picture the
+nucleation barrier is $\pi\gamma^2/\sigma$. At $\gamma = 44.9\,\mathrm{pN}$ it
+takes the values $44.9$, $9.0$ and $4.5\,\mathrm{nm}$ for $R^\ast$ and $1480$,
+$296$ and $148\,k_BT$ for the barrier at tensions of $1$, $5$ and
+$10\,\mathrm{mN/m}$ \cite{Litster75}. At constant tension no radius is stable.
+A pore stabilises only where the tension falls as the pore grows, a case whose
+dimensional predictions need an area stretch modulus that \cref{sec:limits}
+leaves outside the scope of this paper.

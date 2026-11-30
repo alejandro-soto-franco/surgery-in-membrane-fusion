@@ -400,6 +400,150 @@ mass on the side of the two sheets falls to zero and the whole $-4\pi$ appears
 on the side of the neck. \Cref{rem:neck} obtains that behaviour for a catenoidal
 neck of vanishing waist.
 
+\subsection{Events of higher charge}\label{sec:charge}
+
+At an event point $p$ the kernel of $\dd f_p$ is all of $T_p W$ and the
+immersion condition makes $\dd F_p$ invertible. Near $p$ the swept region is
+therefore the graph of $h = f \circ F^{-1}$ over a neighbourhood of $x_0 = F(p)$
+in $\RR^3$. The slices near $p$ are the level sets of $h$ and the events of the
+pathway are its critical points. A \emph{higher event} is an isolated
+degenerate critical point of $h$. \Cref{def:pathway} admits no such point. A one-parameter
+family of pathways meets one at isolated parameters.
+
+\begin{definition}\label{def:charge}
+The \emph{charge} of an isolated critical point $p$ of $h$ is the index
+$\ind_p(\nabla h)$, the degree of $\nabla h / |\nabla h|$ on a small sphere
+about $x_0$.
+\end{definition}
+
+A nondegenerate critical point of index $\lambda$ has charge $(-1)^\lambda$. A
+merge therefore has charge $-1$ and a split charge $+1$.
+
+\begin{proposition}\label{prop:charge}
+Let $p$ be an isolated critical point of $h$ with critical value $t_\ast$, let
+$B$ be a small ball about $x_0$ and write
+$S_\pm = \{h = t_\ast \pm \varepsilon\} \cap B$. Then
+\begin{equation}\label{eq:charge}
+\begin{aligned}
+  \lim_{\varepsilon \to 0}
+  \left( \int_{S_+} K \dd A - \int_{S_-} K \dd A \right)
+  &\;=\; 4\pi \ind_p(\nabla h) , \\
+  \chi(S_+) - \chi(S_-) &\;=\; 2 \ind_p(\nabla h) .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On $B \setminus \{x_0\}$ the unit field $\nu = \nabla h / |\nabla h|$ is smooth.
+Let $\omega$ be the area form of $\mathbb{S}^2$. The $2$-form $\nu^\ast\omega$
+is closed, and on a level surface of $h$ oriented by $\nu$ it is $K \dd A$,
+since $\nu$ is the Gauss map of that surface. The region
+$\{|h - t_\ast| \le \varepsilon\} \cap B$ contains $x_0$ and has boundary
+$S_+ \cup S_- \cup \Lambda$, where
+$\Lambda = \{|h - t_\ast| \le \varepsilon\} \cap \partial B$. Its outward normal is $\nu$ on $S_+$ and $-\nu$ on $S_-$. Stokes's theorem on the
+region with a small ball about $x_0$ removed gives
+\begin{equation*}
+  \int_{S_+} K \dd A \;-\; \int_{S_-} K \dd A
+  \;+\; \int_\Lambda \nu^\ast\omega
+  \;=\; 4\pi \ind_p(\nabla h) .
+\end{equation*}
+Shrink $B$ so that $\partial B$ meets $\{h = t_\ast\}$ transversally. As
+$\varepsilon \to 0$ the band $\Lambda$ collapses onto the curve
+$\{h = t_\ast\} \cap \partial B$ and its area tends to zero. Since $\nabla h$ does
+not vanish on $\partial B$, the form $\nu^\ast\omega$ stays bounded there and the
+band integral tends to zero. The first identity follows. For the second
+apply Gauss--Bonnet to $S_+$ and to $S_-$. Their boundary curves on $\partial B$
+converge to the one curve $\{h = t_\ast\} \cap \partial B$ with the same limiting
+geodesic curvature integral, under which the difference of the two identities is
+$2\pi(\chi(S_+) - \chi(S_-))$ in the limit. It equals the limit of the curvature
+difference, and both Euler characteristics are integers.
+\end{proof}
+
+At a Morse merge \cref{eq:charge} returns the drop of two in the Euler
+characteristic and of $4\pi$ in the curvature that \cref{prop:morse} and
+Gauss--Bonnet already give. Its content is that the charge alone fixes both
+jumps and that a charge may exceed one in absolute value. The proof uses
+Stokes's theorem and Gauss--Bonnet alone.
+
+\begin{theorem}\label{thm:homog-cone}
+Let $h(x_0 + y) = t_\ast + P(y) + O(|y|^{d+1})$ for a homogeneous polynomial $P$
+of degree $d \ge 2$ whose gradient vanishes only at the origin. Let
+$\gamma = \{P = 0\} \cap \mathbb{S}^2$ and let $L$ be its length. Then the
+Gaussian mass concentrated at the event point on the side of sign $s$, in the
+iterated limit of \cref{eq:cone} with exponent $1/d$ in place of $1/2$, is
+$2\pi\chi_s - L$, where $\chi_s = \chi(\{P = s\} \cap B_R)$. That Euler
+characteristic takes one value for every
+\begin{equation}\label{eq:rzero}
+  R \;>\; R_0 \;=\; \max\, (s/P(\theta))^{1/d} ,
+\end{equation}
+the maximum running over the critical points $\theta$ of $P$ restricted to
+$\mathbb{S}^2$ with $s\,P(\theta) > 0$.
+\end{theorem}
+
+\begin{proof}
+Rescaling by $y \mapsto |t - t_\ast|^{1/d} y$ carries the slices near $x_0$ to
+$\{P = s\}$ with an error that tends to zero smoothly on compact sets away from
+the origin. An isotropic rescaling leaves a Gaussian curvature integral
+unchanged. Gauss--Bonnet on $\{P = s\} \cap B_R$ gives $2\pi\chi_s$ less the
+geodesic curvature integral over the boundary. Under a rescaling by $1/R$ that
+boundary converges to $\gamma$ on the cone $\{P = 0\}$, whose induced metric
+$\dd\varrho^2 + \varrho^2 \dd\sigma^2$ has total angle $L$. The boundary term
+therefore tends to $L$ as in \cref{thm:cone}. A critical point of $|y|^2$ on
+$\{P = s\}$ satisfies $y = \lambda \nabla P(y)$ for some $\lambda$. By the
+homogeneity of $P$ such a point lies on the ray through a critical point
+$\theta$ of $P$ on $\mathbb{S}^2$, at radius $(s/P(\theta))^{1/d}$. Beyond
+$R_0$ the function $|y|^2$ has no critical point on $\{P = s\}$ and
+$\{P = s\} \cap B_R$ grows by a collar alone.
+\end{proof}
+
+\Cref{thm:cone} is the case $d = 2$. Since the two sides of a higher event share
+$L$, the jump in mass is $2\pi(\chi_+ - \chi_-)$, the value
+$4\pi\ind_p(\nabla h)$ of \cref{prop:charge}. Between them the two quantities
+divide the work, in that the charge fixes the difference of the two sides while
+$L$ fixes their common part. An event of charge zero therefore concentrates the mass
+$2\pi\chi_s - L$ on each side without changing the topology of the slice.
+
+\Cref{tab:charge} measures three homogeneous events. For odd $d$ the identity
+$P(-y) = -P(y)$ makes $\{P = 1\}$ congruent to $\{P = -1\}$, under which the
+charge vanishes and the two sides take equal mass. The cubic
+$x^3 + y^3 + z^3$ is such an event and its common mass is not zero. The quartic
+$x^4 + y^4 - z^4$ has charge $(+1)(+1)(-1) = -1$ and the topology of a Morse
+merge. Its link is no round circle and its length is $4\pi\sin\alpha$ for no
+$\alpha$. For
+$P = \operatorname{Re}(x + \mathrm{i}y)^4 + z^4$ the planar factor has index
+$1 - 4$: the function $\operatorname{Re} w^k$ is harmonic with planar gradient
+$k \overline{w^{k-1}}$ of degree $-(k-1)$. Against the index $+1$ of
+$z^4$ that gives charge $-3$. One such event lowers the Euler characteristic of
+the slice by six and its total Gaussian curvature by $12\pi$.
+
+\begin{table}[h]
+\centering
+\caption{Charge and concentrated Gaussian mass of three homogeneous events with
+the charge measured as the degree of $\nabla P/|\nabla P|$ on
+$\mathbb{S}^2$ and the mass as the angle-defect sum of a mesh of
+$\{P = s\} \cap B_R$ at $R = 8$}
+\label{tab:charge}
+\begin{tabular}{lrrrrr}
+\hline
+$P$ & charge & $L$ & side & $2\pi\chi_s - L$ & measured \\
+\hline
+$x^4 + y^4 - z^4$ & $-1$ & $9.351794$ & $s = +1$ & $-9.3518$ & $-9.3461$ \\
+                  &      &            & $s = -1$ & $3.2146$  & $3.2191$ \\
+$\operatorname{Re}(x+\mathrm{i}y)^4 + z^4$ & $-3$ & $14.981150$
+                  & $s = +1$ & $-27.5475$ & $-27.5301$ \\
+                  &      &            & $s = -1$ & $10.1516$ & $10.1288$ \\
+$x^3 + y^3 + z^3$ & $0$  & $6.892590$ & $s = \pm 1$ & $-0.6094$ & $-0.6023$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The measured charges agree with the stated integers to $4 \times 10^{-17}$ and
+the measured mass jumps with $4\pi\ind_p(\nabla h)$ to four decimals. Since a
+perturbation of $h$ small on $\partial B$ leaves the degree of the gradient there
+unchanged, an event of charge $m$ unfolds into Morse events whose charges sum to
+$m$. \Cref{prop:unfold} reads the saddle-splay energy of
+that unfolding.
+
 \begin{figure}[t]
   \centering
   \includegraphics{figures/diaphragm-section.pdf}
