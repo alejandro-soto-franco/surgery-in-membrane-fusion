@@ -260,8 +260,8 @@ concerns this one-sided limit and the catenoidal neck. At an event of a smooth
 pathway the slices near the event point are the hyperboloids of
 \cref{rem:smooth-pinch}. Since the Gauss image of a hyperboloid of one sheet
 omits two antipodal caps, the mass that concentrates there is less than $4\pi$
-in absolute value. For a circular asymptotic cone of half-angle $\alpha$ it is
-$-4\pi\sin\alpha$.
+in absolute value. \Cref{thm:cone} computes it from the asymptotic cone of the
+event.
 \end{remark}
 
 Although the total mass of $\mu$ is independent of $\psi$, its decomposition
@@ -269,6 +269,116 @@ depends on $\psi$. As $\psi$ decreases the mass moves from the interior of the
 rim onto its joins. In the limit of \cref{cor:concentrate} and in the
 one-sided limit of \cref{rem:neck} the density is lost and the mass is
 retained.
+
+The mass that concentrates at an event is fixed by the asymptotic cone of
+\cref{rem:smooth-pinch} and by nothing else.
+
+\begin{theorem}\label{thm:cone}
+Let a smooth pathway have an event point $p = (x_0, t_\ast)$, let $A$ be the
+Hessian of \cref{rem:smooth-pinch} at $p$ and set $q(y) = \tfrac12 y^\top A y$.
+Write
+\begin{equation*}
+  \gamma \;=\; \{\, y \in \mathbb{S}^2 \,:\, q(y) = 0 \,\}
+\end{equation*}
+for the link of the asymptotic cone of the event, of total length $L$. Then
+\begin{equation}\label{eq:cone}
+  \lim_{R \to \infty} \;\lim_{t \to t_\ast^\pm}
+  \int_{\Sigma(t) \cap B_{R|t - t_\ast|^{1/2}}(x_0)} K \dd A
+  \;=\; 2\pi\chi_\pm \;-\; L ,
+\end{equation}
+where $\chi_\pm$ is the Euler characteristic of the slice inside the ball and
+equals $2$ on the side on which that slice is two discs and $0$ on the side on
+which it is an annulus. Whatever the Hessian, the two limits differ by $-4\pi$
+at a merge and by $4\pi$ at a split.
+\end{theorem}
+
+\begin{proof}
+Write $s = t - t_\ast$ and $h = |s|^{1/2}$. By \cref{rem:smooth-pinch} the
+rescaled slices $h^{-1}(\Sigma(t) - x_0)$ converge smoothly on compact subsets
+of $\RR^3$ to the hyperboloid $Q_\pm = \{q = \pm 1\}$, where the sign is that of
+$s$. Since $K \dd A$ is invariant under dilations,
+\begin{equation*}
+  \int_{\Sigma(t) \cap B_{h R}(x_0)} K \dd A
+  \;=\; \int_{h^{-1}(\Sigma(t) - x_0)\, \cap\, B_R} K \dd A
+  \;\longrightarrow\; \int_{Q_\pm \cap B_R} K \dd A
+\end{equation*}
+as $s \to 0^\pm$ with $R$ fixed.
+
+Because $q$ is quadratic, $R^{-1}Q_\pm = \{q = \pm R^{-2}\}$. These surfaces
+converge smoothly on compact subsets of $\RR^3 \setminus \{0\}$ to the cone
+$C = \{q = 0\}$ as $R \to \infty$. Since $\nabla q$ is nonzero on
+$C \setminus \{0\}$ and $C$ is a cone, both $C$ and $R^{-1}Q_\pm$ for large $R$
+meet $\partial B_1$ transversally. The Gauss--Bonnet theorem with boundary
+applied to $Q_\pm \cap B_R$ gives
+\begin{equation*}
+  \int_{Q_\pm \cap B_R} K \dd A
+  \;+\; \oint_{Q_\pm \cap \partial B_R} k_g \dd\sigma
+  \;=\; 2\pi\chi\bigl(Q_\pm \cap B_R\bigr) .
+\end{equation*}
+A hyperboloid of one sheet meets a large ball in an annulus of Euler
+characteristic $0$ and one of two sheets in two discs of total Euler
+characteristic $2$. Those two values are the $\chi_\pm$ of the statement. An
+event of index one has one negative eigenvalue, under which $Q_-$ has two sheets
+and $Q_+$ has one. An event of index two reverses the two.
+
+Since $\oint k_g \dd\sigma$ is invariant under dilations, the boundary term over
+$Q_\pm \cap \partial B_R$ equals the one over $(R^{-1}Q_\pm) \cap \partial B_1$
+and converges to the one over $C \cap \partial B_1$ as $R \to \infty$. Since the
+cone $C$ is intrinsically flat and developable away from its vertex, the curve
+$C \cap \partial B_1$ develops to a union of circular arcs of radius $1$ whose
+geodesic curvature is $1$. Its boundary term is therefore the length $L$ of
+$\gamma$. Letting $s \to 0^\pm$ first and then $R \to \infty$ gives
+\cref{eq:cone}.
+
+The link $\gamma$ and its length $L$ are attached to the event and take one
+value on both sides of it. The difference of the two limits is therefore
+$2\pi(\chi_+ - \chi_-)$. At a merge that difference is $-4\pi$ and at a split it
+is $4\pi$.
+\end{proof}
+
+At the circular cone $q(y) = \tfrac12(y_1^2 + y_2^2 - y_3^2)$ the link is a pair
+of circles of latitude $\pi/4$ with $L = 2\pi\sqrt{2}$. \Cref{eq:cone} then
+gives $-2\pi\sqrt2 \approx -8.8858$ on the side of the neck and
+$4\pi - 2\pi\sqrt2 \approx 3.6806$ on the side of the two sheets. For a circular
+cone of half-angle $\alpha$ about an axis the link has $L = 4\pi\sin\alpha$,
+under which the two limits become $-4\pi\sin\alpha$ and $4\pi(1 - \sin\alpha)$ at
+hyperboloids of one and of two sheets that share that cone. \Cref{tab:cone}
+measures both.
+
+\begin{table}[h]
+\centering
+\caption{Gaussian mass concentrated at an event point of a circular cone of
+half-angle $\alpha$ measured on hyperboloids of waist $10^{-4}$ inside the unit
+ball against the two values of \cref{eq:cone}}
+\label{tab:cone}
+\begin{tabular}{rrrrr}
+\hline
+$\alpha$ & neck & $-4\pi\sin\alpha$ & two sheets & $4\pi(1-\sin\alpha)$ \\
+\hline
+$75^\circ$ & $-12.138182$ & $-12.138182$ & $0.428189$ & $0.428189$ \\
+$60^\circ$ & $-10.882796$ & $-10.882796$ & $1.683574$ & $1.683574$ \\
+$45^\circ$ & $-8.885766$  & $-8.885766$  & $3.680605$ & $3.680605$ \\
+$30^\circ$ & $-6.283185$  & $-6.283185$  & $6.283185$ & $6.283185$ \\
+$15^\circ$ & $-3.252416$  & $-3.252416$  & $9.313955$ & $9.313955$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The radii $R|t-t_\ast|^{1/2}$ of \cref{eq:cone} shrink while their ratio to
+$|t-t_\ast|^{1/2}$ grows. \Cref{rem:neck} uses the same regime. A single
+limit along radii $\varrho(t) \to 0$ with
+$\varrho(t)\,|t-t_\ast|^{-1/2} \to \infty$ would need the Gaussian mass of the
+rescaled slices on a shell $B_{R'} \setminus B_R$ to be small uniformly in $t$.
+No hypothesis of the theorem supplies that bound.
+
+Since only the Euler characteristic of the slice inside a shrinking ball enters
+the difference of the two limits, the saddle-splay discontinuity of
+\cref{prop:only-topological} takes the same value at every smooth pinch. The
+mass that concentrates on one side of an event differs from the mass on the
+other. The single number $L$ fixes both. As $L$ increases towards $4\pi$ the
+mass on the side of the two sheets falls to zero and the whole $-4\pi$ appears
+on the side of the neck. \Cref{rem:neck} obtains that behaviour for a catenoidal
+neck of vanishing waist.
 
 \begin{figure}[t]
   \centering

@@ -4,6 +4,16 @@ We regard the region that a pathway sweeps out in $\RR^3 \times [0,T]$ as a
 subset of flat $\RR^4$ with the product metric. Nothing in this section is a
 claim about a physical spacetime. We make no use of the Riemannian geometry on
 a space of shapes that underlies the dissipative gradient flow of a membrane.
+That geometry is defined on the immersions of one fixed surface and every
+pathway here crosses between two diffeomorphism types (\cref{sec:deform}). No
+one stratum contains a pathway. On
+the quotient $\operatorname{Imm}(\Sigma,\RR^3)/\operatorname{Diff}(\Sigma)$ of
+a fixed closed $\Sigma$ the $L^2$ metric has vanishing geodesic distance
+\cite[Thm.~3.2]{MichorMumford05}. A metric that gives a positive distance is
+one choice among several \cite[p.~1]{TumpachPreston23}. Each such choice
+determines the normal speed from an energy together with a dissipation. The
+statements below take that speed as a hypothesis and keep $\varpi$ and
+$\partial_t v$ in view (\cref{prop:scal}).
 
 \subsection{Swept region and its time function}
 
@@ -24,7 +34,7 @@ a space of shapes that underlies the dissipative gradient flow of a membrane.
   \label{fig:leaflet-cobordism}
 \end{figure}
 
-Write $W_c$ for the region swept by the class $c$, defined as the union over $t$
+Write $W_c$ for the region swept by the class $c$ and defined as the union over $t$
 of $\Sigma_c(t) \times \{t\}$. A topology change is a continuous pinch, in which
 a neck shrinks to a point or, read in the opposite direction of time, forms
 from a point of contact. By \cref{def:pathway} the region $W_c$ is a compact
@@ -106,6 +116,115 @@ subtracting the two classes, now with the surgery count read from the critical
 points of $t$ on $W_c$. In the bookkeeping of a fusion pathway the halving is
 that of the Euler characteristic of an odd-dimensional cobordism in
 \cref{eq:doubling}.
+
+\subsection{Deformations of a pathway}\label{sec:deform}
+
+The endpoints of a pathway fix $n_c$ by \cref{prop:morse} and leave the number
+of events free. Cerf's stratification of a space of functions bounds that
+freedom from below and leaves it unbounded above. Pairs of events appear and
+cancel along a deformation while $n_c$ and $\Delta$ stay where they are.
+
+\begin{definition}\label{def:timefn}
+Let $W$ be a compact oriented smooth $3$-manifold with boundary
+$\Sigma_0 \sqcup \Sigma_1$. A \emph{time function} on $W$ is a smooth
+$f \colon (W, \Sigma_0, \Sigma_1) \to ([0,T], 0, T)$ with no critical point on
+$\partial W$ and with nondegenerate critical points in the interior. Write
+$N(f)$ for the number of those critical points and
+$\varsigma(f) = \sum_p (-1)^{\lambda(p)}$ for their signed count, where
+$\lambda(p)$ is the index of $p$.
+\end{definition}
+
+By \cref{def:regularity} the time coordinate of a smooth pathway restricts to a
+time function on each $W_c$, whose signed count \cref{prop:morse} evaluates from
+the endpoints as $-n_c$.
+
+\begin{definition}\label{def:deform}
+Time functions $f_0$ and $f_1$ on $W$ are \emph{deformation equivalent} if a
+homotopy $(f_s)_{s \in [0,1]}$ joins them inside the space of smooth functions
+$(W, \Sigma_0, \Sigma_1) \to ([0,T], 0, T)$ with no critical point on
+$\partial W$.
+\end{definition}
+
+\begin{proposition}\label{prop:cerf}
+Let $f_0$ and $f_1$ be deformation equivalent time functions on $W$. Then a
+homotopy between them may be chosen so that $f_s$ is a time function for all but
+finitely many $s$, at each of which either two critical values coincide or a
+pair of critical points of indices $\lambda$ and $\lambda + 1$ appears or
+disappears. Along such a homotopy
+\begin{equation}\label{eq:deform}
+  \varsigma(f_s) \;=\; \varsigma(f_0) ,
+  \qquad
+  N(f_s) \;\equiv\; N(f_0) \pmod 2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a compact triad with boundary $V \cup V'$ Cerf stratifies the space of
+smooth functions $(W, V, V') \to (I, 0, 1)$ with no critical point on the
+boundary \cite[p.~22]{Cerf70}. Scaling $I$ onto $[0,T]$ identifies that space
+with the one of \cref{def:timefn}. He stratifies it by the codimension of its
+elements and classifies the critical points of low codimension: those of
+codimension zero are the Morse points, those of codimension one are the birth
+points and those of codimension two are the swallowtail points
+\cite[p.~23]{Cerf70}. The functions of codimension one form a submanifold of
+codimension one. Paths that meet the stratification in codimension zero and
+codimension one alone are dense in all paths \cite[p.~24]{Cerf70}. One such path
+meets the codimension-one stratum at finitely many parameters, at each of which
+two critical values coincide or one birth occurs. In the normal form of a birth
+two critical points of successive index appear \cite[pp.~9--10]{GayKirby14}.
+
+A coincidence of two critical values leaves $N$ and $\varsigma$ unchanged. A
+birth raises $N$ by $2$ and leaves $\varsigma$ unchanged, since the two points
+contribute $(-1)^{\lambda} + (-1)^{\lambda+1} = 0$. For the same reason a death
+lowers $N$ by $2$ and leaves $\varsigma$ unchanged.
+\end{proof}
+
+By \cref{def:pathway} the event points of a pathway have index one or two. Call
+a deformation \emph{admissible} when every interior critical point of every
+$f_s$ has index one or two.
+
+\begin{corollary}\label{cor:deform}
+Consider a smooth pathway with $N_c$ event points on $W_c$ and surgery number
+$n_c$ on the class $c$. Then every pathway reached from it by an admissible
+deformation has the same $n_c$ and the same class imbalance $\Delta$. Its event
+count satisfies
+\begin{equation*}
+  N_c \;\ge\; |n_c| ,
+  \qquad
+  N_c \;\equiv\; n_c \pmod 2 .
+\end{equation*}
+No admissible deformation class bounds the event count above.
+\end{corollary}
+
+\begin{proof}
+Since an event of index one contributes $-1$ to $\varsigma$ and one of index two
+contributes $+1$, we have $\varsigma = -n_c$. By \cref{eq:deform} a deformation
+therefore fixes $n_c$. By \cref{eq:delta-chi} the Euler characteristics of the
+endpoints determine the imbalance. A deformation leaves those characteristics
+where they were. Since $N_c$ is the number of merges plus the
+number of splits and $n_c$ their difference, the two agree in parity and
+$N_c \ge |n_c|$. Given a pathway, pick a ball in the interior of $W_c$ on which
+$f$ has no critical point and perform a birth inside it. Choosing the
+indices one and two in the normal form keeps the result admissible and gives two
+more events. The construction repeats in a ball disjoint from the previous
+ones.
+\end{proof}
+
+\begin{remark}\label{rem:nucleation}
+A deformation leaves both endpoint configurations alone and leaves the cobordism
+class of each $W_c$ alone. What it changes is the number of events, in
+cancelling pairs, at the parameters where a birth or a death occurs. A pathway
+therefore nucleates events of its own accord inside one class. None of the
+quantities that \cref{sec:invariant} reads from the endpoints records that
+nucleation. Beyond the births lies the swallowtail, the stratum of codimension
+two \cite[p.~23]{Cerf70}. A two-parameter family of pathways meets that stratum.
+
+\Cref{prop:cerf} also allows a birth of a pair of indices $(0,1)$ or $(2,3)$, at
+which a component appears from nothing or disappears. A time function with a
+critical point of index zero or three is no pathway in the sense of
+\cref{def:pathway}. \Cref{cor:deform} asks for an admissible deformation on that
+account. Which pathways an admissible deformation connects is open.
+\end{remark}
 
 \subsection{Second fundamental form of the swept region}
 

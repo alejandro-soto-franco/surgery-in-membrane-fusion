@@ -1,0 +1,47 @@
+== Gaussian mass at a pinch, hyperboloids in the unit ball ==
+  alpha      eps          neck     predicted    two sheets     predicted
+   75.0    1e-02    -12.138141    -12.138182      0.428148      0.428189
+   75.0    1e-03    -12.138182    -12.138182      0.428188      0.428189
+   75.0    1e-04    -12.138182    -12.138182      0.428189      0.428189
+   60.0    1e-02    -10.882660    -10.882796      1.683438      1.683574
+   60.0    1e-03    -10.882795    -10.882796      1.683573      1.683574
+   60.0    1e-04    -10.882796    -10.882796      1.683574      1.683574
+   45.0    1e-02     -8.885544     -8.885766      3.680383      3.680605
+   45.0    1e-03     -8.885764     -8.885766      3.680603      3.680605
+   45.0    1e-04     -8.885766     -8.885766      3.680605      3.680605
+   30.0    1e-02     -6.282950     -6.283185      6.282950      6.283185
+   30.0    1e-03     -6.283183     -6.283185      6.283183      6.283185
+   30.0    1e-04     -6.283185     -6.283185      6.283185      6.283185
+   15.0    1e-02     -3.252264     -3.252416      9.313803      9.313955
+   15.0    1e-03     -3.252415     -3.252416      9.313953      9.313955
+   15.0    1e-04     -3.252416     -3.252416      9.313955      9.313955
+worst error at a waist of 1e-4: 3.065e-08
+
+== catenoidal neck, the case L = 4 pi ==
+waist    1e-02  mass    -12.565740  error 6.302e-04
+waist    1e-03  mass    -12.566364  error 6.284e-06
+waist    1e-04  mass    -12.566371  error 6.284e-08
+
+== three deformation equivalent pathways, three spheres into one ==
+least count:
+            three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
+        one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
+       two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
+    events 2  merges 2  splits 0  n 2  parity 0  E(T)/4 pi k +2  max E/4 pi k +2
+split first:
+            three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
+        one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
+       two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
+            split  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
+     three merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
+    events 4  merges 3  splits 1  n 2  parity 0  E(T)/4 pi k +2  max E/4 pi k +2
+merge at the peak:
+            three  chi   6  defect/pi +12.000000  2 chi +12  error 5.33e-13
+        one merge  chi   4  defect/pi +8.000000  2 chi  +8  error 4.76e-13
+       two merges  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
+        handle on  chi   0  defect/pi -0.000000  2 chi  +0  error 3.96e-13
+       handle off  chi   2  defect/pi +4.000000  2 chi  +4  error 4.48e-13
+    events 4  merges 3  splits 1  n 2  parity 0  E(T)/4 pi k +2  max E/4 pi k +3
+worst Gauss-Bonnet error: 5.329e-13
+
+worst error in part one 3.065e-08 and in part two 5.329e-13

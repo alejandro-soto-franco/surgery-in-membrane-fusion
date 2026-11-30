@@ -10,17 +10,26 @@ sequence of topology changes along which this paper follows that term. Fusion is
 modelled here as a family of leaflet surfaces whose topology changes at isolated
 pinches sweeping a topological cobordism in space-time. At a pinch through a
 neck whose area and Willmore energy vanish in shrinking balls the bending energy
-is continuous and the saddle-splay term jumps by $-4\pi\bar\kappa$ per merge. A
+is continuous and the saddle-splay term jumps by $-4\pi\bar\kappa$ per merge. Since
+every immersion of one fixed surface has the same total Gaussian curvature, that
+jump needs a slice at which the surface is replaced. On each side of a pinch the
+concentrated Gaussian mass is $2\pi\chi - L$ for the Euler characteristic $\chi$
+of the slice inside a shrinking ball and the length $L$ of the link of the
+asymptotic cone. Whatever that cone the two sides differ by $-4\pi$. A
 pore rim integrates the Gaussian curvature to $-4\pi$ whatever its profile and a
 pore in a hemifusion diaphragm to $-8\pi$. Two aspect ratios of a half-torus rim
 follow from the classical energy of a toroidal segment and depend on no modulus:
 $\rho^\ast = 1.5985$ for a rim free to choose its tube radius and $(\pi +
 \sqrt{\pi^2-8})/2$ for a rim stationary in both radii under tension. A
 comparison with simulated line tensions was specified before it was run and
-fails narrowly, at $31$ to $39$ pN against a simulated range of $40$ to $100$
-pN. Along an evolution of finite bending energy and bounded area whose Willmore
+fails narrowly, since in the water-pore convention the model gives $31$ to $39$ pN against a simulated range of $40$ to $100$ pN. Along an evolution of finite bending energy and bounded area whose Willmore
 energy does not increase, a pinch whose limiting varifold has density two
-requires a Willmore energy of at least $8\pi$.
+requires a Willmore energy of at least $8\pi$. Under Cerf's stratification of a
+space of functions the surgery number and the class imbalance are invariants of
+a deformation of the pathway while the number of pinches stays free above $|n|$
+at fixed parity. A pathway therefore nucleates cancelling pairs of pinches
+inside one cobordism class, where a pair at the peak raises the saddle-splay
+maximum by $4\pi|\bar\kappa|$.
 
 ## Build
 
@@ -38,7 +47,8 @@ pdfLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 - `figures/`: the six figures
 - `refs.bib`: bibliography, biblatex with the alphabetic style
 - `checks/`: the line-tension comparison whose hypothesis was committed with its
-  threshold before the comparison was run
+  threshold before the comparison was run together with the Gaussian mass at a
+  pinch against the deformation invariants of a pathway
 
 The figures are included as the PDFs their generators produce. Re-typesetting
 them from their TikZ sources on every build exhausts TeX's main memory pool,
