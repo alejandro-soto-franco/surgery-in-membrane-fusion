@@ -1,16 +1,7 @@
-% preamble.tex -- classic amsart, with the shared figure package only.
+% preamble.tex -- classic amsart. The engine is pdfLaTeX, which arXiv runs.
 \usepackage[T1]{fontenc}
-
-% Engine is XeLaTeX (see latexmkrc) and biber writes accented names into the
-% .bbl as Unicode, which the T1 route resolves through composites for every
-% character in the bibliography but the s-caron of Pokorny--Rataj. Map it to
-% the composite by hand rather than move the whole document off T1: amsart
-% builds its maths families and its small-caps headings on the text encoding,
-% and fontspec breaks both.
-\usepackage{newunicodechar}
-\newunicodechar{š}{\v{s}}
-\newunicodechar{ş}{\c{s}}
-\newunicodechar{Ş}{\c{S}}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 
 \usepackage[british]{babel}
 \usepackage{csquotes}
@@ -30,12 +21,7 @@
     membrane fusion, saddle-splay modulus, surgery, cobordism},
 }
 
-% Figures are included as the PDFs the generator already produces, rather than
-% re-typeset from their TikZ sources on every build. The six meshes come to some
-% thirty-two thousand paths, each with its own xcolor mix, which exhausts TeX's
-% main memory pool. Including them also leaves the document standing on TeX Live
-% alone, with no package from this machine's private tree. The .tikz sources sit
-% beside the PDFs and regenerate them through the -light.tex wrappers.
+% Figures are PDFs rendered by figures/src (PyVista and matplotlib).
 \usepackage{graphicx}
 
 \usepackage[backend=biber,style=alphabetic,maxbibnames=6]{biblatex}
@@ -64,3 +50,10 @@
 \declaretheorem[name=Definition,style=definition,sibling=theorem]{definition}
 \declaretheorem[name=Assumption,style=definition,sibling=theorem]{assumption}
 \declaretheorem[name=Remark,style=remark,sibling=theorem]{remark}
+
+% arXiv's TeX Live 2025 gives every \cref one name under cleveref. Inside each
+% environment, alias the counters it may record to the environment's own type.
+\ExplSyntaxOn
+\clist_map_inline:nn { theorem, lemma, proposition, corollary, definition, assumption, remark }
+  { \AddToHook{env/#1/begin}{\crefalias{section}{#1}\crefalias{theorem}{#1}} }
+\ExplSyntaxOff

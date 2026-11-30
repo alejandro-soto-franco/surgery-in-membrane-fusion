@@ -74,7 +74,7 @@ def main() -> None:
         chk = max(abs(I_closed(np.array(r)) - I_quad(r)) for r in (1.2, 2.0, 3.5, 8.0))
         print(f"  closed form against quadrature, worst error {chk:.2e}")
 
-        turn = brentq(lambda r: float(dg(np.array(r))), 1.0001, 10.0)
+        turn = float(brentq(lambda r: float(dg(np.array(r))), 1.0001, 10.0))
         print(f"  turning point of the shape factor at rho* = {turn:.4f},"
               f" R = {turn * ELL * 1e9:.2f} nm")
 
@@ -84,9 +84,12 @@ def main() -> None:
             rr = np.linspace(lo, hi, 9)
             lam = line_tension(rr, kappa_j) * 1e12
             inside = MEASURED[0] * 1e12 <= lam.min() and lam.max() <= MEASURED[1] * 1e12
+            fine = np.linspace(lo, hi, 201)
+            fit = np.polyfit(fine * ELL, np.pi * kappa_j * g(fine), 1)[0] / (2.0 * np.pi) * 1e12
             print(
                 f"  {label:<32s} rho {lo:.2f} to {hi:.2f}"
                 f"   slope {lam.min():+.1f} to {lam.max():+.1f} pN"
+                f"   linear fit {fit:+.1f} pN"
                 f"   turning point inside: {lo <= turn <= hi}"
                 f"   inside 40 to 100 pN: {inside}"
             )

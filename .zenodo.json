@@ -1,11 +1,13 @@
 {
     "title": "Surgery in membrane fusion",
-    "description": "LaTeX sources of the paper. The Gaussian curvature term of the Helfrich energy is topological, so a theory posed at fixed topological type discards it. Membrane fusion is a sequence of topology changes, and the paper determines what that term records along one: two leaflet classes divide a pathway's surfaces, their class imbalance is insensitive to lipid tilt of any magnitude and equals the difference of the two classes' surgery numbers, a pore rim integrates the Gaussian curvature to -4 Pi whatever its profile and its radii, one surgery is 91 to 119 k_B T at the measured saddle-splay modulus, and every topology change along a constrained gradient flow requires a Willmore energy of at least 8 Pi.",
+    "description": "LaTeX sources of the paper. Since the Gaussian curvature term of the Helfrich energy is constant on each topological type, a theory posed at fixed type discards it. Membrane fusion is a sequence of topology changes along which this paper follows that term. Fusion is modelled here as a family of leaflet surfaces whose topology changes at isolated pinches sweeping a topological cobordism in space-time. At a pinch through a neck whose area and Willmore energy vanish in shrinking balls the bending energy is continuous and the saddle-splay term jumps by -4 Pi kbar per merge. A pore rim integrates the Gaussian curvature to -4 Pi whatever its profile and a pore in a hemifusion diaphragm to -8 Pi. Two aspect ratios of a half-torus rim follow from the classical energy of a toroidal segment and depend on no modulus: 1.5985 for a rim free to choose its tube radius and (Pi + sqrt(Pi^2 - 8))/2 for a rim stationary in both radii under tension. A comparison with simulated line tensions was specified before it was run and fails narrowly, at 31 to 39 pN against a simulated range of 40 to 100 pN. Along an evolution of finite bending energy and bounded area whose Willmore energy does not increase, a pinch whose limiting varifold has density two requires a Willmore energy of at least 8 Pi.",
     "upload_type": "publication",
     "publication_type": "preprint",
     "license": "cc-by-4.0",
     "creators": [
-        { "name": "Soto Franco, Alejandro José" }
+        {
+            "name": "Soto Franco, Alejandro José"
+        }
     ],
     "keywords": [
         "Gaussian curvature",
@@ -17,6 +19,8 @@
         "surgery",
         "cobordism",
         "Canham-Helfrich energy",
-        "hemifusion"
+        "hemifusion",
+        "line tension",
+        "pore rim"
     ]
 }

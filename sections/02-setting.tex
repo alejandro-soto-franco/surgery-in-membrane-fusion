@@ -1,24 +1,23 @@
-\section{Leaflets, classes and pathways}\label{sec:setting}
+\section{Leaflet classes and pathways}\label{sec:setting}
 
 \subsection{Monolayers as surfaces}
 
-A lipid bilayer is two monolayers, each a densely packed sheet of amphiphiles
-whose hydrocarbon tails face those of the other. On the scale at which fusion
-happens the sheet is thin against every radius of curvature it takes, and the
-standard continuum description replaces it by a surface with a bending energy
-quadratic in curvature \cite{Helfrich73}. The differential geometry of
-that description, and the stresses it implies, are set out by Deserno
-\cite{Deserno15}.
+A lipid bilayer consists of two monolayers, each a densely packed sheet of
+amphiphiles whose hydrocarbon tails face those of the other. Because the sheet
+is thin against every radius of curvature it takes on the scale at which fusion
+happens, the standard continuum description replaces it by a surface with a
+bending energy quadratic in curvature \cite{Helfrich73}. Deserno
+\cite{Deserno15} sets out the differential geometry of that description and the
+stresses it implies.
 
-The constructions below rest on two features of it. The first is that the energy
-of a closed surface contains the term $\int \kbar K \dd A$, whose value is
-$2\pi\kbar\chi$ and which therefore changes only when the topology does. The
-second is that the two monolayers are distinct surfaces: they slide against one
-another, they are separated by the hydrophobic core, and a quantity defined on
-one of them is not defined on the other. Much of the fusion literature works
-with the bilayer as a single surface and recovers the monolayer structure where
-it is needed. The constructions below need it throughout, so it is built into
-\cref{def:config}.
+In that description the energy of a closed surface contains the term
+$\int \kbar K \dd A$, whose value is $2\pi\kbar\chi$ by the Gauss--Bonnet
+theorem and which therefore changes only when the topology does. The two
+monolayers are distinct surfaces that slide against one another and are
+separated by the hydrophobic core. Quantities defined on one of them are not
+defined on the other. Whereas much of the fusion literature treats the bilayer
+as a single surface and recovers the monolayer structure where it is needed, we
+need that structure throughout and build it into \cref{def:config}.
 
 \begin{definition}\label{def:config}
 A \emph{configuration} is a finite disjoint union $\Sigma = \bigsqcup_i
@@ -28,78 +27,221 @@ $\dis$ for distal.
 \end{definition}
 
 \begin{assumption}\label{ass:sep}
-Distinct monolayers are separated by the hydrophobic core or by water, and
+Distinct monolayers are separated by the hydrophobic core or by water and
 therefore share no point.
 \end{assumption}
 
-\Cref{ass:sep} is a statement about the physical structure and is assumed here.
-What it forbids is a process in its own right. Without it the two leaflets of a
-single bilayer could merge with each other, which is that bilayer fusing with
-itself; the result is again an unstable single sheet, and the pore nucleated
-inside it opens the membrane to its own exterior, joining no compartments.
-\Cref{sec:limits} computes what follows from that failure, so the two cases are
-distinguishable.
+We assume \cref{ass:sep} on physical grounds for every configuration of a
+pathway outside its event times (\cref{def:pathway}). Without it the two
+leaflets of a single bilayer could merge with each other in a fusion of that
+bilayer with itself, a case that \cref{sec:limits} treats.
 
 \subsection{Origin of the classes}
 
-The classes come from the geometry of two apposed vesicles. The leaflets
-bounding the gap between them are proximal and the remaining two are distal, and
-the distinction is the organising one in the fusion literature: the stalk that
-opens first joins the two proximal monolayers alone, and the distal pair is
-untouched until later \cite{KozlovskyKozlov02}. Reviews of the mechanism take
-that ordering as the definition of the pathway
+Both classes come from the geometry of two apposed vesicles, in which the
+leaflets bounding the gap are proximal and the remaining two are distal. That
+distinction organises the fusion literature, since the stalk that opens first
+joins the two proximal monolayers alone and leaves the distal pair untouched
+until later \cite{KozlovskyKozlov02}. Reviews take that ordering as the
+definition of the fusion pathway
 \cite{ChernomordikKozlov03,ChernomordikKozlov08}.
 
-Two accounts of what follows the stalk have competed since the 1990s. In one the
-stalk expands radially into a hemifusion diaphragm, a single bilayer separating
-the two compartments, which is unstable and decays by nucleating a pore inside
-itself \cite{KozlovskyChernomordikKozlov02}. In the other
-an inverted micellar intermediate forms and resolves directly \cite{Siegel93}.
-The same energetics ties both to the lamellar-to-inverted-hexagonal transition
-of phosphatidylethanolamine \cite{SiegelEpand97}. What separates the routes is
-which class acts at which step, and that is what \cref{def:config} tracks.
+In the stalk mechanism the stalk expands radially into a hemifusion diaphragm,
+an unstable single bilayer that separates the two compartments and decays by
+nucleating a pore inside itself \cite{KozlovskyChernomordikKozlov02}. Siegel
+compared the energetics of a modified stalk mechanism with those of a mechanism
+based on inverted micellar intermediates and found the first likely over a
+wide range of lipid compositions and the second unlikely
+\cite[p.~1]{Siegel93}. Siegel and Epand found that the
+lamellar-to-inverted-hexagonal transition of phosphatidylethanolamine passes
+through intermediate structures of the modified stalk mechanism
+\cite[p.~1]{SiegelEpand97}. Which class acts at which step of such a mechanism
+is what \cref{def:config} records.
 
-The Gaussian modulus that weights a topology change has been measured by
-simulation of a closed membrane \cite{HuBriguglioDeserno12}, by analysis of the
-lamellar-to-cubic transition \cite{SiegelKozlov04}, and by a method that reads
-it off a controlled change of topology \cite{GallagherDeserno26}. That last is
-the closest prior art to what follows, since it determines the energy of a
-topology change from the Euler characteristic alone, with no shape entering.
-This paper resolves that characteristic into the two classes, and the pair of
-integers which results separates cases their sum does not.
+The Gaussian modulus that weights a topology change has been determined from
+the closing probability of partially curved membrane disks in simulation
+\cite[p.~1]{HuBriguglioDeserno12}, from the lamellar-to-cubic transition
+\cite{SiegelKozlov04} and by a topological approach in simulation
+\cite{GallagherDeserno26}. Through the Gauss--Bonnet theorem the energy of a
+topology change in such a description depends on the Euler characteristic
+alone. We resolve that characteristic into the two classes and obtain a pair of
+integers that separates cases their sum does not.
 
 \subsection{Surgeries and pathways}
 
 \begin{definition}\label{def:surgery}
 A \emph{surgery} on a configuration replaces two components of the same class,
-or one component with itself, by their connected sum along an embedded handle,
-leaving the other components unchanged.
+or one component with itself, by their connected sum along an embedded handle
+and leaves the other components unchanged. The inverse operation, in which a
+neck pinches off and either splits one component in two or lowers its genus, is
+a \emph{split}.
 \end{definition}
 
-A surgery lowers the Euler characteristic of the affected class by $2$ and
-preserves the partition, the resulting component inheriting the class its
-parents share. A merge of components of different classes admits no consistent
-class assignment and falls outside \cref{def:surgery}; that case is rupture and
-is treated in \cref{sec:limits}.
+The Euler characteristic of the affected class falls by $2$ at each surgery and
+rises by $2$ at each split. Both preserve the partition. Every resulting
+component inherits the class of the component or components from which it
+arises. A merge of components of different classes is a rupture. It admits no
+consistent class assignment, falls outside \cref{def:surgery} and is treated in
+\cref{sec:limits}.
+
+We model a topology change as a continuous event in which a neck forms from a
+point of contact of two sheets or, read in reverse, shrinks to a point. We
+record such an event through the region that the configurations sweep out in
+space and time. For a class $c$ write $\Sigma_c(t)$ for the union of the
+components of $\Sigma(t)$ of class $c$ and $W_c = \bigcup_t \Sigma_c(t) \times
+\{t\} \subset \RR^3 \times [0,T]$ for the region it sweeps. A point $p$ of a
+topological $3$-manifold $W$ with a continuous function $t$ is a
+\emph{topologically nondegenerate critical point of index $\lambda$} in the
+sense of Morse \cite{Morse59} when a homeomorphism from a neighbourhood of $p$
+in $W$ onto an open neighbourhood of the origin in $\RR^3$ sends $p$ to $0$ and
+$t - t(p)$ to the quadratic form
+$-x_1^2 - \dots - x_\lambda^2 + x_{\lambda+1}^2 + \dots + x_3^2$.
 
 \begin{definition}\label{def:pathway}
 A \emph{pathway} is a family of configurations $\Sigma(t)$, indexed by
-$t \in [0,T]$, smooth in $t$ away from finitely many times
-$0 < t_1 < \dots < t_N < T$, at each of which one surgery occurs. Write
-$n_\prox$ and $n_\dis$ for the number of surgeries performed on each class. The
-\emph{surgery number} of the pathway is $n = n_\prox + n_\dis$.
+$t \in [0,T]$, such that for each class $c$ the swept region $W_c$ is a compact
+topological $3$-manifold with boundary $\Sigma_c(0) \sqcup \Sigma_c(T)$ and has
+a finite set of interior \emph{event points} off which $W_c$ is a smooth
+submanifold on which the time function $t$ has no critical point. Each event
+point is a topologically nondegenerate critical point of $t$ of index one or
+two. The event points of the two classes lie at distinct \emph{event times}
+$0 < t_1 < \dots < t_N < T$. An event point of index one is a \emph{merge} and
+one of index two a \emph{split}. Write $n_c$ for the number of merges minus the
+number of splits on $W_c$. The \emph{surgery number} of the pathway is
+$n = n_\prox + n_\dis$.
 \end{definition}
 
-The pathway tracked throughout begins with two apposed vesicles, so that each
-class consists of two spheres. Stalk formation is one surgery on the proximal
-class and pore formation is one on the distal class, so complete fusion has
-$n_\prox = n_\dis = 1$ and surgery number $2$, while hemifusion is the state
-between them, with $n_\prox = 1$ and $n_\dis = 0$. \Cref{def:pathway} requires
-neither that the two occur in that order nor that both occur, and
-\cref{sec:invariant} shows that the order leaves a trace.
+Away from the event times $\Sigma(t)$ depends smoothly on $t$. The slice at an
+event time is singular at the event point. For small $\varepsilon > 0$ the
+configurations $\Sigma(t_i - \varepsilon)$ and $\Sigma(t_i + \varepsilon)$
+differ by one surgery in the sense of \cref{def:surgery} at a merge and by one
+split at a split, since the level sets of the quadratic form of index one pass
+from two discs to an annulus and those of index two from an annulus to two
+discs. Surgeries and splits are therefore the reading of $W_c$ by time slices.
+\Cref{sec:swept} states the same counts on $W_c$ itself.
+
+Two regularity classes of pathway enter below. Write $\mathcal{W}(\Sigma) =
+\int_\Sigma H^2 \dd A$ for the Willmore energy of a configuration.
+
+\begin{definition}\label{def:regularity}
+A pathway is \emph{smooth} when each $W_c$ is a smooth submanifold of
+$\RR^3 \times [0,T]$ on which $t$ is a Morse function. It has \emph{finite
+bending energy} when $\sup_t \mathcal{W}(\Sigma(t)) < \infty$, where the
+supremum runs over the non-event times.
+\end{definition}
+
+On a smooth pathway the event points are the critical points of a Morse
+function and are topologically nondegenerate by the Morse lemma. The curvature
+integrals of \cref{sec:swept} use the smooth structure of $W_c$ and are stated
+for smooth pathways. The energy statements of \cref{sec:energy} and
+\cref{sec:flow} use a bound on $\mathcal{W}$ and are stated for pathways of
+finite bending energy. No pathway with an event is both smooth and of finite
+bending energy.
+
+\begin{remark}\label{rem:smooth-pinch}
+No smooth pathway with an event has finite bending energy. Let $p = (x_0,
+t_0)$ be an event point of a smooth pathway. Since $p$ is a critical point of
+$t$ on $W_c$, the tangent space $T_pW_c$ is horizontal and near $p$ the region
+$W_c$ is the graph $t = t_0 + f(x)$ of a smooth function with $f(x_0) = 0$,
+$\nabla f(x_0) = 0$ and a nondegenerate Hessian $A$ of signature $(2,1)$ or
+$(1,2)$. For small $s \ne 0$ the slice $\Sigma(t_0 + s)$ contains the level set
+$\{f = s\} \cap B_\delta(x_0)$. Under the dilation $x = x_0 + |s|^{1/2}y$ this
+level set becomes $\{f_s = \pm 1\}$, where the function $f_s(y) = f(x_0 +
+|s|^{1/2}y)/|s|$ converges smoothly on compact sets to $q(y) = \tfrac12
+y^\top A y$. Since
+$\pm1$ is a regular value of $q$, the rescaled slices converge smoothly on
+compact sets to the hyperboloid $Q_\pm = \{q = \pm 1\}$. Because $\int H^2 \dd A$
+is invariant under dilations, it follows that
+$\liminf_{s \to 0^\pm} \mathcal{W}(\Sigma(t_0 + s)) \ge \int_{Q_\pm \cap B_R}
+H^2 \dd A$ for every $R$. The hyperboloid $Q_\pm$ is asymptotic to the cone
+$\{q = 0\}$, on which the part at distances between $r_1$ and $r_2$ from the
+vertex has $\int H^2 \dd A = \tfrac14 \log(r_2/r_1) \int_\gamma k_\gamma^2 \dd s$,
+where $\gamma$ is the intersection of the cone with the unit sphere and
+$k_\gamma$ its geodesic curvature. This factor is positive because the cone is
+not a plane and $\gamma$ is therefore not a great circle. Each dyadic shell
+$B_{2R} \setminus B_R$ therefore contributes to $\int_{Q_\pm} H^2 \dd A$ an
+amount that tends to a positive limit as $R \to \infty$. Hence
+$\mathcal{W}(\Sigma(t)) \to \infty$ as $t \to t_0$ from either side. For
+$x_1^2 + x_2^2 - x_3^2 = 1$ the part with $|x_3| \le Z$ has
+$\int H^2 \dd A = (\pi/\sqrt2)\log Z + O(1)$. In physical terms the continuum
+bending energy of a smooth pinch diverges logarithmically and is cut off at the
+molecular scale $\ell$ of \cref{sec:barrier}.
+\end{remark}
+
+A pinch of finite bending energy is therefore not smooth. Its model is a neck
+of vanishing mean curvature. We say that a pathway has a \emph{catenoidal
+pinch} at an event point $(x_0, t_0)$ when for $t$ in an interval
+$(t_0, t_0 + \eta)$, or $(t_0 - \eta, t_0)$ at a split, the surface $\Sigma(t) \cap B_{\varrho(t)}(x_0)$ is a
+catenoid of waist radius $\varepsilon(t)$ with $\varrho(t) \to 0$ and
+$\varrho(t)/\varepsilon(t) \to \infty$. Since the catenoid has $H = 0$, the
+neck contributes nothing to $\mathcal{W}$. The following lemma shows that the
+swept region of such a pinch has a topologically nondegenerate critical point
+whenever the pinch has rotational symmetry. For a catenoidal pinch without that
+symmetry the topological nondegeneracy required by \cref{def:pathway} is an
+assumption.
+
+\begin{lemma}\label{lem:axial-pinch}
+In cylindrical coordinates $(r, \varphi, z)$ about an axis through $x_0$ let
+$\Sigma(t) \cap \{r \le r_1\}$ be, for $|t - t_0| \le \eta$, the surface of
+revolution $\{|z| = \zeta(t, r),\ a(t) \le r \le r_1\}$. Here $a$ is a continuous
+function with $a(t) = 0$ for $t \le t_0$ and $a(t) > 0$ for $t > t_0$ and $\zeta$
+is a continuous function on $\{(t,r) : a(t) \le r \le r_1\}$ that vanishes exactly
+at the points $(t, a(t))$ with $t > t_0$ and at $(t_0, 0)$. Then
+$(x_0, t_0)$ is a topologically nondegenerate critical point of index one of $t$
+on the swept region.
+\end{lemma}
+
+\begin{proof}
+The level sets of $q = r^2 - z^2$ in $\{r \le r_1\}$ have the same form with
+$a_q(s) = \max(s, 0)^{1/2}$ and $\zeta_q(s, r) = (r^2 - s)^{1/2}$ for
+$|s| \le s_1$ and some $s_1 < r_1^2$. After a linear change of the time scale we
+may take $\eta = s_1$. The map that sends the point $(r, \varphi, \pm\zeta_q(s,
+r))$ of $\{q = s\}$ to the point $(r', \varphi, \pm\zeta(t_0 + s, r'))$ of
+$\Sigma(t_0 + s)$, where $r'$ is the image of $r$ under the increasing affine
+map of $[a_q(s), r_1]$ onto $[a(t_0+s), r_1]$, is a continuous bijection
+between compact sets that sends $q$ to $t - t_0$. The map is well defined at the
+waist because both surfaces have $z = 0$ there and at the vertex because
+$a_q(0) = a(t_0) = 0$. Its restriction to the interior is therefore a homeomorphism onto the
+neighbourhood that the definition requires.
+\end{proof}
+
+At a rotationally symmetric catenoidal pinch $\zeta(t, r) = \varepsilon
+\operatorname{arccosh}(r/\varepsilon)$ on $[\varepsilon, \varrho]$ with
+$\varepsilon = \varepsilon(t)$ and $\varrho = \varrho(t)$. The profile is at most
+$\varepsilon\log(2\varrho/\varepsilon)$ and tends to zero uniformly. The
+hypotheses of \cref{lem:axial-pinch} therefore hold whenever $\varepsilon$ and
+$\varrho$ are continuous functions of $t$, the sheets outside the neck form a
+continuous family of surfaces of revolution and for $t < t_0$ the two sheets are
+graphs of revolution over the disc $\{r \le r_1\}$ that touch only at
+$x_0$ at $t = t_0$. At the event
+point the swept region of a catenoidal pinch is singular in the $C^1$ sense. If
+it were a $C^1$ submanifold there, its tangent space would be horizontal, since otherwise $t$
+would be a submersion near the event point and the critical slice a $C^1$
+surface. The region would then be a graph over $\RR^3$ near the event point and
+its slices would be disjoint level sets. The profiles of two catenoids with
+waists $\varepsilon_1 < \varepsilon_2$ cross, however. Since $\varepsilon$ is continuous and tends to zero and
+$\varrho/\varepsilon \to \infty$, there are two times near $t_0$ with waists
+$\varepsilon_1 < \varepsilon_2$ and $2\varepsilon_2 \le \varrho$ at both. At
+$r = \varepsilon_2$
+the second vanishes and is therefore smaller than the first. Since
+$\varepsilon \mapsto \varepsilon\operatorname{arccosh}(r/\varepsilon)$
+increases on $(0, r/2]$, the second is larger at $r = 2\varepsilon_2$.
+
+Throughout we track the pathway that begins with two apposed vesicles, on which
+each class initially consists of two spheres. Stalk formation and pore formation
+are single surgeries on the proximal and the distal class respectively.
+Complete fusion therefore has $n_\prox = n_\dis = 1$ and surgery number $2$.
+Hemifusion is the intermediate state with $n_\prox = 1$ and $n_\dis = 0$.
+Although \cref{def:pathway} admits the two surgeries in either order and admits
+pathways that omit one or both of them, the order leaves a trace, as
+\cref{sec:invariant} shows.
 
 Whether a pathway of this kind arises as a solution of some dynamics is a
-separate question, and one the paper does not need until \cref{sec:flow}. The
-statements of \cref{sec:invariant} to \cref{sec:barrier} hold for any family of
-configurations meeting \cref{def:pathway}, and are therefore statements about
-the bookkeeping of a topology change, silent on any mechanism producing one.
+separate question that we do not need until \cref{sec:flow}. The topological
+statements of \cref{sec:invariant}, of \cref{sec:rim} and of the first subsection
+of \cref{sec:swept} hold for every pathway. The curvature integrals of the rest
+of \cref{sec:swept} hold for smooth pathways and the energy statements of
+\cref{sec:energy} and \cref{sec:flow} for pathways of finite bending energy,
+each under the further hypotheses that it states. These statements concern the
+bookkeeping of a topology change and say nothing about the process that
+produces one.

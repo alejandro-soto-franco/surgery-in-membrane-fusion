@@ -4,43 +4,39 @@
 \title{Surgery in membrane fusion}
 \author{Alejandro Jos\'e Soto Franco}
 \email{sotofranco.eng@gmail.com}
-\date{23 August 2026}
-\subjclass[2020]{Primary 53A05; Secondary 49Q10, 53Z05, 92C05}
+\date{29 November 2026}
+\subjclass[2020]{Primary 53A05; Secondary 49Q10, 53E40, 53Z05, 57R65, 57R75, 92C05}
 \keywords{Gaussian curvature, Gauss--Bonnet, Willmore energy, Willmore flow,
 membrane fusion, saddle-splay modulus, surgery, cobordism}
 
-% prose-tics: allow carry-verb
-% The abstract's "what that term carries along one" is the transport sense:
-% the Gaussian term is borne along a pathway, not had by it. This file is the
-% front matter and the abstract only, so the waiver covers no body prose.
 \begin{document}
 
 \begin{abstract}
-Since the Gaussian curvature term of the Helfrich energy is topological, a
-theory posed at fixed topological type discards it. Membrane fusion is a
-sequence of topology changes. We compute the energy of a pore rim along one and
-the contribution that term makes. Write $\rho = R/\ell$ for a rim of pore radius
-$R$ in a leaflet of half-thickness $\ell$. Its bending energy is
-$\pi\kappa[\rho^{2}I(\rho) - 8]$ with $I$ elementary, the leading part is a line
-tension $\pi\kappa/2\ell$ and the remainder lies between $\pi/2\rho$ and
-$\pi/2(\rho-1)$. The shape factor turns at $\rho^{\ast} = 1.598$. A rim free to
-choose its tube radius therefore has no line tension. One with $\ell$ pinned has
-a stationary pore radius $\rho^{\ast}\ell$. At $\kappa_{m} = 9.66\,k_BT$ and
-$\ell = 1.4\,\mathrm{nm}$ the line tension is $44.9\,\mathrm{pN}$ against a
-measured $40$ to $100\,\mathrm{pN}$, and over the window in which those tensions
-are fitted the local slope is $31$ to $39\,\mathrm{pN}$ once the reported radius
-is read as the water pore. The saddle-splay term is $-4\pi\kbar$ at every
-radius. No pore line tension therefore bears on $\kbar$ for any lipid at any
-radius. Measurement of the $91$ to $119\,k_BT$ of a completed surgery starts
-from a state other than the one of the reported nucleation barrier. Two classical facts
-organise the pathway. The class imbalance $\Delta$ of the two leaflet classes is
-insensitive to lipid tilt of any magnitude, equals the difference of their
-surgery numbers and has the parity of their sum. Hemifusion is accordingly an
-odd surgery number. A pore rim has $\int K \dd A = -4\pi$ whatever its profile
-and its radii. A hemifusion diaphragm is one such rim. Along a constrained
-gradient flow in a slab of half-thickness $\ell$, where $\sup|K| < \ell^{-2}$,
-the bending energy is nonincreasing and every topology change whose limit has a
-point of density two requires $\mathcal{W} \ge 8\pi$.
+The Gaussian curvature term of the Helfrich energy is constant on each
+topological type and is lost to every theory posed at fixed type. We follow that term
+through membrane fusion, modelled as a family of leaflet surfaces whose topology
+changes at isolated pinches. In space-time the family sweeps a topological
+cobordism on which we require the pinches to be topologically nondegenerate
+critical points of the time function. If that region is smooth, then the bending energy
+diverges at every pinch. At a pinch through a neck whose area and Willmore
+energy vanish in shrinking balls the bending energy is continuous and only the saddle-splay term jumps, by
+$-4\pi\bar\kappa$ per merge as Siegel and Kozlov found. The total Gaussian
+curvature of a pore rim is $-4\pi$ whatever its profile and that of a pore in
+a hemifusion diaphragm is $-8\pi$. From the classical energy of a toroidal
+segment we obtain two aspect ratios of a half-torus rim independent of the
+moduli. A rim free to choose its tube radius has no line tension and a
+stationary aspect ratio $\rho^\ast = 1.5985$. Under tension the rim stationary
+in both of its radii has the aspect ratio $(\pi + \sqrt{\pi^2-8})/2$ for all moduli
+and tensions. Measured from the intact membrane the
+saddle-splay energy is three fifths of the height of this critical rim and
+about a quarter of the height of the critical rim pinned at the monolayer
+thickness at a bilayer tension of $4.2$~mN/m. We specified a comparison with
+simulated line tensions before running it. It fails narrowly. In the
+water-pore convention the pinned rim gives $31$ to $39$~pN
+against a simulated range of $40$ to $100$~pN. Along an evolution of finite
+bending energy and bounded area whose Willmore energy $\mathcal{W}$ does not
+increase a pinch at which the limiting varifold has density two requires $\mathcal{W} \ge 8\pi$ and
+the number of components never exceeds $\mathcal{W}(0)/4\pi$.
 \end{abstract}
 
 \maketitle
@@ -53,6 +49,24 @@ point of density two requires $\mathcal{W} \ge 8\pi$.
 \input{sections/06-energy}
 \input{sections/07-flow}
 \input{sections/08-limits}
+
+\section*{Acknowledgements}
+
+The author used Claude Code (Anthropic), an agentic coding assistant, under the
+author's direction throughout this work. The author posed the questions, chose
+the model of a topology change and the scope of the paper and decided the
+disposition of every objection. Against a manuscript and
+analysis scripts kept under version control the assistant checked each theorem
+statement and numerical claim. It recomputed every printed
+number from the formula as typeset, wrote and ran the scripts that produce the
+figures and the numerical comparisons, checked each citation and quotation
+against its source and ran adversarial refereeing passes. Each objection from
+those passes was recorded together with its disposition. The hypothesis of the
+comparison with simulated line tensions in \cref{sec:barrier} was committed
+with its threshold before the comparison was run. It failed and is reported
+there as it stands. The assistant also revised the prose for style. Full
+responsibility for the content, including every statement and number that the
+assistant checked, rests with the author.
 
 \printbibliography
 

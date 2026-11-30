@@ -4,15 +4,23 @@
 
 LaTeX source for the preprint *Surgery in membrane fusion*.
 
-The Gaussian curvature term of the Helfrich energy is topological. A theory
-posed at fixed topological type discards it. Membrane fusion is a sequence of
-topology changes, and the paper determines what that term records along one.
-Two leaflet classes divide a pathway's surfaces, their class imbalance is
-insensitive to lipid tilt of any magnitude, and it equals the difference of the
-two classes' surgery numbers. A pore rim integrates the Gaussian curvature to
-$-4\pi$ whatever its profile and its radii, one surgery is 91 to 119 $k_BT$ at
-the measured saddle-splay modulus, and every topology change along a constrained
-gradient flow requires a Willmore energy of at least $8\pi$.
+Since the Gaussian curvature term of the Helfrich energy is constant on each
+topological type, a theory posed at fixed type discards it. Membrane fusion is a
+sequence of topology changes along which this paper follows that term. Fusion is
+modelled here as a family of leaflet surfaces whose topology changes at isolated
+pinches sweeping a topological cobordism in space-time. At a pinch through a
+neck whose area and Willmore energy vanish in shrinking balls the bending energy
+is continuous and the saddle-splay term jumps by $-4\pi\bar\kappa$ per merge. A
+pore rim integrates the Gaussian curvature to $-4\pi$ whatever its profile and a
+pore in a hemifusion diaphragm to $-8\pi$. Two aspect ratios of a half-torus rim
+follow from the classical energy of a toroidal segment and depend on no modulus:
+$\rho^\ast = 1.5985$ for a rim free to choose its tube radius and $(\pi +
+\sqrt{\pi^2-8})/2$ for a rim stationary in both radii under tension. A
+comparison with simulated line tensions was specified before it was run and
+fails narrowly, at $31$ to $39$ pN against a simulated range of $40$ to $100$
+pN. Along an evolution of finite bending energy and bounded area whose Willmore
+energy does not increase, a pinch whose limiting varifold has density two
+requires a Willmore energy of at least $8\pi$.
 
 ## Build
 
@@ -20,7 +28,7 @@ gradient flow requires a Willmore energy of at least $8\pi$.
 latexmk
 ```
 
-XeLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
+pdfLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 
 ## Layout
 
@@ -29,10 +37,13 @@ XeLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 - `sections/`: the eight sections, one file each
 - `figures/`: the six figures
 - `refs.bib`: bibliography, biblatex with the alphabetic style
+- `checks/`: the line-tension comparison whose hypothesis was committed with its
+  threshold before the comparison was run
 
-Figures are included as PDFs and are not re-typeset from their TikZ sources on
-every build. The six meshes come to some thirty-two thousand paths, each with
-its own colour mix, which exhausts TeX's main memory pool.
+The figures are included as the PDFs their generators produce. Re-typesetting
+them from their TikZ sources on every build exhausts TeX's main memory pool,
+since the six meshes come to some thirty-two thousand paths with a colour mix
+apiece.
 
 ## Archive
 
