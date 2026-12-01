@@ -45,16 +45,19 @@ pdfLaTeX and biber, both from TeX Live. No package outside TeX Live is needed.
 
 - `main.tex`: document root, front matter and abstract
 - `preamble.tex`: packages, theorem environments, macros
-- `sections/`: the eight sections, one file each
+- `sections/`: the ten sections, one file each
 - `figures/`: the six figures
 - `refs.bib`: bibliography, biblatex with the alphabetic style
-- `checks/`: five measured comparisons. The line-tension comparison whose
+- `checks/`: six measured comparisons. The line-tension comparison whose
   hypothesis was committed with its threshold before the comparison was run.
   The Gaussian mass at a pinch against the deformation invariants of a pathway.
   The charge and concentrated mass of a higher event. The realisation statements
   of Section 5.3. The logarithmic bending barrier together with the pore radius
-  equation. `cone_and_deform.py` and `rim_slope.py` need numpy alone. The
-  four others need scipy and scikit-image as well. Each script prints its own falsification
+  equation. The Willmore gradient, its linearisation and the dissipation
+  identities of Section 9 on a spectrally differentiated immersion of the torus
+  with no umbilic point. `cone_and_deform.py`, `rim_slope.py` and
+  `willmore_gradient.py` need numpy alone. The four others need scipy and
+  scikit-image as well. Each script prints its own falsification
   thresholds, exits non-zero on a failure and has its captured output beside it.
 
 The figures are included as the PDFs their generators produce. Re-typesetting

@@ -1,0 +1,109 @@
+==========================================================================
+Surface: round torus R = 2, r = 0.8 displaced normally by a trig polynomial
+==========================================================================
+  grid                      96 x 96
+  Willmore energy           29.0523189320
+  total Gaussian curvature  -9.740e-16   (2 pi chi = 0)
+  least value of H^2 - K    1.288309e-05
+  min |grad H|              0.005672
+  Laplacian in divergence and covariant form agree to 4.00e-09
+
+==========================================================================
+Check A: first variation of the Willmore energy
+==========================================================================
+    perturbation       finite difference        integral of phi grad W     rel err
+    cos u sin v               0.7977202804              0.7977202804  7.04e-12
+    sin 2u                   23.3216360940             23.3216360940  3.26e-13
+    cos(u+3v)                 9.2413719088              9.2413719088  4.73e-12
+    mixed                     0.7379511951              0.7379511951  4.82e-11
+
+==========================================================================
+Check B: the Jacobi operator of Proposition 9.11
+==========================================================================
+    perturbation       max |L[phi]|        max residual     rel err   corr
+    cos u sin v            94.643510        0.000037  3.95e-07  1.000000000
+    sin 2u                230.473599        0.000037  1.62e-07  1.000000000
+    cos(u+3v)              90.558605        0.000029  3.17e-07  1.000000000
+    mixed                  50.366874        0.000028  5.57e-07  1.000000000
+
+  Dropping one coefficient at a time, for the perturbation 'mixed':
+    without the biharmonic     relative error 4.77e-01
+    without the a term         relative error 1.89e-01
+    without the b and c terms  relative error 7.54e-01
+
+==========================================================================
+Check C: the umbilic specialisation of Corollary 9.12
+==========================================================================
+    The sphere of radius r is umbilic with h = -g/r, H = -1/r and
+    K = r^-2. Since every derivative of its curvature vanishes, b = 0
+    term by term. The arithmetic below is exact in the rationals.
+
+      r      sin^2 theta    a^11 - r^-2 g^11    a^22 - r^-2 g^22      c
+      1      1                            0                   0      0
+      3/2    4/9                          0                   0      0
+      7/3    1/25                         0                   0      0
+
+      k   lam_k r^2    eigenvalue r^4 L_k    sign
+      0           0                     0    zero
+      1           2                     0    zero
+      2           6                    12    positive
+      3          12                    60    positive
+      4          20                   180    positive
+      5          30                   420    positive
+
+==========================================================================
+Check D: the integral of the correction term, Proposition 9.3
+==========================================================================
+    steps      left side            right side         rel err
+       16        0.2501318631        0.2501306442  4.87e-06
+       32        0.2501307216        0.2501306454  3.04e-07
+       64        0.2501306503        0.2501306455  1.90e-08
+
+==========================================================================
+Check E: the conjugate densities of Proposition 9.17
+==========================================================================
+    quantity               measured derivative      predicted         rel err
+    volume                      1.1148439549        1.1148439549  3.72e-11
+    area                        0.7826795889        0.7826795888  8.35e-11
+    total mean curvature        0.5075829870        0.5075829871  4.15e-11
+
+==========================================================================
+Check F: the constrained gradient flow of Definition 9.1
+==========================================================================
+    ||grad W||              28.0378021434
+    ||v|| = ||P grad W||    21.3389086149
+    Gram condition number   58.9792
+
+    conjugate density      pairing with v        pairing with grad W
+    1                              1.188e-13           33.5579330560
+    2H                            -1.052e-13          -23.5594489529
+    K                              0.000e+00          -15.2787623998
+
+    quantity               derivative along v       predicted         rel err
+    volume                         1.125e-10                   0
+    area                           1.184e-10                   0
+    total mean curvature          -1.184e-11                   0
+    Willmore energy           -19.5746671544      -19.5746671544  3.14e-12
+
+==========================================================================
+Check G: the area factor of the parallel surface, Lemma 9.6
+==========================================================================
+      s      measured area        1 - 2Hs + Ks^2        rel err
+    +0.02       62.6399531139       62.6399531139  0.00e+00
+    +0.05       60.2621055258       60.2621055258  2.36e-16
+    +0.10       56.2990262121       56.2990262121  1.26e-16
+    -0.10       72.1513434667       72.1513434667  1.97e-16
+
+    slab volume, half-thickness 0.1        12.8450369679
+    2 l |Sigma| + (2/3) l^3 int K           12.8450369679
+    one-sided volume over [0, l]            6.0262105526
+    l |Sigma| - l^2 int H + (l^3/3) int K   6.0262105526
+    A_+ - A_-                               -15.8523172545
+    -4 l integral of H                      -15.8523172545
+
+    Since every doubly periodic immersion has chi = 0, the term in chi
+    of Proposition 9.15 is tested here only through the Gauss-Bonnet
+    theorem reported above. The integral of K came to -9.740e-16.
+
+==========================================================================
+all seven checks hold
